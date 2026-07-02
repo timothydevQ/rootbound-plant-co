@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+/vendor/
+node_modules/
+/wp-content/themes/rootbound-elementor/dist/
+/infra/cloudflare/.terraform/
+/infra/cloudflare/*.tfstate*
+/infra/cloudflare/terraform.tfvars
+/backups/
+.phpunit.result.cache
+*.log
+.DS_Store
+
+# Composer-managed third-party code — only our own plugin/theme are versioned
+/wp-content/plugins/*
+!/wp-content/plugins/rootbound-core/
+/wp-content/themes/*
+!/wp-content/themes/rootbound-elementor/
