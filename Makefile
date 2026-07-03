@@ -37,3 +37,18 @@ audit:
 
 deploy-staging:
 	./infra/godaddy/deploy.sh staging
+
+deploy-prod:
+	./infra/godaddy/deploy.sh production
+
+backup:
+	./infra/godaddy/backup.sh production
+
+cf-plan:
+	cd infra/cloudflare && terraform init -upgrade && terraform plan
+
+cf-apply:
+	cd infra/cloudflare && terraform apply
+
+worker-dev:    ## Run the geo-hint Worker locally against the Docker site
+	cd infra/cloudflare/workers && npx wrangler dev geo-hint.js --var ORIGIN:http://localhost:8090
