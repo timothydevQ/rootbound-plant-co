@@ -13,3 +13,13 @@ A WooCommerce + Elementor store for a fictional online plant shop. Live plants a
 | **E-commerce UX / conversion** | Plant Finder quiz, "shop by need" chips, care badges, Mix & Match bundle tiers with nudges, back-in-stock capture, delivery-date transparency |
 | **Product pages, journeys, checkout** | Care guide tab, happy-plant guarantee, gift orders (note + no-price slip), PO-box/ZIP validation, climate notices, post-purchase care-tip emails |
 | **Payments, shipping, plugins** | **Gift card system** (sell → issue → email → redeem → ledger → reverse), Stripe/PayPal config, a **live-plant shipping method** (box packing, distance zones, heat/cool packs, Mon–Wed ship windows, state restrictions), Composer-pinned plugins |
+
+## Quick start
+
+```bash
+cp .env.example .env        # set ADMIN_PASSWORD
+make up                     # composer install + docker compose up (Apache, MariaDB, Redis, Mailpit)
+make assets                 # build theme CSS/JS
+make provision              # WordPress, WooCommerce, shipping, plants, gift card, Plant Finder page
+open http://localhost:8090  # store · /wp-admin · Mailpit on :8026
+```
