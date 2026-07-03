@@ -25,3 +25,15 @@ test:
 
 lint:
 	composer lint
+
+phpcs:
+	vendor/bin/phpcs
+
+assets:
+	cd wp-content/themes/rootbound-elementor && npm ci && npm run build
+
+audit:
+	$(DC) run --rm cli wp rootbound audit
+
+deploy-staging:
+	./infra/godaddy/deploy.sh staging
