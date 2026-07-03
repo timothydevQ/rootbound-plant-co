@@ -1,0 +1,15 @@
+# Rootbound Plant Co.
+
+A WooCommerce + Elementor store for a fictional online plant shop. Live plants are an awkward thing to sell online: they freeze, cook, die over weekends in carrier depots, and some can't legally cross state lines. This project solves those problems in code.
+
+| Skill area | Where it lives |
+|---|---|
+| **Front-end development** | Child theme with design tokens, pot-size swatches synced to WooCommerce's variation engine, a live cache-safe ship-window countdown, Plant Finder quiz UI, esbuild + hashed assets |
+| **Back-end development** | `rootbound-core` plugin: typed PHP 8.1, 3 custom DB tables via `dbDelta`, 3 REST endpoints, Action Scheduler jobs, WP-CLI commands, 51 unit tests |
+| **WordPress / WooCommerce / Elementor** | Custom shipping method, product data tab, order meta, emails, HPOS-compatible; 3 custom Elementor widgets; provisioning entirely through WP-CLI |
+| **GoDaddy, Cloudflare, hosting** | Terraform: DNS, TLS, cache rules, WAF, rate limits, a **Cloudflare Worker** (edge geolocation), **Turnstile**; GoDaddy cPanel deploys through **WP-CLI SSH aliases** with backup and rollback; Apache `.htaccess` tested locally in Docker |
+| **Security** | Token-bucket rate limiting (login, gift codes, APIs), Turnstile + honeypot, hashed gift card codes, CSP, origin lockdown, user-enumeration blocking |
+| **Performance** | Edge-cached HTML *with* personalisation (Worker + cacheable APIs), targeted purges, WebP generation, LCP preload, asset trimming, bundle budgets in CI |
+| **E-commerce UX / conversion** | Plant Finder quiz, "shop by need" chips, care badges, Mix & Match bundle tiers with nudges, back-in-stock capture, delivery-date transparency |
+| **Product pages, journeys, checkout** | Care guide tab, happy-plant guarantee, gift orders (note + no-price slip), PO-box/ZIP validation, climate notices, post-purchase care-tip emails |
+| **Payments, shipping, plugins** | **Gift card system** (sell → issue → email → redeem → ledger → reverse), Stripe/PayPal config, a **live-plant shipping method** (box packing, distance zones, heat/cool packs, Mon–Wed ship windows, state restrictions), Composer-pinned plugins |
