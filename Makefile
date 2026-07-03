@@ -10,3 +10,18 @@ up:            ## Start the local stack
 
 down:
 	$(DC) down
+
+provision:     ## Install WordPress, configure WooCommerce, seed plants + gift cards
+	$(DC) run --rm cli bash /scripts/provision.sh
+
+wp:            ## make wp ARGS="rootbound ship-window --state=TX"
+	$(DC) run --rm cli wp $(ARGS)
+
+logs:
+	$(DC) logs -f --tail=100
+
+test:
+	vendor/bin/phpunit --testdox
+
+lint:
+	composer lint
