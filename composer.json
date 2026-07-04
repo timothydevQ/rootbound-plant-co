@@ -25,3 +25,16 @@
         "phpcompatibility/phpcompatibility-wp": "^2.1",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Rootbound\\Core\\": "wp-content/plugins/rootbound-core/src/",
+            "Rootbound\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "installer-paths": {
+            "wp-content/plugins/{$name}/": ["type:wordpress-plugin"],
+            "wp-content/themes/{$name}/": ["type:wordpress-theme"]
+        }
+    },
+    "config": {
