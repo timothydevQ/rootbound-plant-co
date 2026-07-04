@@ -46,3 +46,15 @@ wp-content/plugins/rootbound-core/src/
   Catalog/    CareProfile*, PlantFinder*, CareAdmin, PlantFinderController (REST)
   Conversion/ BundleDiscount*, BundleHooks, BackInStock (REST), CareReminders, Analytics
   Checkout/   AddressRules*, CheckoutRules, GiftOptions
+  Security/   RateLimiter*, Hardening, Turnstile      Performance/ Optimizer
+  Integrations/CloudflarePurge   Admin/Dashboard   Cli/Commands   Support/Installer, Settings
+                                                           (* = pure PHP, unit-tested)
+wp-content/themes/rootbound-elementor/   tokens, swatches, care tab, ship bar, Elementor widgets
+infra/cloudflare/               Terraform + workers/geo-hint.js
+infra/godaddy/                  deploy.sh, backup.sh, .htaccess, wp-config additions, ssh config
+tests/Unit, tests/smoke         PHPUnit + end-to-end storefront checks
+.github/workflows/              CI (lint, phpcs, tests, budgets, terraform, e2e) · deploy + nightly encrypted backup
+docs/                           architecture · shipping & payments · UX & conversion · operations · Elementor
+```
+
+## Docs
