@@ -34,3 +34,15 @@ bash tests/smoke/storefront.sh http://localhost:8090
 ```
 
 ## Layout
+
+```
+docker-compose.yml              Apache/PHP 8.3 (mirrors GoDaddy cPanel), MariaDB, Redis, Mailpit, WP-CLI
+wp-cli.yml                      @local / @staging / @production aliases → `wp @production rootbound audit`
+scripts/                        provision, shipping zones, catalog (care profiles, variants, restricted citrus, gift card)
+wp-content/plugins/rootbound-core/src/
+  Shipping/   ShipWindow*, ClimateGuard*, ZoneDistance*, PlantBoxing*, StateRestrictions*,
+              LivePlantsMethod, ShippingHooks, ShipWindowController (REST)
+  Giftcards/  CodeFormat*, Ledger, Issuer, Redemption
+  Catalog/    CareProfile*, PlantFinder*, CareAdmin, PlantFinderController (REST)
+  Conversion/ BundleDiscount*, BundleHooks, BackInStock (REST), CareReminders, Analytics
+  Checkout/   AddressRules*, CheckoutRules, GiftOptions
