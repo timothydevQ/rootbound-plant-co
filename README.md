@@ -58,3 +58,15 @@ docs/                           architecture · shipping & payments · UX & conv
 ```
 
 ## Docs
+
+- [Architecture](docs/architecture.md)
+- [Shipping & payments](docs/shipping-and-payments.md)
+- [UX & conversion](docs/ux-conversion.md)
+- [Operations: GoDaddy, Cloudflare, security, performance, plugins](docs/operations.md)
+- [Elementor](docs/elementor.md)
+
+## Honest notes
+
+- **Climate bands, distance zones and the citrus restriction list are illustrative.** The logic is real and tested, but the data is deliberately simple and editable. Before taking real orders, verify agricultural shipping rules with USDA APHIS and the destination states, and replace the state-centroid zones with your carrier's ZIP3 zone chart (`rootbound_zone` filter).
+- Composer uses `*` for WPackagist packages; `composer.lock` pins the exact versions on the first install.
+- Fonts (Fraunces, Inter) are optional. Drop the `.woff2` files into `assets/fonts/` (both are SIL OFL).
