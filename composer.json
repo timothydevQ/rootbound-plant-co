@@ -38,3 +38,16 @@
         }
     },
     "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "composer/installers": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "find wp-content/plugins/rootbound-core wp-content/themes/rootbound-elementor -name '*.php' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 php -l",
+        "phpcs": "phpcs",
+        "outdated": "composer outdated 'wpackagist-*' --direct"
+    }
+}
