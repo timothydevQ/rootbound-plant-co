@@ -23,3 +23,14 @@ make assets                 # build theme CSS/JS
 make provision              # WordPress, WooCommerce, shipping, plants, gift card, Plant Finder page
 open http://localhost:8090  # store · /wp-admin · Mailpit on :8026
 ```
+
+```bash
+make test                                            # PHPUnit
+make wp ARGS="rootbound ship-window --state=TX"      # when would a Texas order ship and arrive?
+make wp ARGS="rootbound quote --state=MN --pots=4,4,6,10 --month=1"
+make wp ARGS="rootbound giftcard create --amount=25"
+make wp ARGS="rootbound audit"
+bash tests/smoke/storefront.sh http://localhost:8090
+```
+
+## Layout
