@@ -1,0 +1,12 @@
+# Rootbound Plant Co. — local stack.
+# Apache + mod_php (same server model as GoDaddy cPanel hosting, so .htaccess rules are tested locally),
+# MariaDB, Redis object cache, Mailpit for transactional email, WP-CLI on demand.
+name: rootbound
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-rootbound}
+      MARIADB_USER: ${DB_USER:-rootbound}
