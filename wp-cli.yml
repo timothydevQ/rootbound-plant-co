@@ -1,0 +1,12 @@
+# WP-CLI aliases: run any command against any environment from your laptop.
+#   wp @local plugin list
+#   wp @staging rootbound audit
+#   wp @production db export - > backup.sql
+#   wp @all cache flush
+#
+# SSH users/hosts come from ~/.ssh/config (Host rootbound-staging / rootbound-prod) so no
+# credentials live in the repo. On GoDaddy cPanel enable SSH under Security → SSH Access.
+
+@local:
+  ssh: docker-compose-run:cli
+  path: /var/www/html
