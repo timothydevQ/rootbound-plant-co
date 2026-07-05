@@ -1,0 +1,13 @@
+<?php
+/**
+ * Plugin Name:       Rootbound Core
+ * Description:       Live-plant shipping (ship windows, climate protection, distance zones, state restrictions), gift cards, Plant Finder, bundles, back-in-stock alerts, care reminders, security, performance and Cloudflare integration for Rootbound Plant Co.
+ * Version:           1.0.0
+ * Requires at least: 6.4
+ * Requires PHP:      8.1
+ * Requires Plugins:  woocommerce
+ * Author:            Timothy J. Cote II
+ * Text Domain:       rootbound-core
+ *
+ * @package Rootbound\Core
+ */
