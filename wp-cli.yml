@@ -10,3 +10,15 @@
 @local:
   ssh: docker-compose-run:cli
   path: /var/www/html
+
+@staging:
+  ssh: rootbound-staging~/public_html/staging
+  url: https://staging.rootboundplants.com
+
+@production:
+  ssh: rootbound-prod~/public_html
+  url: https://rootboundplants.com
+
+@all:
+  - @staging
+  - @production
