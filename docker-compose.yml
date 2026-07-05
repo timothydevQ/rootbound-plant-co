@@ -35,3 +35,15 @@ services:
       - "${HTTP_PORT:-8090}:80"
     env_file: [.env]
     environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME:-rootbound}
+      WORDPRESS_DB_USER: ${DB_USER:-rootbound}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-rootbound}
+      WORDPRESS_TABLE_PREFIX: rb_
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_ENVIRONMENT_TYPE', getenv('WP_ENVIRONMENT_TYPE') ?: 'local');
+        define('WP_REDIS_HOST', 'redis');
+        define('WP_REDIS_PREFIX', 'rootbound:');
+        define('DISALLOW_FILE_EDIT', true);
+        define('WP_MEMORY_LIMIT', '256M');
+        define('ROOTBOUND_CF_ZONE_ID', getenv('CF_ZONE_ID') ?: '');
