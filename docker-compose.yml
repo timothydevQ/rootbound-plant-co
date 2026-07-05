@@ -55,3 +55,22 @@ services:
       - ./wp-content/plugins:/var/www/html/wp-content/plugins
       - ./wp-content/themes:/var/www/html/wp-content/themes
       - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins
+
+  cli:
+    image: wordpress:cli-php8.3
+    user: "33:33"
+    profiles: ["tools"]
+    depends_on: [wordpress]
+    env_file: [.env]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME:-rootbound}
+      WORDPRESS_DB_USER: ${DB_USER:-rootbound}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-rootbound}
+    volumes:
+      - wp_core:/var/www/html
+      - ./wp-content/plugins:/var/www/html/wp-content/plugins
+      - ./wp-content/themes:/var/www/html/wp-content/themes
+      - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins
+      - ./scripts:/scripts:ro
+      - ./infra/godaddy/htaccess.production:/config/htaccess.production:ro
