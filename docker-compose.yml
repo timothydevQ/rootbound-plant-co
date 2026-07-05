@@ -74,3 +74,13 @@ services:
       - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins
       - ./scripts:/scripts:ro
       - ./infra/godaddy/htaccess.production:/config/htaccess.production:ro
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "8026:8025"
+
+volumes:
+  db_data:
+  wp_core:
