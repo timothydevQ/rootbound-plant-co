@@ -11,3 +11,11 @@
  *
  * @package Rootbound\Core
  */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'ROOTBOUND_VERSION', '1.0.0' );
+define( 'ROOTBOUND_DB_VERSION', '3' );
+define( 'ROOTBOUND_FILE', __FILE__ );
+define( 'ROOTBOUND_DIR', plugin_dir_path( __FILE__ ) );
+define( 'ROOTBOUND_URL', plugin_dir_url( __FILE__ ) );
