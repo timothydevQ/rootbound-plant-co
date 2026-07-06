@@ -23,3 +23,12 @@ use Rootbound\Core\Giftcards\Redemption;
 use Rootbound\Core\Integrations\CloudflarePurge;
 use Rootbound\Core\Performance\Optimizer;
 use Rootbound\Core\Security\Hardening;
+use Rootbound\Core\Shipping\LivePlantsMethod;
+use Rootbound\Core\Shipping\ShippingHooks;
+use Rootbound\Core\Shipping\ShipWindowController;
+use Rootbound\Core\Support\Installer;
+use Rootbound\Core\Support\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Plugin {
