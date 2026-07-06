@@ -19,3 +19,15 @@ define( 'ROOTBOUND_DB_VERSION', '3' );
 define( 'ROOTBOUND_FILE', __FILE__ );
 define( 'ROOTBOUND_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ROOTBOUND_URL', plugin_dir_url( __FILE__ ) );
+
+spl_autoload_register(
+	static function ( string $class ): void {
+		$prefix = 'Rootbound\\Core\\';
+		if ( str_starts_with( $class, $prefix ) ) {
+			$file = ROOTBOUND_DIR . 'src/' . str_replace( '\\', '/', substr( $class, strlen( $prefix ) ) ) . '.php';
+			if ( is_readable( $file ) ) {
+				require $file;
+			}
+		}
+	}
+);
