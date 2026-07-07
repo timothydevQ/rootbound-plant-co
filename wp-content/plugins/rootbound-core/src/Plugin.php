@@ -52,3 +52,14 @@ final class Plugin {
 			);
 			return;
 		}
+
+		$ledger = new Ledger();
+
+		add_action(
+			'wp_enqueue_scripts',
+			static function (): void {
+				if ( is_woocommerce() || is_cart() || is_checkout() ) {
+					wp_enqueue_style( 'rootbound', ROOTBOUND_URL . 'assets/css/rootbound.css', array(), ROOTBOUND_VERSION );
+				}
+			}
+		);
