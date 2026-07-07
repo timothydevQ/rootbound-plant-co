@@ -63,3 +63,14 @@ final class Plugin {
 				}
 			}
 		);
+
+		// Catalog + discovery.
+		( new CareAdmin() )->register();
+		( new PlantFinderController() )->register();
+
+		// Shipping.
+		add_filter(
+			'woocommerce_shipping_methods',
+			static function ( array $methods ): array {
+				$methods['rootbound_live_plants'] = LivePlantsMethod::class;
+				return $methods;
