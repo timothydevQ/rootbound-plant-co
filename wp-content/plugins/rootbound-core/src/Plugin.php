@@ -32,3 +32,23 @@ use Rootbound\Core\Support\Settings;
 defined( 'ABSPATH' ) || exit;
 
 final class Plugin {
+
+	public static function boot(): void {
+		static $booted = false;
+		if ( $booted ) {
+			return;
+		}
+		$booted   = true;
+		$settings = new Settings();
+
+		Installer::maybe_upgrade();
+		( new Hardening() )->register();
+		( new Optimizer() )->register();
+
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			add_action(
+				'admin_notices',
+				static fn() => print '<div class="notice notice-error"><p>' . esc_html__( 'Rootbound Core needs WooCommerce. Store features are paused.', 'rootbound-core' ) . '</p></div>'
+			);
+			return;
+		}
