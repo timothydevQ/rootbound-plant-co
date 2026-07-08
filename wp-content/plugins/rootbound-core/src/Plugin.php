@@ -84,3 +84,18 @@ final class Plugin {
 		( new GiftOptions() )->register();
 		( new Redemption( $ledger ) )->register();
 		( new Issuer( $ledger, $settings ) )->register();
+
+		// Conversion + retention.
+		( new BundleHooks( $settings ) )->register();
+		( new BackInStock() )->register();
+		( new CareReminders( $settings ) )->register();
+		( new Analytics() )->register();
+
+		// Ops.
+		( new CloudflarePurge() )->register();
+		( new Dashboard( $ledger ) )->register();
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			\WP_CLI::add_command( 'rootbound', new Commands( $settings, $ledger ) );
+		}
+	}
+}
