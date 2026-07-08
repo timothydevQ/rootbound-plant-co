@@ -59,3 +59,15 @@ final class Installer {
 				PRIMARY KEY  (id),
 				UNIQUE KEY product_email (product_id, email),
 				KEY pending (product_id, notified_at)
+			) $c;"
+		);
+		update_option( 'rootbound_db_version', ROOTBOUND_DB_VERSION );
+		add_option( Settings::OPTION, Settings::defaults() );
+	}
+
+	public static function maybe_upgrade(): void {
+		if ( get_option( 'rootbound_db_version' ) !== ROOTBOUND_DB_VERSION ) {
+			self::install();
+		}
+	}
+}
