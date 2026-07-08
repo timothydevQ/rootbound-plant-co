@@ -19,3 +19,19 @@ final class Installer {
 		global $wpdb;
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		$c = $wpdb->get_charset_collate();
+
+		dbDelta(
+			"CREATE TABLE {$wpdb->prefix}rb_giftcards (
+				id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+				code_hash CHAR(64) NOT NULL,
+				last4 CHAR(4) NOT NULL,
+				initial_amount DECIMAL(12,2) NOT NULL,
+				balance DECIMAL(12,2) NOT NULL,
+				currency CHAR(3) NOT NULL DEFAULT 'USD',
+				order_id BIGINT UNSIGNED NULL,
+				recipient_email VARCHAR(190) NULL,
+				status VARCHAR(20) NOT NULL DEFAULT 'active',
+				created_at DATETIME NOT NULL,
+				expires_at DATETIME NULL,
+				PRIMARY KEY  (id),
+				UNIQUE KEY code_hash (code_hash),
