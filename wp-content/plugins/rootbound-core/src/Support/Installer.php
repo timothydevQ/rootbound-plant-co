@@ -47,3 +47,15 @@ final class Installer {
 				created_at DATETIME NOT NULL,
 				PRIMARY KEY  (id),
 				KEY card_id (card_id),
+				KEY order_type (order_id, type)
+			) $c;
+			CREATE TABLE {$wpdb->prefix}rb_restock (
+				id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+				product_id BIGINT UNSIGNED NOT NULL,
+				email VARCHAR(190) NOT NULL,
+				token CHAR(32) NOT NULL,
+				created_at DATETIME NOT NULL,
+				notified_at DATETIME NULL,
+				PRIMARY KEY  (id),
+				UNIQUE KEY product_email (product_id, email),
+				KEY pending (product_id, notified_at)
