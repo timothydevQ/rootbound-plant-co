@@ -74,3 +74,13 @@ final class Plugin {
 			static function ( array $methods ): array {
 				$methods['rootbound_live_plants'] = LivePlantsMethod::class;
 				return $methods;
+			}
+		);
+		( new ShippingHooks( $settings ) )->register();
+		( new ShipWindowController( $settings ) )->register();
+
+		// Checkout + payments.
+		( new CheckoutRules() )->register();
+		( new GiftOptions() )->register();
+		( new Redemption( $ledger ) )->register();
+		( new Issuer( $ledger, $settings ) )->register();
