@@ -35,3 +35,15 @@ final class Installer {
 				expires_at DATETIME NULL,
 				PRIMARY KEY  (id),
 				UNIQUE KEY code_hash (code_hash),
+				KEY order_id (order_id)
+			) $c;
+			CREATE TABLE {$wpdb->prefix}rb_giftcard_tx (
+				id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+				card_id BIGINT UNSIGNED NOT NULL,
+				order_id BIGINT UNSIGNED NULL,
+				amount DECIMAL(12,2) NOT NULL,
+				type VARCHAR(20) NOT NULL,
+				note VARCHAR(255) NULL,
+				created_at DATETIME NOT NULL,
+				PRIMARY KEY  (id),
+				KEY card_id (card_id),
