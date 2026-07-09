@@ -31,3 +31,16 @@ final class Settings {
 			'origin_state'          => 'MI',
 		);
 	}
+
+	/** @return array<string,mixed> */
+	public function all(): array {
+		if ( null === $this->cache ) {
+			$stored      = get_option( self::OPTION, array() );
+			$this->cache = array_merge( self::defaults(), is_array( $stored ) ? $stored : array() );
+		}
+		return $this->cache;
+	}
+
+	public function get( string $key ): mixed {
+		return $this->all()[ $key ] ?? null;
+	}
