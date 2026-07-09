@@ -22,3 +22,12 @@ final class Settings {
 		return array(
 			'ship_days'             => array( 1, 2, 3 ),
 			'ship_cutoff_hour'      => 12,
+			'max_transit_days'      => 3,
+			'holidays'              => array(),
+			'bundle_category'       => 'bundle-eligible',
+			'bundle_tiers'          => array( 3 => 10, 5 => 15 ),
+			'care_reminder_days'    => 10,
+			'giftcard_expiry_years' => 5,
+			'origin_state'          => 'MI',
+		);
+	}
