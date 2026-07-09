@@ -44,3 +44,16 @@ final class Settings {
 	public function get( string $key ): mixed {
 		return $this->all()[ $key ] ?? null;
 	}
+
+	public function ship_window(): ShipWindow {
+		return new ShipWindow(
+			array_map( 'intval', (array) $this->get( 'ship_days' ) ),
+			(int) $this->get( 'ship_cutoff_hour' ),
+			array_map( 'strval', (array) $this->get( 'holidays' ) )
+		);
+	}
+
+	public function now(): \DateTimeImmutable {
+		return new \DateTimeImmutable( 'now', wp_timezone() );
+	}
+}
