@@ -63,3 +63,14 @@ final class ShipWindowTest extends TestCase {
 		$this->assertNull( $sw->seconds_to_cutoff( self::at( '2026-12-07 13:00' ) ) );  // past cutoff
 		$this->assertNull( $sw->seconds_to_cutoff( self::at( '2026-12-10 09:00' ) ) );  // Thursday: not a ship day
 	}
+
+	public function test_empty_ship_days_rejected(): void {
+		$this->expectException( \InvalidArgumentException::class );
+		new ShipWindow( array() );
+	}
+
+	public function test_impossible_schedule_throws_instead_of_looping(): void {
+		$this->expectException( \RuntimeException::class );
+		( new ShipWindow( array( 3 ) ) )->next_ship_date( self::at( '2026-12-07 08:00' ), 3 ); // Wed-only, 3-day transit
+	}
+}
