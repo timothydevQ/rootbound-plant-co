@@ -50,3 +50,16 @@ final class ShipWindowTest extends TestCase {
 		$this->assertSame( '2026-12-09', $w['from']->format( 'Y-m-d' ) );
 		$this->assertSame( '2026-12-10', $w['to']->format( 'Y-m-d' ) );
 	}
+
+	public function test_lands_before_weekend(): void {
+		$sw = new ShipWindow();
+		$this->assertTrue( $sw->lands_before_weekend( self::at( '2026-12-07' ), 4 ) );  // Mon → Fri
+		$this->assertFalse( $sw->lands_before_weekend( self::at( '2026-12-07' ), 5 ) ); // Mon → next Mon
+	}
+
+	public function test_seconds_to_cutoff(): void {
+		$sw = new ShipWindow();
+		$this->assertSame( 2 * 3600 + 15 * 60, $sw->seconds_to_cutoff( self::at( '2026-12-07 09:45' ) ) );
+		$this->assertNull( $sw->seconds_to_cutoff( self::at( '2026-12-07 13:00' ) ) );  // past cutoff
+		$this->assertNull( $sw->seconds_to_cutoff( self::at( '2026-12-10 09:00' ) ) );  // Thursday: not a ship day
+	}
