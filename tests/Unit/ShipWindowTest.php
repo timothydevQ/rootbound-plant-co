@@ -20,3 +20,21 @@ final class ShipWindowTest extends TestCase {
 		$sw = new ShipWindow();
 		$this->assertSame( '2026-12-08', $sw->next_ship_date( self::at( '2026-12-07 12:00' ) )->format( 'Y-m-d' ) );
 	}
+
+	public function test_wednesday_afternoon_waits_until_monday(): void {
+		$sw = new ShipWindow();
+		$this->assertSame( '2026-12-14', $sw->next_ship_date( self::at( '2026-12-09 15:30' ) )->format( 'Y-m-d' ) );
+	}
+
+	public function test_weekend_order_ships_monday(): void {
+		$sw = new ShipWindow();
+		$this->assertSame( '2026-12-07', $sw->next_ship_date( self::at( '2026-12-05 10:00' ) )->format( 'Y-m-d' ) );
+	}
+
+	public function test_long_transit_skips_wednesday(): void {
+		// Wed + 3 business days = Mon → would sit in a depot over the weekend; next safe day is Mon.
+		$sw = new ShipWindow();
+		$this->assertSame( '2026-12-14', $sw->next_ship_date( self::at( '2026-12-09 08:00' ), 3 )->format( 'Y-m-d' ) );
+		// With 2-day transit, Wednesday is fine (arrives Friday).
+		$this->assertSame( '2026-12-09', $sw->next_ship_date( self::at( '2026-12-09 08:00' ), 2 )->format( 'Y-m-d' ) );
+	}
