@@ -38,3 +38,15 @@ final class ShipWindowTest extends TestCase {
 		// With 2-day transit, Wednesday is fine (arrives Friday).
 		$this->assertSame( '2026-12-09', $sw->next_ship_date( self::at( '2026-12-09 08:00' ), 2 )->format( 'Y-m-d' ) );
 	}
+
+	public function test_holiday_is_skipped(): void {
+		$sw = new ShipWindow( array( 1, 2, 3 ), 12, array( '2026-12-07' ) );
+		$this->assertSame( '2026-12-08', $sw->next_ship_date( self::at( '2026-12-07 08:00' ) )->format( 'Y-m-d' ) );
+	}
+
+	public function test_delivery_window_counts_business_days(): void {
+		$w = ( new ShipWindow() )->delivery_window( self::at( '2026-12-07 08:00' ), 2, 3 );
+		$this->assertSame( '2026-12-07', $w['ship']->format( 'Y-m-d' ) );
+		$this->assertSame( '2026-12-09', $w['from']->format( 'Y-m-d' ) );
+		$this->assertSame( '2026-12-10', $w['to']->format( 'Y-m-d' ) );
+	}
