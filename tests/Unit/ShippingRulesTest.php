@@ -11,3 +11,16 @@ use PHPUnit\Framework\TestCase;
 final class ShippingRulesTest extends TestCase {
 
 	/* ---- Climate ---- */
+
+	public function test_minnesota_january_is_held_with_heat_pack(): void {
+		$c = ( new ClimateGuard() )->assess( 'MN', 1 );
+		$this->assertTrue( $c['hold'] );
+		$this->assertSame( 'heat_pack', $c['protection'] );
+	}
+
+	public function test_michigan_november_gets_heat_pack_without_hold(): void {
+		$c = ( new ClimateGuard() )->assess( 'mi', 11 );
+		$this->assertFalse( $c['hold'] );
+		$this->assertSame( 'heat_pack', $c['protection'] );
+		$this->assertSame( ClimateGuard::HEAT_PACK_FEE, $c['fee_per_box'] );
+	}
