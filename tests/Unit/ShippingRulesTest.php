@@ -79,3 +79,19 @@ final class ShippingRulesTest extends TestCase {
 	}
 
 	/* ---- Boxing ---- */
+
+	public function test_small_pots_share_boxes(): void {
+		$b = new PlantBoxing();
+		$this->assertSame( array( 'small' => 1 ), $b->boxes( array( array( 'pot_inches' => 4, 'qty' => 4 ) ) ) );
+		$this->assertSame( array( 'small' => 2 ), $b->boxes( array( array( 'pot_inches' => 4, 'qty' => 5 ) ) ) );
+	}
+
+	public function test_six_inch_pots_take_two_slots(): void {
+		$b = new PlantBoxing();
+		$this->assertSame( array( 'small' => 1 ), $b->boxes( array( array( 'pot_inches' => 6, 'qty' => 1 ), array( 'pot_inches' => 4, 'qty' => 2 ) ) ) );
+	}
+
+	public function test_trees_ship_alone(): void {
+		$b = new PlantBoxing();
+		$this->assertSame( array( 'medium' => 1, 'large' => 2 ), $b->boxes( array( array( 'pot_inches' => 10, 'qty' => 2 ), array( 'pot_inches' => 8, 'qty' => 1 ) ) ) );
+	}
