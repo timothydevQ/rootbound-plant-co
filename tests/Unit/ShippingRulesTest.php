@@ -95,3 +95,13 @@ final class ShippingRulesTest extends TestCase {
 		$b = new PlantBoxing();
 		$this->assertSame( array( 'medium' => 1, 'large' => 2 ), $b->boxes( array( array( 'pot_inches' => 10, 'qty' => 2 ), array( 'pot_inches' => 8, 'qty' => 1 ) ) ) );
 	}
+
+	public function test_price_by_zone_and_protection(): void {
+		$b = new PlantBoxing();
+		$this->assertEqualsWithDelta( 9.95, $b->price( array( 'small' => 1 ), 1 ), 0.001 );
+		// small zone 5: 9.95 + 4×1.10 = 14.35; + 4.50 heat pack = 18.85
+		$this->assertEqualsWithDelta( 18.85, $b->price( array( 'small' => 1 ), 5, 4.50 ), 0.001 );
+		$this->assertSame( 3, PlantBoxing::box_count( array( 'small' => 1, 'large' => 2 ) ) );
+	}
+
+	/* ---- Restrictions ---- */
