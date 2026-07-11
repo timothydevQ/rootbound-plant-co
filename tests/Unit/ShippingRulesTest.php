@@ -40,3 +40,14 @@ final class ShippingRulesTest extends TestCase {
 	public function test_unknown_state_defaults_to_temperate(): void {
 		$this->assertSame( 'temperate', ClimateGuard::band( 'ZZ' ) );
 	}
+
+	public function test_invalid_month_rejected(): void {
+		$this->expectException( \InvalidArgumentException::class );
+		( new ClimateGuard() )->assess( 'MI', 13 );
+	}
+
+	/* ---- Zones ---- */
+
+	public function test_in_state_is_zone_2(): void {
+		$this->assertSame( 2, ZoneDistance::zone( 'MI', 'mi' ) );
+	}
