@@ -24,3 +24,19 @@ final class ShippingRulesTest extends TestCase {
 		$this->assertSame( 'heat_pack', $c['protection'] );
 		$this->assertSame( ClimateGuard::HEAT_PACK_FEE, $c['fee_per_box'] );
 	}
+
+	public function test_texas_july_gets_insulated_liner(): void {
+		$c = ( new ClimateGuard() )->assess( 'TX', 7 );
+		$this->assertSame( 'insulated_liner', $c['protection'] );
+		$this->assertSame( ClimateGuard::LINER_FEE, $c['fee_per_box'] );
+	}
+
+	public function test_mild_month_needs_nothing(): void {
+		$c = ( new ClimateGuard() )->assess( 'CA', 4 );
+		$this->assertNull( $c['protection'] );
+		$this->assertSame( 0.0, $c['fee_per_box'] );
+	}
+
+	public function test_unknown_state_defaults_to_temperate(): void {
+		$this->assertSame( 'temperate', ClimateGuard::band( 'ZZ' ) );
+	}
