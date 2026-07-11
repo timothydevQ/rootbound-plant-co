@@ -105,3 +105,19 @@ final class ShippingRulesTest extends TestCase {
 	}
 
 	/* ---- Restrictions ---- */
+
+	public function test_restricted_items_are_listed(): void {
+		$items = array(
+			array( 'name' => 'Meyer Lemon Tree', 'restricted' => array( 'CA', 'az' ) ),
+			array( 'name' => 'Golden Pothos', 'restricted' => array() ),
+		);
+		$this->assertSame( array( 'Meyer Lemon Tree' ), StateRestrictions::blocked( $items, 'az' ) );
+		$this->assertSame( array(), StateRestrictions::blocked( $items, 'MI' ) );
+		$this->assertSame( array(), StateRestrictions::blocked( $items, '' ) );
+	}
+
+	public function test_restriction_message_grammar(): void {
+		$this->assertStringContainsString( 'remove it', StateRestrictions::message( array( 'Lemon' ), 'ca' ) );
+		$this->assertStringContainsString( 'Lemon and Lime can\'t be shipped to CA', StateRestrictions::message( array( 'Lemon', 'Lime' ), 'ca' ) );
+	}
+}
