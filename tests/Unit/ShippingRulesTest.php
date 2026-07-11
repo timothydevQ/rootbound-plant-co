@@ -67,3 +67,15 @@ final class ShippingRulesTest extends TestCase {
 		$this->assertGreaterThan( 900, $a );
 		$this->assertLessThan( 1400, $a );
 	}
+
+	public function test_unknown_destination_prices_as_farthest_zone(): void {
+		$this->assertSame( 8, ZoneDistance::zone( 'MI', 'GU' ) );
+	}
+
+	public function test_transit_never_exceeds_four_days(): void {
+		foreach ( range( 1, 8 ) as $z ) {
+			$this->assertLessThanOrEqual( 4, ZoneDistance::transit_days( $z )[1] );
+		}
+	}
+
+	/* ---- Boxing ---- */
