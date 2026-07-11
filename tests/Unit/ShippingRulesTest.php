@@ -51,3 +51,19 @@ final class ShippingRulesTest extends TestCase {
 	public function test_in_state_is_zone_2(): void {
 		$this->assertSame( 2, ZoneDistance::zone( 'MI', 'mi' ) );
 	}
+
+	public function test_neighbouring_state_is_near(): void {
+		$this->assertLessThanOrEqual( 4, ZoneDistance::zone( 'MI', 'OH' ) );
+	}
+
+	public function test_cross_country_is_far(): void {
+		$this->assertSame( 8, ZoneDistance::zone( 'MI', 'CA' ) );
+		$this->assertTrue( ZoneDistance::is_priority( ZoneDistance::zone( 'MI', 'CA' ) ) );
+	}
+
+	public function test_distance_is_symmetric_and_plausible(): void {
+		$a = ZoneDistance::miles( 'MI', 'TX' );
+		$this->assertEqualsWithDelta( $a, ZoneDistance::miles( 'TX', 'MI' ), 0.001 );
+		$this->assertGreaterThan( 900, $a );
+		$this->assertLessThan( 1400, $a );
+	}
