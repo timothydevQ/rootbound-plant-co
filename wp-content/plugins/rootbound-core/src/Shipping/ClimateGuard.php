@@ -63,3 +63,15 @@ final class ClimateGuard {
 				'protection'  => 'heat_pack',
 				'fee_per_box' => self::HEAT_PACK_FEE,
 				'hold'        => true,
+				'note'        => 'Deep-winter hold: we\'ll ship on the next mild week, or now with a heat pack if you choose.',
+			);
+		}
+		if ( in_array( $month, $cold, true ) ) {
+			return array( 'band' => $band, 'protection' => 'heat_pack', 'fee_per_box' => self::HEAT_PACK_FEE, 'hold' => false, 'note' => 'A heat pack keeps roots above freezing in transit.' );
+		}
+		if ( in_array( $month, $heat, true ) ) {
+			return array( 'band' => $band, 'protection' => 'insulated_liner', 'fee_per_box' => self::LINER_FEE, 'hold' => false, 'note' => 'An insulated liner keeps leaves from scorching in a hot truck.' );
+		}
+		return array( 'band' => $band, 'protection' => null, 'fee_per_box' => 0.0, 'hold' => false, 'note' => '' );
+	}
+}
