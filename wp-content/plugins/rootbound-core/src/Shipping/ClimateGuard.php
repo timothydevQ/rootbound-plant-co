@@ -11,3 +11,19 @@
  *
  * @package Rootbound\Core
  */
+
+namespace Rootbound\Core\Shipping;
+
+final class ClimateGuard {
+
+	public const HEAT_PACK_FEE = 4.50;
+	public const LINER_FEE     = 3.50;
+
+	/** @var array<string,list<string>> */
+	private const BANDS = array(
+		'very_cold' => array( 'AK', 'MN', 'ND', 'SD', 'WI', 'MT', 'WY', 'ME', 'VT', 'NH' ),
+		'cold'      => array( 'MI', 'IA', 'NE', 'CO', 'ID', 'UT', 'NY', 'MA', 'CT', 'RI', 'PA', 'OH', 'IN', 'IL' ),
+		'temperate' => array( 'WA', 'OR', 'NJ', 'DE', 'MD', 'DC', 'VA', 'WV', 'KY', 'TN', 'NC', 'MO', 'KS', 'CA', 'NM', 'AR' ),
+		'hot'       => array( 'TX', 'FL', 'LA', 'MS', 'AL', 'GA', 'SC', 'AZ', 'NV', 'OK' ),
+		'tropical'  => array( 'HI', 'PR' ),
+	);
