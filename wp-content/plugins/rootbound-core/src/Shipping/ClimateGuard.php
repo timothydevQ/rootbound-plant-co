@@ -46,3 +46,20 @@ final class ClimateGuard {
 		}
 		return 'temperate';
 	}
+
+	/**
+	 * @return array{band:string,protection:?string,fee_per_box:float,hold:bool,note:string}
+	 */
+	public function assess( string $state, int $month, ?string $band_override = null ): array {
+		if ( $month < 1 || $month > 12 ) {
+			throw new \InvalidArgumentException( 'Month must be 1–12.' );
+		}
+		$band               = $band_override ?? self::band( $state );
+		[ $cold, $heat, $hold ] = self::RISK[ $band ] ?? self::RISK['temperate'];
+
+		if ( in_array( $month, $hold, true ) ) {
+			return array(
+				'band'        => $band,
+				'protection'  => 'heat_pack',
+				'fee_per_box' => self::HEAT_PACK_FEE,
+				'hold'        => true,
