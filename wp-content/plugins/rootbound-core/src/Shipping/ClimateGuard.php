@@ -27,3 +27,12 @@ final class ClimateGuard {
 		'hot'       => array( 'TX', 'FL', 'LA', 'MS', 'AL', 'GA', 'SC', 'AZ', 'NV', 'OK' ),
 		'tropical'  => array( 'HI', 'PR' ),
 	);
+
+	/** band => [cold-risk months, heat-risk months, hold months] */
+	private const RISK = array(
+		'very_cold' => array( array( 10, 11, 12, 1, 2, 3, 4 ), array(), array( 12, 1, 2 ) ),
+		'cold'      => array( array( 11, 12, 1, 2, 3 ), array( 7 ), array() ),
+		'temperate' => array( array( 12, 1, 2 ), array( 7, 8 ), array() ),
+		'hot'       => array( array( 1 ), array( 5, 6, 7, 8, 9 ), array() ),
+		'tropical'  => array( array(), array( 6, 7, 8, 9 ), array() ),
+	);
