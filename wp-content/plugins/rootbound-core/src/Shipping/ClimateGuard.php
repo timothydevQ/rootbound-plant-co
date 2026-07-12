@@ -36,3 +36,13 @@ final class ClimateGuard {
 		'hot'       => array( array( 1 ), array( 5, 6, 7, 8, 9 ), array() ),
 		'tropical'  => array( array(), array( 6, 7, 8, 9 ), array() ),
 	);
+
+	public static function band( string $state ): string {
+		$state = strtoupper( trim( $state ) );
+		foreach ( self::BANDS as $band => $states ) {
+			if ( in_array( $state, $states, true ) ) {
+				return $band;
+			}
+		}
+		return 'temperate';
+	}
