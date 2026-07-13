@@ -37,3 +37,16 @@ final class PlantBoxing {
 				$boxes['large'] += $qty;
 			} elseif ( $pot >= 8 ) {
 				$boxes['medium'] += $qty;
+			} else {
+				$slots += $qty * ( $pot >= 6 ? 2 : 1 );
+			}
+		}
+		$boxes['small'] = (int) ceil( $slots / self::SMALL_BOX_SLOTS );
+		return array_filter( $boxes );
+	}
+
+	/**
+	 * @param array<string,int> $boxes
+	 */
+	public function price( array $boxes, int $zone, float $protection_fee_per_box = 0.0 ): float {
+		$zone  = max( 1, min( 8, $zone ) );
