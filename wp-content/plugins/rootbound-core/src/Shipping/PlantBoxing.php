@@ -22,3 +22,18 @@ final class PlantBoxing {
 	);
 
 	private const SMALL_BOX_SLOTS = 4; // a 4" pot uses 1 slot, a 6" pot uses 2
+
+	/**
+	 * @param list<array{pot_inches:int,qty:int}> $items Non-plant items (gift cards) excluded upstream.
+	 * @return array<string,int> box type => count
+	 */
+	public function boxes( array $items ): array {
+		$boxes = array( 'small' => 0, 'medium' => 0, 'large' => 0 );
+		$slots = 0;
+		foreach ( $items as $item ) {
+			$qty = max( 0, (int) $item['qty'] );
+			$pot = (int) $item['pot_inches'];
+			if ( $pot >= 10 ) {
+				$boxes['large'] += $qty;
+			} elseif ( $pot >= 8 ) {
+				$boxes['medium'] += $qty;
