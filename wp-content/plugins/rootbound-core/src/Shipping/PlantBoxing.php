@@ -50,3 +50,16 @@ final class PlantBoxing {
 	 */
 	public function price( array $boxes, int $zone, float $protection_fee_per_box = 0.0 ): float {
 		$zone  = max( 1, min( 8, $zone ) );
+		$total = 0.0;
+		foreach ( $boxes as $type => $count ) {
+			$p      = self::PRICES[ $type ] ?? self::PRICES['small'];
+			$total += $count * ( $p['base'] + ( $zone - 1 ) * $p['per_zone'] + $protection_fee_per_box );
+		}
+		return round( $total, 2 );
+	}
+
+	/** @param array<string,int> $boxes */
+	public static function box_count( array $boxes ): int {
+		return array_sum( $boxes );
+	}
+}
