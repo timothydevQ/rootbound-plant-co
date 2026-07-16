@@ -39,3 +39,14 @@ final class ShipWindow {
 			$d = $d->modify( '+1 day' );
 			if ( $this->is_business_day( $d ) ) {
 				--$days;
+			}
+		}
+		return $d;
+	}
+
+	/** True if a box shipped on $ship_date arrives within the same work week. */
+	public function lands_before_weekend( \DateTimeImmutable $ship_date, int $max_transit_days ): bool {
+		$arrival = $this->add_business_days( $ship_date, $max_transit_days );
+		// Same ISO week, and no weekend between ship and arrival.
+		return $arrival->format( 'o-W' ) === $ship_date->format( 'o-W' );
+	}
