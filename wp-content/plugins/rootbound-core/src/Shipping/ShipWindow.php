@@ -27,3 +27,15 @@ final class ShipWindow {
 			throw new \InvalidArgumentException( 'At least one ship day is required.' );
 		}
 	}
+
+	private function is_business_day( \DateTimeImmutable $d ): bool {
+		return (int) $d->format( 'N' ) <= 5 && ! in_array( $d->format( 'Y-m-d' ), $this->holidays, true );
+	}
+
+	/** Adds carrier business days (Mon–Fri, no holidays). */
+	public function add_business_days( \DateTimeImmutable $from, int $days ): \DateTimeImmutable {
+		$d = $from;
+		while ( $days > 0 ) {
+			$d = $d->modify( '+1 day' );
+			if ( $this->is_business_day( $d ) ) {
+				--$days;
