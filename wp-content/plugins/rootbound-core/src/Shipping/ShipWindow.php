@@ -50,3 +50,19 @@ final class ShipWindow {
 		// Same ISO week, and no weekend between ship and arrival.
 		return $arrival->format( 'o-W' ) === $ship_date->format( 'o-W' );
 	}
+
+	/**
+	 * Next date a plant can safely ship for an order placed at $now.
+	 */
+	public function next_ship_date( \DateTimeImmutable $now, int $max_transit_days = 3 ): \DateTimeImmutable {
+		$day = $now->setTime( 0, 0 );
+		if ( (int) $now->format( 'G' ) >= $this->cutoff_hour ) {
+			$day = $day->modify( '+1 day' );
+		}
+		for ( $i = 0; $i < 60; $i++ ) {
+			if (
+				in_array( (int) $day->format( 'N' ), $this->ship_days, true )
+				&& $this->is_business_day( $day )
+				&& $this->lands_before_weekend( $day, $max_transit_days )
+			) {
+				return $day;
