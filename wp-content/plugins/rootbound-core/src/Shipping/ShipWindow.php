@@ -83,3 +83,13 @@ final class ShipWindow {
 			'to'   => $this->add_business_days( $ship, max( $min_transit, $max_transit ) ),
 		);
 	}
+
+	/** Customer-facing countdown: seconds left before today's cutoff, or null if today isn't a ship day. */
+	public function seconds_to_cutoff( \DateTimeImmutable $now, int $max_transit_days = 3 ): ?int {
+		$today = $now->setTime( 0, 0 );
+		if ( (int) $now->format( 'G' ) >= $this->cutoff_hour || $this->next_ship_date( $now, $max_transit_days ) != $today ) {
+			return null;
+		}
+		return $now->setTime( $this->cutoff_hour, 0 )->getTimestamp() - $now->getTimestamp();
+	}
+}
