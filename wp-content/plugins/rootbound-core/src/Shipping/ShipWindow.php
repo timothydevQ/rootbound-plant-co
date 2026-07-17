@@ -66,3 +66,20 @@ final class ShipWindow {
 				&& $this->lands_before_weekend( $day, $max_transit_days )
 			) {
 				return $day;
+			}
+			$day = $day->modify( '+1 day' );
+		}
+		throw new \RuntimeException( 'No safe ship date within 60 days — check ship_days, holidays and transit.' );
+	}
+
+	/**
+	 * @return array{ship:\DateTimeImmutable,from:\DateTimeImmutable,to:\DateTimeImmutable}
+	 */
+	public function delivery_window( \DateTimeImmutable $now, int $min_transit, int $max_transit ): array {
+		$ship = $this->next_ship_date( $now, $max_transit );
+		return array(
+			'ship' => $ship,
+			'from' => $this->add_business_days( $ship, max( 1, $min_transit ) ),
+			'to'   => $this->add_business_days( $ship, max( $min_transit, $max_transit ) ),
+		);
+	}
