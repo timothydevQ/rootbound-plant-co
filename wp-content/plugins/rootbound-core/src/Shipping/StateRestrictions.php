@@ -25,3 +25,16 @@ final class StateRestrictions {
 			$list = array_map( static fn( $s ) => strtoupper( trim( (string) $s ) ), $item['restricted'] ?? array() );
 			if ( in_array( $state, $list, true ) ) {
 				$blocked[] = $item['name'];
+			}
+		}
+		return array_values( array_unique( $blocked ) );
+	}
+
+	/** Human message for checkout. */
+	public static function message( array $blocked, string $state ): string {
+		$names = count( $blocked ) > 1
+			? implode( ', ', array_slice( $blocked, 0, -1 ) ) . ' and ' . end( $blocked )
+			: (string) ( $blocked[0] ?? '' );
+		return sprintf( '%s can\'t be shipped to %s because of state agricultural rules. Please remove %s to continue.', $names, strtoupper( $state ), count( $blocked ) > 1 ? 'them' : 'it' );
+	}
+}
