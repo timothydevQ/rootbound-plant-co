@@ -54,3 +54,16 @@ class LivePlantsMethod extends \WC_Shipping_Method {
 		if ( ! $plants ) {
 			return;
 		}
+
+		$settings = new Settings();
+		$boxing   = new PlantBoxing();
+		$boxes    = $boxing->boxes( $plants );
+		$zone     = (int) apply_filters( 'rootbound_zone', ZoneDistance::zone( (string) $settings->get( 'origin_state' ), $state ), $state );
+		$climate  = ( new ClimateGuard() )->assess( $state, (int) wp_date( 'n' ) );
+		[ $min, $max ] = ZoneDistance::transit_days( $zone );
+		$window   = $settings->ship_window()->delivery_window( $settings->now(), $min, $max );
+
+		$cost      = $boxing->price( $boxes, $zone, $climate['fee_per_box'] );
+		$threshold = (float) $this->get_option( 'free_threshold', 99 );
+		$subtotal  = (float) ( $package['contents_cost'] ?? 0 );
+		$free      = $threshold > 0 && $subtotal >= $threshold;
