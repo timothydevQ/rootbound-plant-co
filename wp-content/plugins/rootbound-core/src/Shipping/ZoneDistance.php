@@ -40,3 +40,17 @@ final class ZoneDistance {
 			throw new \InvalidArgumentException( "Unknown state: {$from_state} or {$to_state}" );
 		}
 		[ $lat1, $lon1 ] = array_map( 'deg2rad', $a );
+		[ $lat2, $lon2 ] = array_map( 'deg2rad', $b );
+		$h = sin( ( $lat2 - $lat1 ) / 2 ) ** 2 + cos( $lat1 ) * cos( $lat2 ) * sin( ( $lon2 - $lon1 ) / 2 ) ** 2;
+		return 3958.8 * 2 * asin( min( 1.0, sqrt( $h ) ) );
+	}
+
+	public static function zone( string $from_state, string $to_state ): int {
+		if ( strtoupper( $from_state ) === strtoupper( $to_state ) ) {
+			return 2; // in-state: a state's own centroid distance is 0, but deliveries still travel
+		}
+		try {
+			$miles = self::miles( $from_state, $to_state );
+		} catch ( \InvalidArgumentException ) {
+			return 8; // territories / military addresses: price as the farthest zone
+		}
