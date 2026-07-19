@@ -29,3 +29,14 @@ final class ZoneDistance {
 		'UT' => array( 39.3, -111.7 ), 'VT' => array( 44.1, -72.7 ), 'VA' => array( 37.5, -78.9 ), 'WA' => array( 47.4, -120.5 ),
 		'WV' => array( 38.6, -80.6 ), 'WI' => array( 44.6, -89.9 ), 'WY' => array( 43.0, -107.6 ), 'PR' => array( 18.2, -66.5 ),
 	);
+
+	/** Upper mile bound for zones 1–7; anything farther is zone 8. */
+	private const BANDS = array( 1 => 50, 2 => 150, 3 => 300, 4 => 600, 5 => 1000, 6 => 1400, 7 => 1800 );
+
+	public static function miles( string $from_state, string $to_state ): float {
+		$a = self::CENTROIDS[ strtoupper( $from_state ) ] ?? null;
+		$b = self::CENTROIDS[ strtoupper( $to_state ) ] ?? null;
+		if ( ! $a || ! $b ) {
+			throw new \InvalidArgumentException( "Unknown state: {$from_state} or {$to_state}" );
+		}
+		[ $lat1, $lon1 ] = array_map( 'deg2rad', $a );
