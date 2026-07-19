@@ -1,0 +1,14 @@
+<?php
+/**
+ * GET /wp-json/rootbound/v1/ship-window?state=TX
+ *
+ * Time-dependent copy ("order in 2h 14m to ship today") can't live in edge-cached HTML,
+ * so the page ships a placeholder and the browser asks this endpoint. The response is
+ * cacheable for 5 minutes per state, so Cloudflare absorbs nearly all of the traffic.
+ * The state comes from the geo-hint Cloudflare Worker (<body data-rb-region>), or the
+ * customer's saved address.
+ *
+ * @package Rootbound\Core
+ */
+
+namespace Rootbound\Core\Shipping;
