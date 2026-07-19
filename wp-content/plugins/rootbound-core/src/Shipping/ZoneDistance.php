@@ -54,3 +54,17 @@ final class ZoneDistance {
 		} catch ( \InvalidArgumentException ) {
 			return 8; // territories / military addresses: price as the farthest zone
 		}
+		foreach ( self::BANDS as $zone => $max ) {
+			if ( $miles <= $max ) {
+				return $zone;
+			}
+		}
+		return 8;
+	}
+
+	/**
+	 * Transit days per zone (min, max). Zones 7–8 are upgraded to a priority service so even the
+	 * farthest box arrives within 4 business days — the longest a plant should spend in the dark.
+	 *
+	 * @return array{0:int,1:int}
+	 */
