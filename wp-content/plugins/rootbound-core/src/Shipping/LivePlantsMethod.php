@@ -26,3 +26,18 @@ class LivePlantsMethod extends \WC_Shipping_Method {
 		$this->method_description = __( 'Box packing by pot size, distance zones, seasonal heat/cool packs and safe ship windows.', 'rootbound-core' );
 		$this->supports           = array( 'shipping-zones', 'instance-settings', 'instance-settings-modal' );
 		$this->instance_form_fields = array(
+			'title'          => array( 'title' => __( 'Title', 'rootbound-core' ), 'type' => 'text', 'default' => __( 'Live plant delivery', 'rootbound-core' ) ),
+			'free_threshold' => array( 'title' => __( 'Free shipping over ($)', 'rootbound-core' ), 'type' => 'price', 'default' => '99', 'description' => __( 'Protection packs are still included free. 0 disables.', 'rootbound-core' ) ),
+		);
+		$this->init_settings();
+		$this->title   = (string) $this->get_option( 'title' );
+		$this->enabled = 'yes';
+		add_action( 'woocommerce_update_options_shipping_' . $this->id, array( $this, 'process_admin_options' ) );
+	}
+
+	/** @param array<string,mixed> $package */
+	public function calculate_shipping( $package = array() ): void {
+		$state = strtoupper( (string) ( $package['destination']['state'] ?? '' ) );
+		if ( 'US' !== ( $package['destination']['country'] ?? '' ) || '' === $state ) {
+			return;
+		}
