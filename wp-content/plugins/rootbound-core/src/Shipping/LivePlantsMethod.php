@@ -67,3 +67,18 @@ class LivePlantsMethod extends \WC_Shipping_Method {
 		$threshold = (float) $this->get_option( 'free_threshold', 99 );
 		$subtotal  = (float) ( $package['contents_cost'] ?? 0 );
 		$free      = $threshold > 0 && $subtotal >= $threshold;
+
+		$label = sprintf(
+			/* translators: 1: method title 2: ship date 3: arrival from 4: arrival to */
+			__( '%1$s — ships %2$s, arrives %3$s–%4$s', 'rootbound-core' ),
+			$free ? __( 'Free plant delivery', 'rootbound-core' ) : $this->title,
+			wp_date( 'D M j', $window['ship']->getTimestamp() ),
+			wp_date( 'M j', $window['from']->getTimestamp() ),
+			wp_date( 'M j', $window['to']->getTimestamp() )
+		);
+
+		$this->add_rate(
+			array(
+				'id'        => $this->get_rate_id(),
+				'label'     => $label,
+				'cost'      => $free ? 0 : $cost,
