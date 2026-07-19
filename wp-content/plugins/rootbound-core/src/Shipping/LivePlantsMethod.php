@@ -82,3 +82,16 @@ class LivePlantsMethod extends \WC_Shipping_Method {
 				'id'        => $this->get_rate_id(),
 				'label'     => $label,
 				'cost'      => $free ? 0 : $cost,
+				'package'   => $package,
+				'meta_data' => array(
+					'boxes'      => wp_json_encode( $boxes ),
+					'zone'       => $zone,
+					'priority'   => ZoneDistance::is_priority( $zone ) ? 'yes' : 'no',
+					'protection' => (string) $climate['protection'],
+					'ship_date'  => $window['ship']->format( 'Y-m-d' ),
+					'climate_hold' => $climate['hold'] ? 'yes' : 'no',
+				),
+			)
+		);
+	}
+}
