@@ -41,3 +41,16 @@ class LivePlantsMethod extends \WC_Shipping_Method {
 		if ( 'US' !== ( $package['destination']['country'] ?? '' ) || '' === $state ) {
 			return;
 		}
+
+		$plants = array();
+		foreach ( (array) $package['contents'] as $line ) {
+			$product = $line['data'] ?? null;
+			if ( ! $product instanceof \WC_Product || ! $product->needs_shipping() ) {
+				continue;
+			}
+			$profile  = CareAdmin::profile( $product );
+			$plants[] = array( 'pot_inches' => $profile ? $profile->pot_inches : 4, 'qty' => (int) $line['quantity'] );
+		}
+		if ( ! $plants ) {
+			return;
+		}
