@@ -68,3 +68,16 @@ final class ZoneDistance {
 	 *
 	 * @return array{0:int,1:int}
 	 */
+	public static function transit_days( int $zone ): array {
+		return match ( true ) {
+			$zone <= 2 => array( 1, 2 ),
+			$zone <= 4 => array( 2, 3 ),
+			default    => array( 3, 4 ),
+		};
+	}
+
+	/** Far zones ship priority (faster, pricier). */
+	public static function is_priority( int $zone ): bool {
+		return $zone >= 7;
+	}
+}
