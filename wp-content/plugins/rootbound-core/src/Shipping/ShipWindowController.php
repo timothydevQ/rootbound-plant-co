@@ -24,3 +24,18 @@ final class ShipWindowController {
 	public function register(): void {
 		add_action( 'rest_api_init', array( $this, 'routes' ) );
 	}
+
+	public function routes(): void {
+		register_rest_route(
+			'rootbound/v1',
+			'/ship-window',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => '__return_true',
+				'callback'            => array( $this, 'handle' ),
+				'args'                => array(
+					'state' => array( 'type' => 'string', 'default' => '', 'pattern' => '^[A-Za-z]{0,2}$' ),
+				),
+			)
+		);
+	}
