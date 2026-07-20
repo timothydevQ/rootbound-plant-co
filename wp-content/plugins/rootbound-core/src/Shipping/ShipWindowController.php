@@ -12,3 +12,15 @@
  */
 
 namespace Rootbound\Core\Shipping;
+
+use Rootbound\Core\Support\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+final class ShipWindowController {
+
+	public function __construct( private Settings $settings ) {}
+
+	public function register(): void {
+		add_action( 'rest_api_init', array( $this, 'routes' ) );
+	}
