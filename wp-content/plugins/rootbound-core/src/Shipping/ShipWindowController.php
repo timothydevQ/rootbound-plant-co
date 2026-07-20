@@ -54,3 +54,16 @@ final class ShipWindowController {
 				'state'             => $state ?: null,
 				'ship_date'         => $window['ship']->format( 'Y-m-d' ),
 				'ship_label'        => wp_date( 'l, M j', $window['ship']->getTimestamp() ),
+				'arrive_from'       => wp_date( 'M j', $window['from']->getTimestamp() ),
+				'arrive_to'         => wp_date( 'M j', $window['to']->getTimestamp() ),
+				// Absolute deadline, not a relative countdown: stays correct while the response sits in the edge cache.
+				'cutoff_at'         => ( static fn( ?int $s ) => null === $s ? null : $now->getTimestamp() + $s )( $sw->seconds_to_cutoff( $now, $max ) ),
+				'protection'        => $climate['protection'] ?? null,
+				'climate_note'      => $climate['note'] ?? '',
+				'hold'              => (bool) ( $climate['hold'] ?? false ),
+			)
+		);
+		$response->header( 'Cache-Control', 'public, max-age=60, s-maxage=300' );
+		return $response;
+	}
+}
