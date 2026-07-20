@@ -39,3 +39,18 @@ final class ShipWindowController {
 			)
 		);
 	}
+
+	public function handle( \WP_REST_Request $req ): \WP_REST_Response {
+		$state  = strtoupper( (string) $req['state'] );
+		$now    = $this->settings->now();
+		$zone   = $state ? ZoneDistance::zone( (string) $this->settings->get( 'origin_state' ), $state ) : 4;
+		[ $min, $max ] = ZoneDistance::transit_days( $zone );
+		$sw     = $this->settings->ship_window();
+		$window = $sw->delivery_window( $now, $min, $max );
+		$climate = $state ? ( new ClimateGuard() )->assess( $state, (int) $now->format( 'n' ) ) : null;
+
+		$response = new \WP_REST_Response(
+			array(
+				'state'             => $state ?: null,
+				'ship_date'         => $window['ship']->format( 'Y-m-d' ),
+				'ship_label'        => wp_date( 'l, M j', $window['ship']->getTimestamp() ),
