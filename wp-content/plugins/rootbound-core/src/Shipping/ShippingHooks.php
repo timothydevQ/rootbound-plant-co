@@ -35,3 +35,18 @@ final class ShippingHooks {
 		}
 		return $items;
 	}
+
+	private function destination_state(): string {
+		$customer = WC()->customer;
+		return $customer ? strtoupper( (string) ( $customer->get_shipping_state() ?: $customer->get_billing_state() ) ) : '';
+	}
+
+	/**
+	 * @param array<string,mixed> $data
+	 */
+	public function validate( array $data, \WP_Error $errors ): void {
+		$state   = strtoupper( (string) ( ! empty( $data['ship_to_different_address'] ) ? $data['shipping_state'] : $data['billing_state'] ) );
+		$blocked = StateRestrictions::blocked( $this->cart_items(), $state );
+		if ( $blocked ) {
+			$errors->add( 'rb_restricted', esc_html( StateRestrictions::message( $blocked, $state ) ) );
+		}
