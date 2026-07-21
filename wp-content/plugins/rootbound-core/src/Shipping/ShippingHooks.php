@@ -23,3 +23,15 @@ final class ShippingHooks {
 		add_action( 'woocommerce_checkout_create_order', array( $this, 'stamp_order' ), 10, 2 );
 		add_action( 'woocommerce_admin_order_data_after_shipping_address', array( $this, 'admin_panel' ) );
 	}
+
+	/** @return list<array{name:string,restricted:list<string>}> */
+	private function cart_items(): array {
+		$items = array();
+		foreach ( WC()->cart ? WC()->cart->get_cart() : array() as $line ) {
+			$p = $line['data'];
+			if ( $p instanceof \WC_Product ) {
+				$items[] = array( 'name' => $p->get_name(), 'restricted' => CareAdmin::restricted_states( $p ) );
+			}
+		}
+		return $items;
+	}
