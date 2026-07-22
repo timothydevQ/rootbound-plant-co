@@ -50,3 +50,18 @@ final class ShippingHooks {
 		if ( $blocked ) {
 			$errors->add( 'rb_restricted', esc_html( StateRestrictions::message( $blocked, $state ) ) );
 		}
+
+		$climate = ( new ClimateGuard() )->assess( $state ?: 'MI', (int) wp_date( 'n' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce verified the checkout nonce.
+		if ( $climate['hold'] && WC()->cart->needs_shipping() && empty( $_POST['rb_winter_ok'] ) ) {
+			$errors->add( 'rb_winter', esc_html__( 'It\'s deep winter at your address. Tick "Ship now with a heat pack" or choose local pickup — otherwise we\'ll hold your order until a mild week.', 'rootbound-core' ) );
+		}
+	}
+
+	public function cart_notice(): void {
+		$state   = $this->destination_state();
+		$blocked = StateRestrictions::blocked( $this->cart_items(), $state );
+		if ( $blocked && ! is_checkout() ) {
+			wc_add_notice( esc_html( StateRestrictions::message( $blocked, $state ) ), 'error' );
+		}
+	}
