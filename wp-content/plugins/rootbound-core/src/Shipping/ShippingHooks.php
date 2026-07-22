@@ -76,3 +76,16 @@ final class ShippingHooks {
 			return;
 		}
 		echo '<div class="rb-climate rb-climate--' . esc_attr( (string) $c['protection'] ) . '"><strong>' .
+			esc_html( 'heat_pack' === $c['protection'] ? __( 'Cold-weather packing included', 'rootbound-core' ) : __( 'Heat protection included', 'rootbound-core' ) ) .
+			'</strong> ' . esc_html( $c['note'] ) . '</div>';
+		if ( $c['hold'] ) {
+			echo '<p class="form-row"><label class="checkbox"><input type="checkbox" name="rb_winter_ok" value="1"> ' .
+				esc_html__( 'Ship now with a heat pack — I understand plants may still stress in extreme cold.', 'rootbound-core' ) . '</label></p>';
+		}
+	}
+
+	/** Copy the chosen rate's logistics data onto the order for the packing team. */
+	public function stamp_order( \WC_Order $order, array $data ): void {
+		foreach ( $order->get_shipping_methods() as $item ) {
+			if ( 'rootbound_live_plants' !== $item->get_method_id() ) {
+				continue;
