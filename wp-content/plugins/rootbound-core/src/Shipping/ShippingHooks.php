@@ -89,3 +89,12 @@ final class ShippingHooks {
 		foreach ( $order->get_shipping_methods() as $item ) {
 			if ( 'rootbound_live_plants' !== $item->get_method_id() ) {
 				continue;
+			}
+			$order->update_meta_data( '_rb_ship_date', (string) $item->get_meta( 'ship_date' ) );
+			$order->update_meta_data( '_rb_protection', (string) $item->get_meta( 'protection' ) );
+			$order->update_meta_data( '_rb_boxes', (string) $item->get_meta( 'boxes' ) );
+			$order->update_meta_data( '_rb_priority', (string) $item->get_meta( 'priority' ) );
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$order->update_meta_data( '_rb_winter_ok', empty( $_POST['rb_winter_ok'] ) ? 'no' : 'yes' );
+	}
