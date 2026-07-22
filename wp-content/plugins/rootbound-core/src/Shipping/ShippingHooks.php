@@ -98,3 +98,20 @@ final class ShippingHooks {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$order->update_meta_data( '_rb_winter_ok', empty( $_POST['rb_winter_ok'] ) ? 'no' : 'yes' );
 	}
+
+	public function admin_panel( \WC_Order $order ): void {
+		$ship = $order->get_meta( '_rb_ship_date' );
+		if ( ! $ship ) {
+			return;
+		}
+		$boxes = json_decode( (string) $order->get_meta( '_rb_boxes' ), true ) ?: array();
+		echo '<div class="rb-admin-logistics"><h3>' . esc_html__( 'Greenhouse', 'rootbound-core' ) . '</h3><p>';
+		echo '<strong>' . esc_html__( 'Ship on:', 'rootbound-core' ) . '</strong> ' . esc_html( $ship ) . '<br>';
+		echo '<strong>' . esc_html__( 'Boxes:', 'rootbound-core' ) . '</strong> ' . esc_html( implode( ', ', array_map( static fn( $t, $n ) => "{$n} × {$t}", array_keys( $boxes ), $boxes ) ) ) . '<br>';
+		echo '<strong>' . esc_html__( 'Protection:', 'rootbound-core' ) . '</strong> ' . esc_html( $order->get_meta( '_rb_protection' ) ?: 'none' );
+		if ( 'yes' === $order->get_meta( '_rb_priority' ) ) {
+			echo '<br><strong>' . esc_html__( 'PRIORITY SERVICE', 'rootbound-core' ) . '</strong>';
+		}
+		echo '</p></div>';
+	}
+}
