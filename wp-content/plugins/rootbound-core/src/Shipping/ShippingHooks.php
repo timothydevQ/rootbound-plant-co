@@ -65,3 +65,14 @@ final class ShippingHooks {
 			wc_add_notice( esc_html( StateRestrictions::message( $blocked, $state ) ), 'error' );
 		}
 	}
+
+	public function climate_notice(): void {
+		$state = $this->destination_state();
+		if ( '' === $state || ! WC()->cart->needs_shipping() ) {
+			return;
+		}
+		$c = ( new ClimateGuard() )->assess( $state, (int) wp_date( 'n' ) );
+		if ( ! $c['protection'] ) {
+			return;
+		}
+		echo '<div class="rb-climate rb-climate--' . esc_attr( (string) $c['protection'] ) . '"><strong>' .
