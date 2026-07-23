@@ -10,3 +10,11 @@
  *
  * @package Rootbound\Core
  */
+
+namespace Rootbound\Core\Giftcards;
+
+final class CodeFormat {
+
+	public const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+	public const PREFIX   = 'RB';
+	private const BODY    = 11;
