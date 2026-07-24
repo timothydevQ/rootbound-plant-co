@@ -18,3 +18,23 @@ final class CodeFormat {
 	public const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 	public const PREFIX   = 'RB';
 	private const BODY    = 11;
+
+	/** @param callable(int):string|null $random_bytes Injected for deterministic tests. */
+	public static function generate( ?callable $random_bytes = null ): string {
+		$random_bytes = $random_bytes ?? 'random_bytes';
+		$bytes        = $random_bytes( self::BODY );
+		$body         = '';
+		for ( $i = 0; $i < self::BODY; $i++ ) {
+			$body .= self::ALPHABET[ ord( $bytes[ $i ] ) % 32 ];
+		}
+		return self::format( $body . self::check_char( $body ) );
+	}
+
+	/** Uppercase, strip prefix/separators, map ambiguous letters. Returns the 12-char raw code. */
+	public static function normalize( string $input ): string {
+		$s = strtoupper( preg_replace( '/[\s\-_]/', '', $input ) ?? '' );
+		if ( str_starts_with( $s, self::PREFIX ) && 14 === strlen( $s ) ) {
+			$s = substr( $s, 2 );
+		}
+		return strtr( $s, array( 'O' => '0', 'I' => '1', 'L' => '1' ) );
+	}
