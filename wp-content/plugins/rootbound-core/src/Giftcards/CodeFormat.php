@@ -46,3 +46,14 @@ final class CodeFormat {
 		}
 		return self::check_char( substr( $raw, 0, self::BODY ) ) === $raw[ self::BODY ];
 	}
+
+	/** RB-XXXX-XXXX-XXXX */
+	public static function format( string $raw ): string {
+		$raw = self::normalize( $raw );
+		return self::PREFIX . '-' . implode( '-', str_split( $raw, 4 ) );
+	}
+
+	/** Last 4 characters for display ("ending in 7KQ2") — never show the full code after issue. */
+	public static function last4( string $input ): string {
+		return substr( self::normalize( $input ), -4 );
+	}
