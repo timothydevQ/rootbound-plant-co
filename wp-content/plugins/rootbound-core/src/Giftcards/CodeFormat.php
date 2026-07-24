@@ -57,3 +57,17 @@ final class CodeFormat {
 	public static function last4( string $input ): string {
 		return substr( self::normalize( $input ), -4 );
 	}
+
+	/** Stored instead of the code itself; a database leak doesn't leak spendable codes. */
+	public static function hash( string $input, string $pepper ): string {
+		return hash_hmac( 'sha256', self::normalize( $input ), $pepper );
+	}
+
+	private static function check_char( string $body ): string {
+		$sum = 0;
+		foreach ( str_split( $body ) as $i => $c ) {
+			$sum += ( $i + 1 ) * strpos( self::ALPHABET, $c );
+		}
+		return self::ALPHABET[ $sum % 32 ];
+	}
+}
