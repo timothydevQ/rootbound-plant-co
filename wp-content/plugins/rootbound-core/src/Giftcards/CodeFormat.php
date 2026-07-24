@@ -38,3 +38,11 @@ final class CodeFormat {
 		}
 		return strtr( $s, array( 'O' => '0', 'I' => '1', 'L' => '1' ) );
 	}
+
+	public static function is_valid( string $input ): bool {
+		$raw = self::normalize( $input );
+		if ( 12 !== strlen( $raw ) || strspn( $raw, self::ALPHABET ) !== 12 ) {
+			return false;
+		}
+		return self::check_char( substr( $raw, 0, self::BODY ) ) === $raw[ self::BODY ];
+	}
