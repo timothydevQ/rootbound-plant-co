@@ -46,3 +46,21 @@ final class Issuer {
 		</div>
 		<?php
 	}
+
+	public function validate( bool $passed, int $product_id ): bool {
+		$product = wc_get_product( $product_id );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- add-to-cart form; data is sanitised below.
+		if ( $product && self::is_giftcard( $product ) && ! is_email( sanitize_email( wp_unslash( $_POST['rb_gc_email'] ?? '' ) ) ) ) {
+			wc_add_notice( __( 'Please enter a valid recipient email for the gift card.', 'rootbound-core' ), 'error' );
+			return false;
+		}
+		return $passed;
+	}
+
+	/** @param array<string,mixed> $data */
+	public function cart_data( array $data, int $product_id ): array {
+		$product = wc_get_product( $product_id );
+		if ( $product && self::is_giftcard( $product ) ) {
+			// phpcs:disable WordPress.Security.NonceVerification.Missing
+			$data['rb_gc'] = array(
+				'email'   => sanitize_email( wp_unslash( $_POST['rb_gc_email'] ?? '' ) ),
