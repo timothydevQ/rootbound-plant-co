@@ -114,3 +114,19 @@ final class Issuer {
 			$order->add_order_note( sprintf( 'Issued %d gift card(s) to %s (ending %s).', count( $last4 ), $meta['email'], implode( ', ', $last4 ) ) );
 		}
 	}
+
+	/** @param array{email:string,name:string,message:string} $meta */
+	private function email( array $meta, string $code, float $amount, \WC_Order $order, \DateTimeImmutable $expires ): void {
+		$mailer  = WC()->mailer();
+		$from    = trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() );
+		$heading = sprintf( /* translators: %s: amount */ __( 'You\'ve received a %s Rootbound gift card', 'rootbound-core' ), wp_strip_all_tags( wc_price( $amount ) ) );
+		$body    = '<p>' . esc_html( sprintf( /* translators: 1: recipient 2: sender */ __( 'Hi %1$s — %2$s sent you a Rootbound gift card.', 'rootbound-core' ), $meta['name'] ?: __( 'there', 'rootbound-core' ), $from ) ) . '</p>';
+		if ( $meta['message'] ) {
+			$body .= '<blockquote style="border-left:3px solid #4f7a5a;padding-left:12px;font-style:italic">' . nl2br( esc_html( $meta['message'] ) ) . '</blockquote>';
+		}
+		$body .= '<p style="font-size:22px;font-weight:bold;letter-spacing:2px;font-family:monospace">' . esc_html( $code ) . '</p>';
+		$body .= '<p>' . esc_html( sprintf( /* translators: %s: date */ __( 'Enter it at checkout. Valid until %s.', 'rootbound-core' ), wp_date( 'F j, Y', $expires->getTimestamp() ) ) ) . '</p>';
+		$body .= '<p><a href="' . esc_url( add_query_arg( array( 'utm_source' => 'giftcard', 'utm_medium' => 'email' ), wc_get_page_permalink( 'shop' ) ) ) . '">' . esc_html__( 'Start shopping →', 'rootbound-core' ) . '</a></p>';
+		$mailer->send( $meta['email'], $heading, $mailer->wrap_message( $heading, $body ), array( 'Content-Type: text/html; charset=UTF-8' ) );
+	}
+}
