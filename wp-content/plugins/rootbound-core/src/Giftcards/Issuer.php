@@ -37,3 +37,12 @@ final class Issuer {
 		}
 		?>
 		<div class="rb-giftcard-fields">
+			<p class="form-row"><label for="rb_gc_email"><?php esc_html_e( 'Recipient email', 'rootbound-core' ); ?> <abbr class="required" title="required">*</abbr></label>
+				<input type="email" id="rb_gc_email" name="rb_gc_email" required autocomplete="off"></p>
+			<p class="form-row"><label for="rb_gc_name"><?php esc_html_e( 'Recipient name', 'rootbound-core' ); ?></label>
+				<input type="text" id="rb_gc_name" name="rb_gc_name" maxlength="60"></p>
+			<p class="form-row"><label for="rb_gc_message"><?php esc_html_e( 'Message (optional)', 'rootbound-core' ); ?></label>
+				<textarea id="rb_gc_message" name="rb_gc_message" maxlength="240" rows="3"></textarea></p>
+		</div>
+		<?php
+	}
