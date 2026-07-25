@@ -25,3 +25,15 @@ final class Issuer {
 		add_action( 'woocommerce_order_status_processing', array( $this, 'issue_for_order' ) );
 		add_action( 'woocommerce_order_status_completed', array( $this, 'issue_for_order' ) );
 	}
+
+	public static function is_giftcard( \WC_Product $p ): bool {
+		return 'yes' === get_post_meta( $p->get_parent_id() ?: $p->get_id(), '_rb_is_giftcard', true );
+	}
+
+	public function fields(): void {
+		global $product;
+		if ( ! $product instanceof \WC_Product || ! self::is_giftcard( $product ) ) {
+			return;
+		}
+		?>
+		<div class="rb-giftcard-fields">
