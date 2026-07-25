@@ -104,3 +104,13 @@ final class Issuer {
 			}
 			$unit  = round( (float) $item->get_total() / max( 1, $item->get_quantity() ), 2 );
 			$last4 = array();
+			for ( $i = 0; $i < $item->get_quantity(); $i++ ) {
+				$card    = $this->ledger->issue( $unit, $order->get_currency(), $order_id, $meta['email'], $expires );
+				$last4[] = CodeFormat::last4( $card['code'] );
+				$this->email( $meta, $card['code'], $unit, $order, $expires );
+			}
+			$item->update_meta_data( '_rb_gc_issued', implode( ',', $last4 ) );
+			$item->save();
+			$order->add_order_note( sprintf( 'Issued %d gift card(s) to %s (ending %s).', count( $last4 ), $meta['email'], implode( ', ', $last4 ) ) );
+		}
+	}
