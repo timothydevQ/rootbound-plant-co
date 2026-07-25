@@ -11,3 +11,13 @@ namespace Rootbound\Core\Giftcards;
 defined( 'ABSPATH' ) || exit;
 
 final class Ledger {
+
+	private function cards(): string {
+		global $wpdb;
+		return $wpdb->prefix . 'rb_giftcards';
+	}
+
+	private function tx(): string {
+		global $wpdb;
+		return $wpdb->prefix . 'rb_giftcard_tx';
+	}
