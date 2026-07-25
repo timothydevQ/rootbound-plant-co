@@ -64,3 +64,19 @@ final class Issuer {
 			// phpcs:disable WordPress.Security.NonceVerification.Missing
 			$data['rb_gc'] = array(
 				'email'   => sanitize_email( wp_unslash( $_POST['rb_gc_email'] ?? '' ) ),
+				'name'    => sanitize_text_field( wp_unslash( $_POST['rb_gc_name'] ?? '' ) ),
+				'message' => sanitize_textarea_field( wp_unslash( $_POST['rb_gc_message'] ?? '' ) ),
+			);
+			// phpcs:enable
+			$data['unique_key'] = wp_generate_uuid4(); // separate cart lines per recipient
+		}
+		return $data;
+	}
+
+	/** @param array<int,array<string,string>> $display */
+	public function display( array $display, array $item ): array {
+		if ( ! empty( $item['rb_gc']['email'] ) ) {
+			$display[] = array( 'name' => __( 'To', 'rootbound-core' ), 'value' => esc_html( trim( $item['rb_gc']['name'] . ' <' . $item['rb_gc']['email'] . '>' ) ) );
+		}
+		return $display;
+	}
