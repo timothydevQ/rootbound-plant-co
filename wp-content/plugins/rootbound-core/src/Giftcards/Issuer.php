@@ -80,3 +80,10 @@ final class Issuer {
 		}
 		return $display;
 	}
+
+	public function line_meta( \WC_Order_Item_Product $item, string $key, array $values ): void {
+		if ( ! empty( $values['rb_gc'] ) ) {
+			$item->add_meta_data( 'Recipient', $values['rb_gc']['email'], true );
+			$item->add_meta_data( '_rb_gc', $values['rb_gc'], true );
+		}
+	}
