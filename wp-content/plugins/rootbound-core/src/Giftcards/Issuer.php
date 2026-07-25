@@ -87,3 +87,20 @@ final class Issuer {
 			$item->add_meta_data( '_rb_gc', $values['rb_gc'], true );
 		}
 	}
+
+	public function issue_for_order( int $order_id ): void {
+		$order = wc_get_order( $order_id );
+		if ( ! $order || ! $order->is_paid() ) {
+			return;
+		}
+		$years   = max( 1, (int) $this->settings->get( 'giftcard_expiry_years' ) );
+		$expires = ( new \DateTimeImmutable( 'now', wp_timezone() ) )->modify( "+{$years} years" );
+
+		foreach ( $order->get_items() as $item ) {
+			/** @var \WC_Order_Item_Product $item */
+			$meta = $item->get_meta( '_rb_gc' );
+			if ( ! is_array( $meta ) || $item->get_meta( '_rb_gc_issued' ) ) {
+				continue;
+			}
+			$unit  = round( (float) $item->get_total() / max( 1, $item->get_quantity() ), 2 );
+			$last4 = array();
