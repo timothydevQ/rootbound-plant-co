@@ -21,3 +21,19 @@ final class Ledger {
 		global $wpdb;
 		return $wpdb->prefix . 'rb_giftcard_tx';
 	}
+
+	private function pepper(): string {
+		// Dedicated secret: rotating WordPress auth salts must never invalidate customers' cards.
+		return defined( 'ROOTBOUND_GIFTCARD_PEPPER' ) ? (string) ROOTBOUND_GIFTCARD_PEPPER : wp_salt( 'rootbound_giftcard' );
+	}
+
+	/**
+	 * Creates a card and returns the plaintext code — the only time it exists outside the customer's inbox.
+	 *
+	 * @return array{id:int,code:string}
+	 */
+	public function issue( float $amount, string $currency, ?int $order_id, ?string $email, ?\DateTimeImmutable $expires ): array {
+		global $wpdb;
+		if ( $amount <= 0 ) {
+			throw new \InvalidArgumentException( 'Gift card amount must be positive.' );
+		}
