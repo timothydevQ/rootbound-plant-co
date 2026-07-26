@@ -89,3 +89,12 @@ final class Ledger {
 				"UPDATE {$this->cards()} SET balance = balance - %f WHERE id = %d AND status = 'active' AND balance >= %f", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				$amount,
 				$card_id,
+				$amount
+			)
+		);
+		if ( 1 !== $rows ) {
+			return false;
+		}
+		$this->log( $card_id, $order_id, -$amount, 'debit', 'Order #' . $order_id );
+		return true;
+	}
