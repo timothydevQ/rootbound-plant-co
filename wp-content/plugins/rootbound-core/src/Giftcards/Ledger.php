@@ -63,3 +63,19 @@ final class Ledger {
 		}
 		throw new \RuntimeException( 'Could not issue gift card.' );
 	}
+
+	/** @return array<string,mixed>|null Active, unexpired card or null. */
+	public function find( string $code ): ?array {
+		global $wpdb;
+		if ( ! CodeFormat::is_valid( $code ) ) {
+			return null;
+		}
+		$row = $wpdb->get_row(
+			$wpdb->prepare( "SELECT * FROM {$this->cards()} WHERE code_hash = %s AND status = 'active'", CodeFormat::hash( $code, $this->pepper() ) ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			ARRAY_A
+		);
+		if ( ! $row || ( $row['expires_at'] && strtotime( $row['expires_at'] . ' UTC' ) < time() ) ) {
+			return null;
+		}
+		return $row;
+	}
