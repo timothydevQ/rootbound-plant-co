@@ -37,3 +37,16 @@ final class Ledger {
 		if ( $amount <= 0 ) {
 			throw new \InvalidArgumentException( 'Gift card amount must be positive.' );
 		}
+		for ( $attempt = 0; $attempt < 5; $attempt++ ) {
+			$code = CodeFormat::generate();
+			$ok   = $wpdb->insert(
+				$this->cards(),
+				array(
+					'code_hash'       => CodeFormat::hash( $code, $this->pepper() ),
+					'last4'           => CodeFormat::last4( $code ),
+					'initial_amount'  => $amount,
+					'balance'         => $amount,
+					'currency'        => $currency,
+					'order_id'        => $order_id,
+					'recipient_email' => $email,
+					'created_at'      => current_time( 'mysql', true ),
