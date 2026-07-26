@@ -79,3 +79,13 @@ final class Ledger {
 		}
 		return $row;
 	}
+
+	/** Atomically debits; false if the balance changed underneath us. */
+	public function debit( int $card_id, float $amount, int $order_id ): bool {
+		global $wpdb;
+		$amount = round( $amount, 2 );
+		$rows   = $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$this->cards()} SET balance = balance - %f WHERE id = %d AND status = 'active' AND balance >= %f", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$amount,
+				$card_id,
