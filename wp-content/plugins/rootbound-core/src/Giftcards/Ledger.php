@@ -50,3 +50,16 @@ final class Ledger {
 					'order_id'        => $order_id,
 					'recipient_email' => $email,
 					'created_at'      => current_time( 'mysql', true ),
+					'expires_at'      => $expires ? $expires->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' ) : null,
+				),
+				array( '%s', '%s', '%f', '%f', '%s', '%d', '%s', '%s', '%s' )
+			);
+			if ( $ok ) {
+				$id = (int) $wpdb->insert_id;
+				$this->log( $id, $order_id, $amount, 'issue', 'Issued' );
+				return array( 'id' => $id, 'code' => $code );
+			}
+			// Unique-key collision on code_hash (astronomically unlikely) → try a new code.
+		}
+		throw new \RuntimeException( 'Could not issue gift card.' );
+	}
