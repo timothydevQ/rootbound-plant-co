@@ -23,3 +23,18 @@ defined( 'ABSPATH' ) || exit;
 final class Redemption {
 
 	private const SESSION = 'rb_giftcards';
+
+	public function __construct( private Ledger $ledger ) {}
+
+	public function register(): void {
+		add_action( 'woocommerce_review_order_before_payment', array( $this, 'field' ), 8 );
+		add_action( 'wc_ajax_rb_apply_giftcard', array( $this, 'ajax_apply' ) );
+		add_action( 'wc_ajax_rb_remove_giftcard', array( $this, 'ajax_remove' ) );
+		add_action( 'woocommerce_cart_calculate_fees', array( $this, 'apply_fees' ), 99 );
+		add_action( 'woocommerce_checkout_create_order_fee_item', array( $this, 'tag_fee' ), 10, 4 );
+		add_action( 'woocommerce_checkout_order_processed', array( $this, 'debit' ), 5, 3 );
+		foreach ( array( 'cancelled', 'failed', 'refunded' ) as $status ) {
+			add_action( "woocommerce_order_status_{$status}", array( $this, 'reverse' ) );
+		}
+		add_action( 'wp_enqueue_scripts', array( $this, 'assets' ) );
+	}
