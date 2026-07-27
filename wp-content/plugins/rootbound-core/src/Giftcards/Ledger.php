@@ -124,3 +124,20 @@ final class Ledger {
 		global $wpdb;
 		return (float) $wpdb->get_var( "SELECT COALESCE(SUM(balance),0) FROM {$this->cards()} WHERE status = 'active'" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
+
+	private function log( int $card_id, ?int $order_id, float $amount, string $type, string $note ): void {
+		global $wpdb;
+		$wpdb->insert(
+			$this->tx(),
+			array(
+				'card_id'    => $card_id,
+				'order_id'   => $order_id,
+				'amount'     => round( $amount, 2 ),
+				'type'       => $type,
+				'note'       => $note,
+				'created_at' => current_time( 'mysql', true ),
+			),
+			array( '%d', '%d', '%f', '%s', '%s', '%s' )
+		);
+	}
+}
