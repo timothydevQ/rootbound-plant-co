@@ -118,3 +118,9 @@ final class Ledger {
 		}
 		return $restored;
 	}
+
+	/** Outstanding liability (unspent balances) — an accounting number the owner needs. */
+	public function liability(): float {
+		global $wpdb;
+		return (float) $wpdb->get_var( "SELECT COALESCE(SUM(balance),0) FROM {$this->cards()} WHERE status = 'active'" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	}
