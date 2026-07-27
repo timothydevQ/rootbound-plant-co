@@ -11,3 +11,15 @@
  *
  * @package Rootbound\Core
  */
+
+namespace Rootbound\Core\Giftcards;
+
+use Rootbound\Core\Security\Hardening;
+use Rootbound\Core\Security\RateLimiter;
+use Rootbound\Core\Security\TransientStore;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Redemption {
+
+	private const SESSION = 'rb_giftcards';
