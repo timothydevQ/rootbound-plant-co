@@ -49,3 +49,14 @@ final class Redemption {
 			return;
 		}
 		wp_enqueue_script( 'rootbound-checkout', ROOTBOUND_URL . 'assets/js/checkout.js', array( 'jquery', 'wc-checkout' ), ROOTBOUND_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_localize_script(
+			'rootbound-checkout',
+			'RootboundCheckout',
+			array(
+				'apply'  => \WC_AJAX::get_endpoint( 'rb_apply_giftcard' ),
+				'remove' => \WC_AJAX::get_endpoint( 'rb_remove_giftcard' ),
+				'nonce'  => wp_create_nonce( 'rb_giftcard' ),
+			)
+		);
+		wp_enqueue_style( 'rootbound', ROOTBOUND_URL . 'assets/css/rootbound.css', array(), ROOTBOUND_VERSION );
+	}
