@@ -38,3 +38,14 @@ final class Redemption {
 		}
 		add_action( 'wp_enqueue_scripts', array( $this, 'assets' ) );
 	}
+
+	/** @return array<int,string> card_id => last4 */
+	private function applied(): array {
+		return WC()->session ? (array) WC()->session->get( self::SESSION, array() ) : array();
+	}
+
+	public function assets(): void {
+		if ( ! is_checkout() || is_order_received_page() ) {
+			return;
+		}
+		wp_enqueue_script( 'rootbound-checkout', ROOTBOUND_URL . 'assets/js/checkout.js', array( 'jquery', 'wc-checkout' ), ROOTBOUND_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
