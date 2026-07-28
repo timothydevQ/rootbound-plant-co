@@ -60,3 +60,21 @@ final class Redemption {
 		);
 		wp_enqueue_style( 'rootbound', ROOTBOUND_URL . 'assets/css/rootbound.css', array(), ROOTBOUND_VERSION );
 	}
+
+	public function field(): void {
+		?>
+		<details class="rb-giftcard" <?php echo $this->applied() ? 'open' : ''; ?>>
+			<summary><?php esc_html_e( 'Have a gift card?', 'rootbound-core' ); ?></summary>
+			<div class="rb-giftcard__row">
+				<label for="rb_gc_code" class="screen-reader-text"><?php esc_html_e( 'Gift card code', 'rootbound-core' ); ?></label>
+				<input id="rb_gc_code" type="text" placeholder="RB-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+				<button type="button" class="button" data-rb-gc-apply><?php esc_html_e( 'Apply', 'rootbound-core' ); ?></button>
+			</div>
+			<?php foreach ( $this->applied() as $id => $last4 ) : ?>
+				<p class="rb-giftcard__applied"><?php echo esc_html( sprintf( /* translators: %s: last 4 */ __( 'Gift card ending %s applied', 'rootbound-core' ), $last4 ) ); ?>
+					<button type="button" class="rb-link" data-rb-gc-remove="<?php echo esc_attr( (string) $id ); ?>"><?php esc_html_e( 'Remove', 'rootbound-core' ); ?></button></p>
+			<?php endforeach; ?>
+			<p class="rb-giftcard__msg" role="status"></p>
+		</details>
+		<?php
+	}
