@@ -78,3 +78,13 @@ final class Redemption {
 		</details>
 		<?php
 	}
+
+	public function ajax_apply(): void {
+		check_ajax_referer( 'rb_giftcard', 'nonce' );
+		$limiter = new RateLimiter( new TransientStore(), 5, 1 / 60 ); // 5 tries, then 1/minute
+		if ( ! $limiter->attempt( 'gc|' . Hardening::client_ip() ) ) {
+			wp_send_json_error( array( 'message' => __( 'Too many attempts. Please wait a minute and try again.', 'rootbound-core' ) ), 429 );
+		}
+		$code = sanitize_text_field( wp_unslash( $_POST['code'] ?? '' ) );
+		if ( ! CodeFormat::is_valid( $code ) ) {
+			wp_send_json_error( array( 'message' => __( 'That code isn\'t in the right format. Please check it and try again.', 'rootbound-core' ) ) );
