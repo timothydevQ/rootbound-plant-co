@@ -88,3 +88,18 @@ final class Redemption {
 		$code = sanitize_text_field( wp_unslash( $_POST['code'] ?? '' ) );
 		if ( ! CodeFormat::is_valid( $code ) ) {
 			wp_send_json_error( array( 'message' => __( 'That code isn\'t in the right format. Please check it and try again.', 'rootbound-core' ) ) );
+		}
+		$card = $this->ledger->find( $code );
+		if ( ! $card || (float) $card['balance'] <= 0 ) {
+			wp_send_json_error( array( 'message' => __( 'This gift card is used up, expired, or not recognised.', 'rootbound-core' ) ) );
+		}
+		$applied                     = $this->applied();
+		$applied[ (int) $card['id'] ] = (string) $card['last4'];
+		WC()->session->set( self::SESSION, $applied );
+		wp_send_json_success(
+			array(
+				/* translators: %s: balance */
+				'message' => sprintf( __( 'Gift card applied. Remaining balance: %s', 'rootbound-core' ), wp_strip_all_tags( wc_price( (float) $card['balance'] ) ) ),
+			)
+		);
+	}
