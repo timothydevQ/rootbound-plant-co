@@ -154,3 +154,15 @@ final class Redemption {
 			$item->add_meta_data( '_rb_gc_card', (int) substr( $fee->id, 6 ), true );
 		}
 	}
+
+	/**
+	 * @param int                 $order_id
+	 * @param array<string,mixed> $posted
+	 * @param \WC_Order           $order
+	 * @throws \Exception Stops checkout if a card can no longer cover its share.
+	 */
+	public function debit( $order_id, $posted, $order ): void {
+		$debited = array();
+		foreach ( $order->get_fees() as $fee ) {
+			$card = (int) $fee->get_meta( '_rb_gc_card' );
+			if ( ! $card ) {
