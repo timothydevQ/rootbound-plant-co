@@ -111,3 +111,22 @@ final class Redemption {
 		WC()->session->set( self::SESSION, $applied );
 		wp_send_json_success();
 	}
+
+	private function card_balance( int $id ): float {
+		global $wpdb;
+		return (float) $wpdb->get_var( $wpdb->prepare( "SELECT balance FROM {$wpdb->prefix}rb_giftcards WHERE id = %d AND status = 'active' AND (expires_at IS NULL OR expires_at > UTC_TIMESTAMP())", $id ) );
+	}
+
+	public function apply_fees( \WC_Cart $cart ): void {
+		$applied = $this->applied();
+		if ( ! $applied ) {
+			return;
+		}
+		$other_fees = 0.0;
+		foreach ( $cart->fees_api()->get_fees() as $fee ) {
+			$other_fees += (float) $fee->amount + (float) ( $fee->tax ?? 0 );
+		}
+		$due = (float) $cart->get_subtotal() + (float) $cart->get_subtotal_tax()
+			- (float) $cart->get_discount_total() - (float) $cart->get_discount_tax()
+			+ (float) $cart->get_shipping_total() + (float) $cart->get_shipping_tax()
+			+ $other_fees;
