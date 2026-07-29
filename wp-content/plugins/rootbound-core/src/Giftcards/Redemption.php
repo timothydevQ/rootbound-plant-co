@@ -130,3 +130,13 @@ final class Redemption {
 			- (float) $cart->get_discount_total() - (float) $cart->get_discount_tax()
 			+ (float) $cart->get_shipping_total() + (float) $cart->get_shipping_tax()
 			+ $other_fees;
+
+		foreach ( $applied as $id => $last4 ) {
+			$use = min( $this->card_balance( (int) $id ), max( 0.0, $due ) );
+			if ( $use <= 0 ) {
+				continue;
+			}
+			$cart->fees_api()->add_fee(
+				array(
+					'id'      => 'rb-gc-' . $id,
+					/* translators: %s: last 4 */
