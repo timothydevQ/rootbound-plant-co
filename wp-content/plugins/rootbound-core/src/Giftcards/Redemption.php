@@ -103,3 +103,11 @@ final class Redemption {
 			)
 		);
 	}
+
+	public function ajax_remove(): void {
+		check_ajax_referer( 'rb_giftcard', 'nonce' );
+		$applied = $this->applied();
+		unset( $applied[ absint( $_POST['id'] ?? 0 ) ] );
+		WC()->session->set( self::SESSION, $applied );
+		wp_send_json_success();
+	}
