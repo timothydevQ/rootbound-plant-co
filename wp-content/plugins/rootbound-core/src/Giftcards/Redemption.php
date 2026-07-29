@@ -140,3 +140,17 @@ final class Redemption {
 				array(
 					'id'      => 'rb-gc-' . $id,
 					/* translators: %s: last 4 */
+					'name'    => sprintf( __( 'Gift card ••%s', 'rootbound-core' ), $last4 ),
+					'amount'  => -round( $use, 2 ),
+					'taxable' => false,
+				)
+			);
+			$due -= $use;
+		}
+	}
+
+	public function tag_fee( \WC_Order_Item_Fee $item, string $fee_key, object $fee, \WC_Order $order ): void {
+		if ( str_starts_with( (string) ( $fee->id ?? '' ), 'rb-gc-' ) ) {
+			$item->add_meta_data( '_rb_gc_card', (int) substr( $fee->id, 6 ), true );
+		}
+	}
