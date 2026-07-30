@@ -166,3 +166,16 @@ final class Redemption {
 		foreach ( $order->get_fees() as $fee ) {
 			$card = (int) $fee->get_meta( '_rb_gc_card' );
 			if ( ! $card ) {
+				continue;
+			}
+			if ( ! $this->ledger->debit( $card, abs( (float) $fee->get_total() ), (int) $order_id ) ) {
+				if ( $debited ) {
+					$this->ledger->reverse_order( (int) $order_id );
+				}
+				WC()->session->set( self::SESSION, array() );
+				$order->update_status( 'failed', 'Gift card balance changed during checkout.' );
+				throw new \Exception( esc_html__( 'A gift card on this order was just used elsewhere. We removed it — please review your total and try again.', 'rootbound-core' ) );
+			}
+			$debited[] = $card;
+		}
+		if ( $debited ) {
