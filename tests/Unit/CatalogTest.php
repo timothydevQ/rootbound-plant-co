@@ -19,3 +19,17 @@ final class CatalogTest extends TestCase {
 			6 => new CareProfile( 'bright', 'medium', 3, false, 10 ), // fiddle leaf fig
 		);
 	}
+
+	public function test_profile_validation(): void {
+		$this->expectException( \InvalidArgumentException::class );
+		new CareProfile( 'sunny', 'low', 1, true, 4 );
+	}
+
+	public function test_from_array_is_lenient(): void {
+		$this->assertNull( CareProfile::from_array( 'nope' ) );
+		$this->assertNull( CareProfile::from_array( array( 'light' => 'low', 'water' => 'low', 'difficulty' => 9, 'pot_inches' => 4 ) ) );
+		$p = CareProfile::from_array( array( 'light' => 'low', 'water' => 'low', 'difficulty' => '1', 'pet_safe' => 'true', 'pot_inches' => '6' ) );
+		$this->assertNotNull( $p );
+		$this->assertTrue( $p->pet_safe );
+		$this->assertSame( 6, $p->pot_inches );
+	}
