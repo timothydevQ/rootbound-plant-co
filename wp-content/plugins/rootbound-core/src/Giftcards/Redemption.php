@@ -179,3 +179,15 @@ final class Redemption {
 			$debited[] = $card;
 		}
 		if ( $debited ) {
+			$order->add_order_note( sprintf( 'Gift card(s) debited: #%s', implode( ', #', $debited ) ) );
+			WC()->session->set( self::SESSION, array() );
+		}
+	}
+
+	public function reverse( int $order_id ): void {
+		$restored = $this->ledger->reverse_order( $order_id );
+		if ( $restored > 0 ) {
+			wc_get_order( $order_id )?->add_order_note( sprintf( 'Restored %s to gift card(s).', wp_strip_all_tags( wc_price( $restored ) ) ) );
+		}
+	}
+}
