@@ -58,3 +58,15 @@ final class CatalogTest extends TestCase {
 		$this->assertContains( 'Fine if you travel — water every few weeks', $recs[0]['reasons'] );
 		$this->assertContains( 'Non-toxic to cats and dogs', $recs[0]['reasons'] );
 	}
+
+	public function test_beginner_is_steered_away_from_expert_plants(): void {
+		$recs = ( new PlantFinder() )->recommend( $this->catalog(), array( 'light' => 'medium', 'pets' => true, 'experience' => 'beginner', 'away' => false ), 3 );
+		$this->assertSame( 3, end( $recs )['id'] ); // calathea (expert) ranks last
+	}
+
+	public function test_limit_and_validation(): void {
+		$this->assertCount( 1, ( new PlantFinder() )->recommend( $this->catalog(), array( 'light' => 'bright', 'experience' => 'some' ), 1 ) );
+		$this->expectException( \InvalidArgumentException::class );
+		( new PlantFinder() )->recommend( $this->catalog(), array( 'light' => 'dark', 'experience' => 'some' ) );
+	}
+}
