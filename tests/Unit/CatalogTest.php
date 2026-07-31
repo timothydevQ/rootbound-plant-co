@@ -33,3 +33,16 @@ final class CatalogTest extends TestCase {
 		$this->assertTrue( $p->pet_safe );
 		$this->assertSame( 6, $p->pot_inches );
 	}
+
+	public function test_badges(): void {
+		$keys = array_column( ( new CareProfile( 'low', 'low', 1, true, 4 ) )->badges(), 'key' );
+		$this->assertSame( array( 'pet-safe', 'easy', 'low-light' ), $keys );
+		$this->assertSame( array(), ( new CareProfile( 'bright', 'high', 3, false, 10 ) )->badges() );
+	}
+
+	public function test_pets_filter_is_absolute(): void {
+		$recs = ( new PlantFinder() )->recommend( $this->catalog(), array( 'light' => 'bright', 'pets' => true, 'experience' => 'expert', 'away' => false ), 10 );
+		$this->assertSame( array( 3, 4, 5 ), array_values( array_intersect( array( 3, 4, 5 ), array_column( $recs, 'id' ) ) ) );
+		$this->assertNotContains( 1, array_column( $recs, 'id' ) );
+		$this->assertNotContains( 6, array_column( $recs, 'id' ) );
+	}
