@@ -46,3 +46,15 @@ final class CatalogTest extends TestCase {
 		$this->assertNotContains( 1, array_column( $recs, 'id' ) );
 		$this->assertNotContains( 6, array_column( $recs, 'id' ) );
 	}
+
+	public function test_never_recommends_plants_needing_more_light(): void {
+		$recs = ( new PlantFinder() )->recommend( $this->catalog(), array( 'light' => 'low', 'pets' => false, 'experience' => 'expert', 'away' => false ), 10 );
+		$this->assertSame( array( 1, 2 ), array_column( $recs, 'id' ) );
+	}
+
+	public function test_beginner_who_travels_gets_low_water_easy_plant_first(): void {
+		$recs = ( new PlantFinder() )->recommend( $this->catalog(), array( 'light' => 'medium', 'pets' => true, 'experience' => 'beginner', 'away' => true ), 3 );
+		$this->assertSame( 5, $recs[0]['id'] ); // peperomia: medium light, low water, easy, pet-safe
+		$this->assertContains( 'Fine if you travel — water every few weeks', $recs[0]['reasons'] );
+		$this->assertContains( 'Non-toxic to cats and dogs', $recs[0]['reasons'] );
+	}
