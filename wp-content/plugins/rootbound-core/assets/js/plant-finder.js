@@ -42,3 +42,17 @@
         }
         (window.dataLayer = window.dataLayer || []).push({
           event: 'plant_finder_complete',
+          finder_light: data.get('light'),
+          finder_pets: !!data.get('pets'),
+          finder_results: results.length,
+        });
+        out.querySelector('h3')?.setAttribute('tabindex', '-1');
+        out.querySelector('h3')?.focus();
+      } catch (err) {
+        out.innerHTML = `<p class="rb-finder__status is-error" role="alert">${esc(err.message)}</p>`;
+      } finally {
+        form.removeAttribute('aria-busy');
+      }
+    });
+  });
+})();
