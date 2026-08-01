@@ -27,3 +27,18 @@
         if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
         if (!res.ok) throw new Error("We couldn't load recommendations. Please try again.");
         const { results } = await res.json();
+
+        if (!results.length) {
+          out.innerHTML = '<p class="rb-finder__status">No in-stock plants match all of your answers. Try a different light level, or contact us for a recommendation.</p>';
+        } else {
+          out.innerHTML = '<h3>Recommended for you</h3><ul class="rb-finder__grid">' + results.map((r) => `
+            <li class="rb-finder__card">
+              <a href="${esc(r.url)}"><img src="${esc(r.image)}" alt="" loading="lazy" width="300" height="300"></a>
+              <h4><a href="${esc(r.url)}">${esc(r.name)}</a></h4>
+              <div class="rb-finder__price">${r.price_html}</div>
+              <ul class="rb-finder__why">${r.reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+              <a class="button" href="${esc(r.add_url)}">View plant</a>
+            </li>`).join('') + '</ul>';
+        }
+        (window.dataLayer = window.dataLayer || []).push({
+          event: 'plant_finder_complete',
