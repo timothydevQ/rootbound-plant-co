@@ -82,3 +82,16 @@ final class CareAdmin {
 				'light'      => sanitize_key( wp_unslash( $_POST['rb_light'] ?? '' ) ),
 				'water'      => sanitize_key( wp_unslash( $_POST['rb_water'] ?? '' ) ),
 				'humidity'   => sanitize_key( wp_unslash( $_POST['rb_humidity'] ?? '' ) ),
+				'difficulty' => absint( $_POST['rb_difficulty'] ?? 1 ),
+				'pot_inches' => absint( $_POST['rb_pot_inches'] ?? 4 ),
+				'pet_safe'   => isset( $_POST['rb_pet_safe'] ),
+			)
+		);
+		if ( $profile ) {
+			$product->update_meta_data( self::META, $profile->to_array() );
+		}
+		$states = array_filter( array_map( static fn( $s ) => strtoupper( preg_replace( '/[^A-Za-z]/', '', $s ) ), explode( ',', sanitize_text_field( wp_unslash( $_POST['rb_restricted'] ?? '' ) ) ) ), static fn( $s ) => 2 === strlen( $s ) );
+		$product->update_meta_data( self::RESTRICT_META, array_values( $states ) );
+		update_option( 'rootbound_catalog_version', time() ); // invalidates Plant Finder cache
+	}
+}
