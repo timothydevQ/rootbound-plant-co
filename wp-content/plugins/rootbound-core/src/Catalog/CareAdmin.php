@@ -40,3 +40,18 @@ final class CareAdmin {
 			$v = $id ? get_post_meta( $id, self::RESTRICT_META, true ) : null;
 			if ( is_array( $v ) && $v ) {
 				return array_values( array_map( 'strval', $v ) );
+			}
+		}
+		return array();
+	}
+
+	/** @param array<string,array<string,mixed>> $tabs */
+	public function tab( array $tabs ): array {
+		$tabs['rb_care'] = array(
+			'label'    => __( 'Plant care', 'rootbound-core' ),
+			'target'   => 'rb_care_panel',
+			'class'    => array(),
+			'priority' => 65,
+		);
+		return $tabs;
+	}
