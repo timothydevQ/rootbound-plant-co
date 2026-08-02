@@ -68,3 +68,17 @@ final class CareAdmin {
 		woocommerce_wp_select( array( 'id' => 'rb_humidity', 'label' => __( 'Humidity', 'rootbound-core' ), 'value' => $care['humidity'] ?? 'medium', 'options' => array_combine( CareProfile::HUMIDITY, array_map( 'ucfirst', CareProfile::HUMIDITY ) ) ) );
 		woocommerce_wp_select( array( 'id' => 'rb_difficulty', 'label' => __( 'Difficulty', 'rootbound-core' ), 'value' => (string) ( $care['difficulty'] ?? 1 ), 'options' => array( '1' => 'Easy', '2' => 'Moderate', '3' => 'Expert' ) ) );
 		woocommerce_wp_text_input( array( 'id' => 'rb_pot_inches', 'label' => __( 'Pot size (in)', 'rootbound-core' ), 'type' => 'number', 'value' => (string) ( $care['pot_inches'] ?? 4 ), 'custom_attributes' => array( 'min' => 2, 'max' => 24 ) ) );
+		woocommerce_wp_checkbox( array( 'id' => 'rb_pet_safe', 'label' => __( 'Pet-safe', 'rootbound-core' ), 'value' => ! empty( $care['pet_safe'] ) ? 'yes' : 'no', 'description' => __( 'Only tick if listed non-toxic to cats and dogs (ASPCA).', 'rootbound-core' ) ) );
+		woocommerce_wp_text_input( array( 'id' => 'rb_restricted', 'label' => __( 'Cannot ship to', 'rootbound-core' ), 'value' => implode( ',', array_filter( $restr ) ), 'placeholder' => 'CA,AZ,TX', 'desc_tip' => true, 'description' => __( 'Comma-separated state codes blocked by agricultural rules.', 'rootbound-core' ) ) );
+		echo '</div></div>';
+	}
+
+	public function save( \WC_Product $product ): void {
+		if ( ! isset( $_POST['rb_care_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['rb_care_nonce'] ) ), 'rb_care_save' ) ) {
+			return;
+		}
+		$profile = CareProfile::from_array(
+			array(
+				'light'      => sanitize_key( wp_unslash( $_POST['rb_light'] ?? '' ) ),
+				'water'      => sanitize_key( wp_unslash( $_POST['rb_water'] ?? '' ) ),
+				'humidity'   => sanitize_key( wp_unslash( $_POST['rb_humidity'] ?? '' ) ),
