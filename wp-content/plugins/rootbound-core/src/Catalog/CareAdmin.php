@@ -26,3 +26,17 @@ final class CareAdmin {
 		$data      = get_post_meta( $parent_id, self::META, true );
 		if ( ! is_array( $data ) ) {
 			return null;
+		}
+		if ( $product->is_type( 'variation' ) && preg_match( '/(\d+)\s*in/', implode( ' ', $product->get_attributes() ), $m ) ) {
+			$data['pot_inches'] = (int) $m[1];
+		}
+		return CareProfile::from_array( $data );
+	}
+
+	/** @return list<string> */
+	public static function restricted_states( \WC_Product $product ): array {
+		$ids = array_unique( array( $product->get_id(), $product->get_parent_id() ) );
+		foreach ( $ids as $id ) {
+			$v = $id ? get_post_meta( $id, self::RESTRICT_META, true ) : null;
+			if ( is_array( $v ) && $v ) {
+				return array_values( array_map( 'strval', $v ) );
