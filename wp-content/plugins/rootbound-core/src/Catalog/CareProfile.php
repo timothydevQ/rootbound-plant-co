@@ -48,3 +48,15 @@ final class CareProfile {
 			return null;
 		}
 	}
+
+	/** @return array<string,mixed> */
+	public function to_array(): array {
+		return array(
+			'light'      => $this->light,
+			'water'      => $this->water,
+			'difficulty' => $this->difficulty,
+			'pet_safe'   => $this->pet_safe,
+			'pot_inches' => $this->pot_inches,
+			'humidity'   => $this->humidity,
+		);
+	}
