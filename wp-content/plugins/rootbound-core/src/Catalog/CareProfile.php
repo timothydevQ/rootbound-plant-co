@@ -76,3 +76,15 @@ final class CareProfile {
 			'high'   => 'Keep soil lightly moist; never let it fully dry',
 		)[ $this->water ];
 	}
+
+	public function difficulty_label(): string {
+		return array( 1 => 'Easy', 2 => 'Moderate', 3 => 'Expert' )[ $this->difficulty ];
+	}
+
+	/**
+	 * Short badges for product cards.
+	 *
+	 * @return list<array{key:string,label:string}>
+	 */
+	public function badges(): array {
+		$badges = array();
