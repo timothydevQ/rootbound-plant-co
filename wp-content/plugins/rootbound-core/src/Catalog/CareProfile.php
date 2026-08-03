@@ -23,3 +23,16 @@ final class CareProfile {
 		public readonly string $humidity = 'medium'
 	) {
 		if ( ! in_array( $light, self::LIGHT, true ) || ! in_array( $water, self::WATER, true ) || ! in_array( $humidity, self::HUMIDITY, true ) ) {
+			throw new \InvalidArgumentException( 'Invalid care profile value.' );
+		}
+		if ( $difficulty < 1 || $difficulty > 3 || $pot_inches < 2 || $pot_inches > 24 ) {
+			throw new \InvalidArgumentException( 'Difficulty must be 1–3 and pot size 2–24 inches.' );
+		}
+	}
+
+	/** Lenient factory for stored meta: returns null instead of throwing on bad/missing data. */
+	public static function from_array( mixed $data ): ?self {
+		if ( ! is_array( $data ) ) {
+			return null;
+		}
+		try {
