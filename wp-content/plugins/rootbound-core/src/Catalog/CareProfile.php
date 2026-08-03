@@ -36,3 +36,15 @@ final class CareProfile {
 			return null;
 		}
 		try {
+			return new self(
+				(string) ( $data['light'] ?? '' ),
+				(string) ( $data['water'] ?? '' ),
+				(int) ( $data['difficulty'] ?? 0 ),
+				filter_var( $data['pet_safe'] ?? false, FILTER_VALIDATE_BOOLEAN ),
+				(int) ( $data['pot_inches'] ?? 0 ),
+				(string) ( $data['humidity'] ?? 'medium' )
+			);
+		} catch ( \InvalidArgumentException ) {
+			return null;
+		}
+	}
