@@ -60,3 +60,19 @@ final class CareProfile {
 			'humidity'   => $this->humidity,
 		);
 	}
+
+	public function light_label(): string {
+		return array(
+			'low'    => 'Low light — north window or a few feet from any window',
+			'medium' => 'Medium, indirect light — near an east window',
+			'bright' => 'Bright light — south or west window, some direct sun',
+		)[ $this->light ];
+	}
+
+	public function water_label(): string {
+		return array(
+			'low'    => 'Water every 2–3 weeks; let soil dry out completely',
+			'medium' => 'Water weekly, when the top inch of soil is dry',
+			'high'   => 'Keep soil lightly moist; never let it fully dry',
+		)[ $this->water ];
+	}
