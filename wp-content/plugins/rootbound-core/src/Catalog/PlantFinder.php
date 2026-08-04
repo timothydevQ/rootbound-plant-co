@@ -61,3 +61,20 @@ final class PlantFinder {
 			} elseif ( 1 === $light_gap ) {
 				$score += 2; // tolerates more light than it needs
 			}
+
+			$skill = self::EXPERIENCE[ $a['experience'] ];
+			if ( $p->difficulty <= $skill ) {
+				$score += 3 - max( 0, $skill - $p->difficulty ); // prefer plants that match, not bore
+				if ( 1 === $p->difficulty && 1 === $skill ) {
+					$reasons[] = 'Very forgiving for a first plant';
+				}
+			} else {
+				$score -= 3 * ( $p->difficulty - $skill );
+			}
+
+			if ( $a['away'] ) {
+				$score += 2 - self::WATER_RANK[ $p->water ] * 2;
+				if ( 'low' === $p->water ) {
+					$reasons[] = 'Fine if you travel — water every few weeks';
+				}
+			}
