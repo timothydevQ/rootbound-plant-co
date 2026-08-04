@@ -24,3 +24,12 @@ final class PlantFinder {
 		$light      = (string) ( $answers['light'] ?? '' );
 		$experience = (string) ( $answers['experience'] ?? '' );
 		if ( ! isset( self::LIGHT_RANK[ $light ] ) || ! isset( self::EXPERIENCE[ $experience ] ) ) {
+			throw new \InvalidArgumentException( 'light must be low|medium|bright and experience beginner|some|expert.' );
+		}
+		return array(
+			'light'      => $light,
+			'pets'       => filter_var( $answers['pets'] ?? false, FILTER_VALIDATE_BOOLEAN ),
+			'experience' => $experience,
+			'away'       => filter_var( $answers['away'] ?? false, FILTER_VALIDATE_BOOLEAN ),
+		);
+	}
