@@ -10,3 +10,17 @@
  */
 
 namespace Rootbound\Core\Catalog;
+
+final class PlantFinder {
+
+	private const LIGHT_RANK = array( 'low' => 0, 'medium' => 1, 'bright' => 2 );
+	private const EXPERIENCE = array( 'beginner' => 1, 'some' => 2, 'expert' => 3 );
+	private const WATER_RANK = array( 'low' => 0, 'medium' => 1, 'high' => 2 );
+
+	/**
+	 * @param array{light:string,pets:bool,experience:string,away:bool} $answers
+	 */
+	public static function validate( array $answers ): array {
+		$light      = (string) ( $answers['light'] ?? '' );
+		$experience = (string) ( $answers['experience'] ?? '' );
+		if ( ! isset( self::LIGHT_RANK[ $light ] ) || ! isset( self::EXPERIENCE[ $experience ] ) ) {
