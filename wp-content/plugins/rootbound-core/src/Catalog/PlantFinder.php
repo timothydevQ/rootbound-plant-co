@@ -33,3 +33,21 @@ final class PlantFinder {
 			'away'       => filter_var( $answers['away'] ?? false, FILTER_VALIDATE_BOOLEAN ),
 		);
 	}
+
+	/**
+	 * @param array<int,CareProfile>                                  $catalog product_id => profile
+	 * @param array{light:string,pets:bool,experience:string,away:bool} $answers
+	 * @return list<array{id:int,score:int,reasons:list<string>}>
+	 */
+	public function recommend( array $catalog, array $answers, int $limit = 3 ): array {
+		$a       = self::validate( $answers );
+		$results = array();
+
+		foreach ( $catalog as $id => $p ) {
+			if ( $a['pets'] && ! $p->pet_safe ) {
+				continue;
+			}
+			$light_gap = self::LIGHT_RANK[ $a['light'] ] - self::LIGHT_RANK[ $p->light ];
+			if ( $light_gap < 0 ) {
+				continue; // plant needs more light than the space has — it will decline
+			}
