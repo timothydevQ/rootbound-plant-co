@@ -51,3 +51,13 @@ final class PlantFinder {
 			if ( $light_gap < 0 ) {
 				continue; // plant needs more light than the space has — it will decline
 			}
+
+			$score   = 0;
+			$reasons = array();
+
+			if ( 0 === $light_gap ) {
+				$score    += 4;
+				$reasons[] = 'Made for ' . $a['light'] . ' light';
+			} elseif ( 1 === $light_gap ) {
+				$score += 2; // tolerates more light than it needs
+			}
