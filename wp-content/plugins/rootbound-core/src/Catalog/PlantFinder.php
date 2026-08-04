@@ -78,3 +78,15 @@ final class PlantFinder {
 					$reasons[] = 'Fine if you travel — water every few weeks';
 				}
 			}
+
+			if ( $a['pets'] ) {
+				$reasons[] = 'Non-toxic to cats and dogs';
+			}
+
+			$results[] = array( 'id' => (int) $id, 'score' => $score, 'reasons' => $reasons );
+		}
+
+		usort( $results, static fn( $x, $y ) => $y['score'] <=> $x['score'] ?: $x['id'] <=> $y['id'] );
+		return array_slice( $results, 0, max( 1, $limit ) );
+	}
+}
