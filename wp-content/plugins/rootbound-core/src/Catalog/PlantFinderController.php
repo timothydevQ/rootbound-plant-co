@@ -51,3 +51,12 @@ final class PlantFinderController {
 		if ( ! $limiter->attempt( 'finder|' . Hardening::client_ip() ) ) {
 			return new \WP_REST_Response( array( 'message' => 'Too many requests' ), 429, array( 'Retry-After' => (string) $limiter->retry_after( 'finder|' . Hardening::client_ip() ) ) );
 		}
+
+		$answers = array(
+			'light'      => (string) $req['light'],
+			'experience' => (string) $req['experience'],
+			'pets'       => (bool) $req['pets'],
+			'away'       => (bool) $req['away'],
+		);
+		$key  = 'rb_finder_' . md5( wp_json_encode( $answers ) . get_option( 'rootbound_catalog_version', 0 ) );
+		$data = get_transient( $key );
