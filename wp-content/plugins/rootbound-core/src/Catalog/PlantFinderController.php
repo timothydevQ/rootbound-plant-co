@@ -60,3 +60,20 @@ final class PlantFinderController {
 		);
 		$key  = 'rb_finder_' . md5( wp_json_encode( $answers ) . get_option( 'rootbound_catalog_version', 0 ) );
 		$data = get_transient( $key );
+
+		if ( ! is_array( $data ) ) {
+			$catalog = array();
+			$ids     = wc_get_products( array( 'status' => 'publish', 'stock_status' => 'instock', 'limit' => 300, 'return' => 'ids' ) );
+			foreach ( $ids as $id ) {
+				$product = wc_get_product( $id );
+				$profile = $product ? CareAdmin::profile( $product ) : null;
+				if ( $profile ) {
+					$catalog[ $id ] = $profile;
+				}
+			}
+			$data = array();
+			foreach ( ( new PlantFinder() )->recommend( $catalog, $answers, 3 ) as $rec ) {
+				$p      = wc_get_product( $rec['id'] );
+				$data[] = array(
+					'id'         => $rec['id'],
+					'name'       => $p->get_name(),
