@@ -10,3 +10,13 @@
  *
  * @package Rootbound\Core
  */
+
+namespace Rootbound\Core\Catalog;
+
+use Rootbound\Core\Security\Hardening;
+use Rootbound\Core\Security\RateLimiter;
+use Rootbound\Core\Security\TransientStore;
+
+defined( 'ABSPATH' ) || exit;
+
+final class PlantFinderController {
