@@ -37,3 +37,17 @@ final class PlantFinderController {
 				'callback'            => array( $this, 'handle' ),
 				'permission_callback' => '__return_true',
 				'args'                => array(
+					'light'      => array( 'required' => true, 'enum' => CareProfile::LIGHT ),
+					'experience' => array( 'required' => true, 'enum' => array( 'beginner', 'some', 'expert' ) ),
+					'pets'       => array( 'type' => 'boolean', 'default' => false ),
+					'away'       => array( 'type' => 'boolean', 'default' => false ),
+				),
+			)
+		);
+	}
+
+	public function handle( \WP_REST_Request $req ): \WP_REST_Response {
+		$limiter = new RateLimiter( new TransientStore(), 20, 0.5 );
+		if ( ! $limiter->attempt( 'finder|' . Hardening::client_ip() ) ) {
+			return new \WP_REST_Response( array( 'message' => 'Too many requests' ), 429, array( 'Retry-After' => (string) $limiter->retry_after( 'finder|' . Hardening::client_ip() ) ) );
+		}
