@@ -117,3 +117,16 @@ final class PlantFinderController {
 				</div>
 			</fieldset>
 			<fieldset>
+				<legend><?php esc_html_e( 'Anything else we should know? (optional)', 'rootbound-core' ); ?></legend>
+				<div class="rb-finder__options">
+				<label class="rb-chip"><input type="checkbox" name="pets" value="1"> <?php esc_html_e( 'I have cats or dogs', 'rootbound-core' ); ?></label>
+				<label class="rb-chip"><input type="checkbox" name="away" value="1"> <?php esc_html_e( 'I travel often', 'rootbound-core' ); ?></label>
+				</div>
+			</fieldset>
+			<button type="submit" class="button alt"><?php esc_html_e( 'See recommendations', 'rootbound-core' ); ?></button>
+			<div class="rb-finder__results" aria-live="polite"></div>
+		</form>
+		<?php
+		return (string) ob_get_clean();
+	}
+}
