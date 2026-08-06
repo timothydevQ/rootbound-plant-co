@@ -77,3 +77,17 @@ final class PlantFinderController {
 				$data[] = array(
 					'id'         => $rec['id'],
 					'name'       => $p->get_name(),
+					'url'        => $p->get_permalink(),
+					'price_html' => $p->get_price_html(),
+					'image'      => wp_get_attachment_image_url( $p->get_image_id(), 'woocommerce_thumbnail' ) ?: wc_placeholder_img_src(),
+					'reasons'    => $rec['reasons'],
+					'add_url'    => $p->is_type( 'simple' ) ? $p->add_to_cart_url() : $p->get_permalink(),
+				);
+			}
+			set_transient( $key, $data, HOUR_IN_SECONDS );
+		}
+
+		$response = new \WP_REST_Response( array( 'results' => $data ) );
+		$response->header( 'Cache-Control', 'public, max-age=60, s-maxage=600' );
+		return $response;
+	}
