@@ -91,3 +91,16 @@ final class PlantFinderController {
 		$response->header( 'Cache-Control', 'public, max-age=60, s-maxage=600' );
 		return $response;
 	}
+
+	public function shortcode(): string {
+		wp_enqueue_script( 'rootbound-plant-finder', ROOTBOUND_URL . 'assets/js/plant-finder.js', array(), ROOTBOUND_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_enqueue_style( 'rootbound', ROOTBOUND_URL . 'assets/css/rootbound.css', array(), ROOTBOUND_VERSION );
+		wp_localize_script( 'rootbound-plant-finder', 'RootboundFinder', array( 'endpoint' => esc_url_raw( rest_url( 'rootbound/v1/plant-finder' ) ) ) );
+
+		ob_start();
+		?>
+		<form class="rb-finder" data-rb-finder novalidate>
+			<fieldset>
+				<legend><?php esc_html_e( 'How much light does the spot get?', 'rootbound-core' ); ?></legend>
+				<div class="rb-finder__options">
+				<?php foreach ( array( 'low' => __( 'Low light', 'rootbound-core' ), 'medium' => __( 'Bright, indirect light', 'rootbound-core' ), 'bright' => __( 'A few hours of direct sun', 'rootbound-core' ) ) as $v => $l ) : ?>
