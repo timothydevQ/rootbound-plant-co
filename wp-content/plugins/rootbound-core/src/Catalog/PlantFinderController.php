@@ -104,3 +104,16 @@ final class PlantFinderController {
 				<legend><?php esc_html_e( 'How much light does the spot get?', 'rootbound-core' ); ?></legend>
 				<div class="rb-finder__options">
 				<?php foreach ( array( 'low' => __( 'Low light', 'rootbound-core' ), 'medium' => __( 'Bright, indirect light', 'rootbound-core' ), 'bright' => __( 'A few hours of direct sun', 'rootbound-core' ) ) as $v => $l ) : ?>
+					<label class="rb-chip"><input type="radio" name="light" value="<?php echo esc_attr( $v ); ?>" required> <?php echo esc_html( $l ); ?></label>
+				<?php endforeach; ?>
+				</div>
+			</fieldset>
+			<fieldset>
+				<legend><?php esc_html_e( 'How much experience do you have with houseplants?', 'rootbound-core' ); ?></legend>
+				<div class="rb-finder__options">
+				<?php foreach ( array( 'beginner' => __( 'This is my first', 'rootbound-core' ), 'some' => __( 'Some experience', 'rootbound-core' ), 'expert' => __( 'Very experienced', 'rootbound-core' ) ) as $v => $l ) : ?>
+					<label class="rb-chip"><input type="radio" name="experience" value="<?php echo esc_attr( $v ); ?>" required> <?php echo esc_html( $l ); ?></label>
+				<?php endforeach; ?>
+				</div>
+			</fieldset>
+			<fieldset>
