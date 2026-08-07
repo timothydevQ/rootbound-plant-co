@@ -38,3 +38,18 @@ final class Analytics {
 	private function push( string $event, array $ecommerce ): void {
 		$this->queue[] = array( 'event' => $event, 'ecommerce' => array( 'currency' => get_woocommerce_currency() ) + $ecommerce );
 	}
+
+	public function view_item(): void {
+		global $product;
+		if ( $product instanceof \WC_Product ) {
+			$this->push( 'view_item', array( 'value' => (float) wc_get_price_to_display( $product ), 'items' => array( self::item( $product ) ) ) );
+		}
+	}
+
+	public function begin_checkout(): void {
+		$items = array();
+		foreach ( WC()->cart->get_cart() as $l ) {
+			$items[] = self::item( $l['data'], (int) $l['quantity'] );
+		}
+		$this->push( 'begin_checkout', array( 'value' => (float) WC()->cart->get_total( 'edit' ), 'items' => $items ) );
+	}
