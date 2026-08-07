@@ -22,3 +22,14 @@
           form.email.disabled = true;
           (window.dataLayer = window.dataLayer || []).push({ event: 'restock_signup', item_id: body.product_id });
         } else {
+          btn.disabled = false;
+          window.turnstile?.reset();
+        }
+      } catch {
+        msg.textContent = 'Connection problem. Please try again.';
+        msg.classList.add('is-error');
+        btn.disabled = false;
+      }
+    });
+  });
+})();
