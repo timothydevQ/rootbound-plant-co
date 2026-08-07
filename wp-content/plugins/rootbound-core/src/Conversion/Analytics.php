@@ -24,3 +24,17 @@ final class Analytics {
 		add_action( 'woocommerce_thankyou', array( $this, 'purchase' ) );
 		add_action( 'wp_footer', array( $this, 'flush' ), 99 );
 	}
+
+	/** @return array<string,mixed> */
+	private static function item( \WC_Product $p, int $qty = 1, ?float $price = null ): array {
+		return array(
+			'item_id'   => $p->get_sku() ?: (string) $p->get_id(),
+			'item_name' => $p->get_name(),
+			'price'     => round( $price ?? (float) wc_get_price_to_display( $p ), 2 ),
+			'quantity'  => $qty,
+		);
+	}
+
+	private function push( string $event, array $ecommerce ): void {
+		$this->queue[] = array( 'event' => $event, 'ecommerce' => array( 'currency' => get_woocommerce_currency() ) + $ecommerce );
+	}
