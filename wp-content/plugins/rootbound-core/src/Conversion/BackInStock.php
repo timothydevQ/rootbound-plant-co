@@ -38,3 +38,16 @@ final class BackInStock {
 		add_action( self::HOOK, array( $this, 'send_batch' ) );
 		add_action( 'template_redirect', array( $this, 'unsubscribe' ) );
 	}
+
+	public function form(): void {
+		global $product;
+		if ( ! $product instanceof \WC_Product || $product->is_in_stock() ) {
+			return;
+		}
+		wp_enqueue_script( 'rootbound-restock', ROOTBOUND_URL . 'assets/js/back-in-stock.js', array(), ROOTBOUND_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_localize_script( 'rootbound-restock', 'RootboundRestock', array( 'endpoint' => esc_url_raw( rest_url( 'rootbound/v1/restock' ) ) ) );
+		if ( Turnstile::configured() ) {
+			wp_enqueue_script( 'cf-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', array(), null, array( 'strategy' => 'defer' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		}
+		?>
+		<form class="rb-restock" data-rb-restock data-product="<?php echo esc_attr( (string) $product->get_id() ); ?>">
