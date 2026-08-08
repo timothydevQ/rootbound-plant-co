@@ -10,3 +10,17 @@
  *
  * @package Rootbound\Core
  */
+
+namespace Rootbound\Core\Conversion;
+
+use Rootbound\Core\Security\Hardening;
+use Rootbound\Core\Security\RateLimiter;
+use Rootbound\Core\Security\TransientStore;
+use Rootbound\Core\Security\Turnstile;
+
+defined( 'ABSPATH' ) || exit;
+
+final class BackInStock {
+
+	public const HOOK  = 'rootbound_restock_notify';
+	private const BATCH = 50;
