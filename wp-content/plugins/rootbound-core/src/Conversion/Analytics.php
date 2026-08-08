@@ -80,3 +80,15 @@ final class Analytics {
 		$order->update_meta_data( '_rb_ga4_sent', time() );
 		$order->save();
 	}
+
+	public function flush(): void {
+		if ( ! $this->queue ) {
+			return;
+		}
+		echo '<script>';
+		foreach ( $this->queue as $e ) {
+			echo 'dataLayer.push({ecommerce:null});dataLayer.push(' . wp_json_encode( $e ) . ');';
+		}
+		echo "</script>\n";
+	}
+}
