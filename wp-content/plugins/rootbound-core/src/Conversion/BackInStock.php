@@ -66,3 +66,14 @@ final class BackInStock {
 		</form>
 		<?php
 	}
+
+	public function routes(): void {
+		register_rest_route(
+			'rootbound/v1',
+			'/restock',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => '__return_true',
+				'callback'            => array( $this, 'subscribe' ),
+				'args'                => array(
+					'product_id' => array( 'required' => true, 'type' => 'integer' ),
