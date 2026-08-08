@@ -53,3 +53,15 @@ final class Analytics {
 		}
 		$this->push( 'begin_checkout', array( 'value' => (float) WC()->cart->get_total( 'edit' ), 'items' => $items ) );
 	}
+
+	public function purchase( int $order_id ): void {
+		$order = wc_get_order( $order_id );
+		if ( ! $order || $order->get_meta( '_rb_ga4_sent' ) ) {
+			return;
+		}
+		$items = array();
+		foreach ( $order->get_items() as $l ) {
+			/** @var \WC_Order_Item_Product $l */
+			if ( $l->get_product() ) {
+				$items[] = self::item( $l->get_product(), (int) $l->get_quantity(), (float) $order->get_item_subtotal( $l, false, true ) );
+			}
