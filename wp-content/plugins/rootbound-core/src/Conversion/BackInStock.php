@@ -51,3 +51,18 @@ final class BackInStock {
 		}
 		?>
 		<form class="rb-restock" data-rb-restock data-product="<?php echo esc_attr( (string) $product->get_id() ); ?>">
+			<p class="rb-restock__title"><?php esc_html_e( 'Currently out of stock', 'rootbound-core' ); ?></p>
+			<p class="rb-restock__hint"><?php esc_html_e( 'Leave your email and we\'ll let you know when it\'s available again.', 'rootbound-core' ); ?></p>
+			<div class="rb-restock__row">
+			<label for="rb_restock_email" class="screen-reader-text"><?php esc_html_e( 'Email address', 'rootbound-core' ); ?></label>
+			<input id="rb_restock_email" type="email" name="email" required placeholder="<?php esc_attr_e( 'Email address', 'rootbound-core' ); ?>" autocomplete="email">
+			<input type="text" name="website" tabindex="-1" autocomplete="off" class="rb-hp" aria-hidden="true">
+			<button type="submit" class="button"><?php esc_html_e( 'Notify me', 'rootbound-core' ); ?></button>
+			</div>
+			<?php if ( Turnstile::configured() ) : ?>
+				<div class="cf-turnstile" data-sitekey="<?php echo esc_attr( ROOTBOUND_TURNSTILE_SITE_KEY ); ?>" data-size="flexible"></div>
+			<?php endif; ?>
+			<p class="rb-restock__msg" role="status"></p>
+		</form>
+		<?php
+	}
