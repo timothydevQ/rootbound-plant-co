@@ -65,3 +65,18 @@ final class Analytics {
 			if ( $l->get_product() ) {
 				$items[] = self::item( $l->get_product(), (int) $l->get_quantity(), (float) $order->get_item_subtotal( $l, false, true ) );
 			}
+		}
+		$this->push(
+			'purchase',
+			array(
+				'transaction_id' => $order->get_order_number(),
+				'value'          => (float) $order->get_total(),
+				'shipping'       => (float) $order->get_shipping_total(),
+				'tax'            => (float) $order->get_total_tax(),
+				'items'          => $items,
+				'is_gift'        => 'yes' === $order->get_meta( '_rb_is_gift' ),
+			)
+		);
+		$order->update_meta_data( '_rb_ga4_sent', time() );
+		$order->save();
+	}
