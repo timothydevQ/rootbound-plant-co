@@ -24,3 +24,17 @@ final class BackInStock {
 
 	public const HOOK  = 'rootbound_restock_notify';
 	private const BATCH = 50;
+
+	private function table(): string {
+		global $wpdb;
+		return $wpdb->prefix . 'rb_restock';
+	}
+
+	public function register(): void {
+		add_action( 'woocommerce_single_product_summary', array( $this, 'form' ), 31 );
+		add_action( 'rest_api_init', array( $this, 'routes' ) );
+		add_action( 'woocommerce_product_set_stock_status', array( $this, 'on_stock_status' ), 10, 2 );
+		add_action( 'woocommerce_variation_set_stock_status', array( $this, 'on_stock_status' ), 10, 2 );
+		add_action( self::HOOK, array( $this, 'send_batch' ) );
+		add_action( 'template_redirect', array( $this, 'unsubscribe' ) );
+	}
