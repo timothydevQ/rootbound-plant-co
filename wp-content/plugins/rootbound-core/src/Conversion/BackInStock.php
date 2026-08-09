@@ -131,3 +131,16 @@ final class BackInStock {
 		$subs = $wpdb->get_results(
 			$wpdb->prepare( "SELECT id, email, token FROM {$this->table()} WHERE product_id = %d AND notified_at IS NULL ORDER BY id LIMIT %d", $product_id, self::BATCH ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			ARRAY_A
+		);
+		if ( ! $subs ) {
+			return;
+		}
+		$mailer  = WC()->mailer();
+		/* translators: %s: product name */
+		$subject = sprintf( __( '%s is back in stock', 'rootbound-core' ), $product->get_name() );
+		foreach ( $subs as $s ) {
+			$url  = add_query_arg( array( 'utm_source' => 'restock', 'utm_medium' => 'email', 'utm_campaign' => $product->get_sku() ), $product->get_permalink() );
+			$off  = add_query_arg( array( 'rb_unsub' => $s['token'] ), home_url( '/' ) );
+			$body = '<p>' . esc_html__( 'Good news — the plant you asked about just came back. Restocks of this one tend to go quickly.', 'rootbound-core' ) . '</p>'
+				. '<p><a href="' . esc_url( $url ) . '" style="font-weight:bold">' . esc_html( $product->get_name() ) . ' →</a></p>'
+				. '<p style="font-size:12px;color:#777"><a href="' . esc_url( $off ) . '">' . esc_html__( 'Stop restock emails', 'rootbound-core' ) . '</a></p>';
