@@ -102,3 +102,16 @@ final class BackInStock {
 		if ( ! $product || ! is_email( $email ) ) {
 			return new \WP_REST_Response( array( 'message' => __( 'Please check your email address.', 'rootbound-core' ) ), 400 );
 		}
+
+		$wpdb->query(
+			$wpdb->prepare(
+				"INSERT IGNORE INTO {$this->table()} (product_id, email, token, created_at) VALUES (%d, %s, %s, %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$product->get_id(),
+				strtolower( $email ),
+				bin2hex( random_bytes( 16 ) ),
+				current_time( 'mysql', true )
+			)
+		);
+		do_action( 'rootbound_restock_signup', $product, $email );
+		return $ok;
+	}
