@@ -86,3 +86,19 @@ final class BackInStock {
 	public function subscribe( \WP_REST_Request $req ): \WP_REST_Response {
 		global $wpdb;
 		$ok = new \WP_REST_Response( array( 'message' => __( 'You\'re on the list. We\'ll email you as soon as it\'s back.', 'rootbound-core' ) ) );
+
+		if ( '' !== (string) $req->get_param( 'website' ) ) {
+			return $ok; // honeypot: pretend success, store nothing
+		}
+		if ( ! ( new RateLimiter( new TransientStore(), 5, 1 / 120 ) )->attempt( 'restock|' . Hardening::client_ip() ) ) {
+			return new \WP_REST_Response( array( 'message' => __( 'Too many requests. Please try again in a few minutes.', 'rootbound-core' ) ), 429 );
+		}
+		if ( Turnstile::configured() && ! Turnstile::verify( (string) $req->get_param( 'turnstile_token' ), Hardening::client_ip() ) ) {
+			return new \WP_REST_Response( array( 'message' => __( 'Please complete the verification and try again.', 'rootbound-core' ) ), 400 );
+		}
+
+		$product = wc_get_product( (int) $req['product_id'] );
+		$email   = sanitize_email( (string) $req['email'] );
+		if ( ! $product || ! is_email( $email ) ) {
+			return new \WP_REST_Response( array( 'message' => __( 'Please check your email address.', 'rootbound-core' ) ), 400 );
+		}
