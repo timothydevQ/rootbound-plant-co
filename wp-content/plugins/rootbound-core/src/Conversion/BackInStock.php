@@ -77,3 +77,12 @@ final class BackInStock {
 				'callback'            => array( $this, 'subscribe' ),
 				'args'                => array(
 					'product_id' => array( 'required' => true, 'type' => 'integer' ),
+					'email'      => array( 'required' => true, 'type' => 'string', 'format' => 'email' ),
+				),
+			)
+		);
+	}
+
+	public function subscribe( \WP_REST_Request $req ): \WP_REST_Response {
+		global $wpdb;
+		$ok = new \WP_REST_Response( array( 'message' => __( 'You\'re on the list. We\'ll email you as soon as it\'s back.', 'rootbound-core' ) ) );
