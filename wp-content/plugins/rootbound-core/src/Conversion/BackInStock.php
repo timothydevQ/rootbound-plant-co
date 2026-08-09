@@ -144,3 +144,16 @@ final class BackInStock {
 			$body = '<p>' . esc_html__( 'Good news — the plant you asked about just came back. Restocks of this one tend to go quickly.', 'rootbound-core' ) . '</p>'
 				. '<p><a href="' . esc_url( $url ) . '" style="font-weight:bold">' . esc_html( $product->get_name() ) . ' →</a></p>'
 				. '<p style="font-size:12px;color:#777"><a href="' . esc_url( $off ) . '">' . esc_html__( 'Stop restock emails', 'rootbound-core' ) . '</a></p>';
+			$mailer->send( $s['email'], $subject, $mailer->wrap_message( $subject, $body ), array( 'Content-Type: text/html; charset=UTF-8' ) );
+			$wpdb->update( $this->table(), array( 'notified_at' => current_time( 'mysql', true ) ), array( 'id' => (int) $s['id'] ) );
+		}
+		if ( count( $subs ) === self::BATCH ) {
+			as_schedule_single_action( time() + 60, self::HOOK, array( 'product_id' => $product_id ), 'rootbound' );
+		}
+	}
+
+	public function unsubscribe(): void {
+		if ( empty( $_GET['rb_unsub'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- token is the credential
+			return;
+		}
+		global $wpdb;
