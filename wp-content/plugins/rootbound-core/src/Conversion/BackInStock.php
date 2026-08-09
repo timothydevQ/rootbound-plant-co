@@ -115,3 +115,19 @@ final class BackInStock {
 		do_action( 'rootbound_restock_signup', $product, $email );
 		return $ok;
 	}
+
+	public function on_stock_status( int $product_id, string $status ): void {
+		if ( 'instock' === $status && function_exists( 'as_enqueue_async_action' ) ) {
+			as_enqueue_async_action( self::HOOK, array( 'product_id' => $product_id ), 'rootbound' );
+		}
+	}
+
+	public function send_batch( int $product_id ): void {
+		global $wpdb;
+		$product = wc_get_product( $product_id );
+		if ( ! $product || ! $product->is_in_stock() ) {
+			return; // sold out again before we got to everyone; remaining subs stay pending
+		}
+		$subs = $wpdb->get_results(
+			$wpdb->prepare( "SELECT id, email, token FROM {$this->table()} WHERE product_id = %d AND notified_at IS NULL ORDER BY id LIMIT %d", $product_id, self::BATCH ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			ARRAY_A
