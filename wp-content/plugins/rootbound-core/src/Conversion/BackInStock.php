@@ -157,3 +157,16 @@ final class BackInStock {
 			return;
 		}
 		global $wpdb;
+		$wpdb->delete( $this->table(), array( 'token' => sanitize_key( wp_unslash( $_GET['rb_unsub'] ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		wc_add_notice( __( 'You won\'t get restock emails for that plant anymore.', 'rootbound-core' ) );
+		wp_safe_redirect( remove_query_arg( 'rb_unsub' ) );
+		exit;
+	}
+
+	/** @return list<array{product_id:int,waiting:int}> Demand report (dashboard + CLI). */
+	public static function demand( int $limit = 10 ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT product_id, COUNT(*) AS waiting FROM {$wpdb->prefix}rb_restock WHERE notified_at IS NULL GROUP BY product_id ORDER BY waiting DESC LIMIT %d", $limit ), ARRAY_A );
+		return array_map( static fn( $r ) => array( 'product_id' => (int) $r['product_id'], 'waiting' => (int) $r['waiting'] ), (array) $rows );
+	}
+}
