@@ -22,3 +22,16 @@ final class BundleDiscount {
 			if ( $units >= 2 && $pct > 0 && $pct < 100 ) {
 				$clean[ $units ] = $pct;
 			}
+		}
+		ksort( $clean );
+		$this->tiers = $clean;
+	}
+
+	/**
+	 * @param list<array{price:float,qty:int}> $eligible Eligible cart lines (unit price excl. tax).
+	 * @return array{units:int,pct:float,discount:float,next_units:?int,next_pct:?float}
+	 */
+	public function calculate( array $eligible ): array {
+		$units    = 0;
+		$subtotal = 0.0;
+		foreach ( $eligible as $line ) {
