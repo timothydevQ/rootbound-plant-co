@@ -49,3 +49,13 @@ final class BundleDiscount {
 				$next = array( $min, $tier_pct );
 			}
 		}
+
+		return array(
+			'units'      => $units,
+			'pct'        => $pct,
+			'discount'   => round( $subtotal * $pct / 100, 2 ),
+			'next_units' => $next ? $next[0] - $units : null,
+			'next_pct'   => $next ? $next[1] : null,
+		);
+	}
+}
