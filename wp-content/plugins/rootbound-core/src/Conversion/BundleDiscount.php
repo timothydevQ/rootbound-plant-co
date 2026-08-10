@@ -35,3 +35,17 @@ final class BundleDiscount {
 		$units    = 0;
 		$subtotal = 0.0;
 		foreach ( $eligible as $line ) {
+			$qty       = max( 0, (int) $line['qty'] );
+			$units    += $qty;
+			$subtotal += $qty * max( 0.0, (float) $line['price'] );
+		}
+
+		$pct  = 0.0;
+		$next = null;
+		foreach ( $this->tiers as $min => $tier_pct ) {
+			if ( $units >= $min ) {
+				$pct = $tier_pct;
+			} elseif ( null === $next ) {
+				$next = array( $min, $tier_pct );
+			}
+		}
