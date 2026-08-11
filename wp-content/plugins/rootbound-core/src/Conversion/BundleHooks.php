@@ -68,3 +68,14 @@ final class BundleHooks {
 			)
 		) . ' <a href="' . esc_url( get_term_link( (string) $this->settings->get( 'bundle_category' ), 'product_cat' ) ) . '">' . esc_html__( 'Shop Mix & Match', 'rootbound-core' ) . '</a></div>';
 	}
+
+	public function nudge(): void {
+		echo $this->message(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in message().
+	}
+
+	/** @param array<string,string> $fragments */
+	public function fragment( array $fragments ): array {
+		$fragments['div.rb-bundle'] = $this->message();
+		return $fragments;
+	}
+}
