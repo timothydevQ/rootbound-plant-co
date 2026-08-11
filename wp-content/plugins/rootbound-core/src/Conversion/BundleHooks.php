@@ -38,3 +38,15 @@ final class BundleHooks {
 		}
 		return $lines;
 	}
+
+	public function apply( \WC_Cart $cart ): void {
+		$r = $this->engine()->calculate( $this->eligible( $cart ) );
+		if ( $r['discount'] > 0 ) {
+			$cart->add_fee(
+				/* translators: 1: units 2: percent */
+				sprintf( __( 'Mix & match: %1$d plants, %2$s%% off', 'rootbound-core' ), $r['units'], wc_format_localized_decimal( $r['pct'] ) ),
+				-$r['discount'],
+				false
+			);
+		}
+	}
