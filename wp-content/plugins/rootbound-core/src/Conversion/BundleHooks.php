@@ -25,3 +25,16 @@ final class BundleHooks {
 	private function engine(): BundleDiscount {
 		return new BundleDiscount( (array) $this->settings->get( 'bundle_tiers' ) );
 	}
+
+	/** @return list<array{price:float,qty:int}> */
+	private function eligible( \WC_Cart $cart ): array {
+		$slug  = (string) $this->settings->get( 'bundle_category' );
+		$lines = array();
+		foreach ( $cart->get_cart() as $line ) {
+			$parent = $line['product_id'];
+			if ( has_term( $slug, 'product_cat', $parent ) ) {
+				$lines[] = array( 'price' => (float) $line['data']->get_price(), 'qty' => (int) $line['quantity'] );
+			}
+		}
+		return $lines;
+	}
