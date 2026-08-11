@@ -50,3 +50,21 @@ final class BundleHooks {
 			);
 		}
 	}
+
+	private function message(): string {
+		if ( ! WC()->cart ) {
+			return '';
+		}
+		$r = $this->engine()->calculate( $this->eligible( WC()->cart ) );
+		if ( 0 === $r['units'] || null === $r['next_units'] ) {
+			return $r['pct'] > 0 ? '<div class="rb-bundle rb-bundle--max">' . esc_html( sprintf( /* translators: %s: percent */ __( 'Bundle discount applied: %s%% off eligible plants', 'rootbound-core' ), $r['pct'] ) ) . '</div>' : '<div class="rb-bundle" hidden></div>';
+		}
+		return '<div class="rb-bundle">' . esc_html(
+			sprintf(
+				/* translators: 1: number of plants 2: percent */
+				_n( 'Add %1$d more Mix & Match plant to save %2$s%%', 'Add %1$d more Mix & Match plants to save %2$s%%', $r['next_units'], 'rootbound-core' ),
+				$r['next_units'],
+				$r['next_pct']
+			)
+		) . ' <a href="' . esc_url( get_term_link( (string) $this->settings->get( 'bundle_category' ), 'product_cat' ) ) . '">' . esc_html__( 'Shop Mix & Match', 'rootbound-core' ) . '</a></div>';
+	}
