@@ -65,3 +65,16 @@ final class CareReminders {
 				. '<li><strong>' . esc_html__( 'Water:', 'rootbound-core' ) . '</strong> ' . esc_html( $profile->water_label() ) . '</li>'
 				. ( 'high' === $profile->humidity ? '<li><strong>' . esc_html__( 'Humidity:', 'rootbound-core' ) . '</strong> ' . esc_html__( 'Prefers humid air. Group it with other plants or mist it in winter.', 'rootbound-core' ) . '</li>' : '' )
 				. '</ul>';
+		}
+		if ( '' === $rows ) {
+			return;
+		}
+		$mailer  = WC()->mailer();
+		$subject = __( 'How are your new plants settling in?', 'rootbound-core' );
+		$body    = '<p>' . esc_html( sprintf( /* translators: %s: first name */ __( 'Hi %s — a week or so in is when new plants adjust to your home. A few drooping leaves are normal. Here\'s what yours want:', 'rootbound-core' ), $order->get_billing_first_name() ) ) . '</p>'
+			. $rows
+			. '<p>' . esc_html__( 'Something looks off? Just reply to this email with a photo — a real person on our greenhouse team will help.', 'rootbound-core' ) . '</p>';
+		$mailer->send( $order->get_billing_email(), $subject, $mailer->wrap_message( $subject, $body ), array( 'Content-Type: text/html; charset=UTF-8' ) );
+		$order->add_order_note( 'Care-tips email sent.' );
+	}
+}
