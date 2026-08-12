@@ -52,3 +52,16 @@ final class CareReminders {
 		if ( ! $order || in_array( $order->get_status(), array( 'refunded', 'cancelled' ), true ) ) {
 			return;
 		}
+		$rows = '';
+		foreach ( $order->get_items() as $item ) {
+			/** @var \WC_Order_Item_Product $item */
+			$product = $item->get_product();
+			$profile = $product ? CareAdmin::profile( $product ) : null;
+			if ( ! $profile ) {
+				continue;
+			}
+			$rows .= '<h3 style="margin:16px 0 4px">' . esc_html( $product->get_name() ) . '</h3><ul style="margin:0;padding-left:18px">'
+				. '<li><strong>' . esc_html__( 'Light:', 'rootbound-core' ) . '</strong> ' . esc_html( $profile->light_label() ) . '</li>'
+				. '<li><strong>' . esc_html__( 'Water:', 'rootbound-core' ) . '</strong> ' . esc_html( $profile->water_label() ) . '</li>'
+				. ( 'high' === $profile->humidity ? '<li><strong>' . esc_html__( 'Humidity:', 'rootbound-core' ) . '</strong> ' . esc_html__( 'Prefers humid air. Group it with other plants or mist it in winter.', 'rootbound-core' ) . '</li>' : '' )
+				. '</ul>';
