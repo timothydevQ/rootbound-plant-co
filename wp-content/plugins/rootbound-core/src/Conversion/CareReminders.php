@@ -35,3 +35,20 @@ final class CareReminders {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$order->update_meta_data( '_rb_care_optin', empty( $_POST['rb_care_optin'] ) ? 'no' : 'yes' );
 	}
+
+	public function schedule( int $order_id ): void {
+		$order = wc_get_order( $order_id );
+		if ( ! $order || 'yes' !== $order->get_meta( '_rb_care_optin' ) || $order->get_meta( '_rb_care_scheduled' ) || ! function_exists( 'as_schedule_single_action' ) ) {
+			return;
+		}
+		$days = max( 1, (int) $this->settings->get( 'care_reminder_days' ) );
+		as_schedule_single_action( time() + $days * DAY_IN_SECONDS, self::HOOK, array( 'order_id' => $order_id ), 'rootbound' );
+		$order->update_meta_data( '_rb_care_scheduled', time() );
+		$order->save();
+	}
+
+	public function send( int $order_id ): void {
+		$order = wc_get_order( $order_id );
+		if ( ! $order || in_array( $order->get_status(), array( 'refunded', 'cancelled' ), true ) ) {
+			return;
+		}
