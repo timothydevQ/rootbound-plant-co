@@ -66,3 +66,9 @@ final class CommerceTest extends TestCase {
 		$bad  = substr_replace( $raw, $swap, $pos, 1 );
 		$this->assertFalse( CodeFormat::is_valid( $bad ) );
 	}
+
+	public function test_garbage_rejected(): void {
+		foreach ( array( '', 'RB-', 'hello', 'RB-AAAA-AAAA-AAA', 'RB-UUUU-UUUU-UUUU' ) as $s ) {
+			$this->assertFalse( CodeFormat::is_valid( $s ), $s );
+		}
+	}
