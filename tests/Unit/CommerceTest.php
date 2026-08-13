@@ -19,3 +19,21 @@ final class CommerceTest extends TestCase {
 		$this->assertSame( 1, $r['next_units'] );
 		$this->assertSame( 10.0, $r['next_pct'] );
 	}
+
+	public function test_tiers_apply_to_whole_eligible_subtotal(): void {
+		$b = new BundleDiscount( array( '5' => 15, '3' => 10 ) ); // unsorted input
+		$r = $b->calculate( array( array( 'price' => 18, 'qty' => 2 ), array( 'price' => 34, 'qty' => 1 ) ) );
+		$this->assertSame( 10.0, $r['pct'] );
+		$this->assertEqualsWithDelta( 7.0, $r['discount'], 0.001 ); // 70 × 10%
+		$this->assertSame( 2, $r['next_units'] );
+		$r = $b->calculate( array( array( 'price' => 16, 'qty' => 6 ) ) );
+		$this->assertSame( 15.0, $r['pct'] );
+		$this->assertNull( $r['next_units'] );
+	}
+
+	public function test_invalid_tiers_are_ignored(): void {
+		$r = ( new BundleDiscount( array( 1 => 50, 3 => 150, 4 => 0 ) ) )->calculate( array( array( 'price' => 10, 'qty' => 9 ) ) );
+		$this->assertSame( 0.0, $r['discount'] );
+	}
+
+	/* ---- Gift card codes ---- */
