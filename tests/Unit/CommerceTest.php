@@ -37,3 +37,16 @@ final class CommerceTest extends TestCase {
 	}
 
 	/* ---- Gift card codes ---- */
+
+	public function test_generated_codes_are_valid_and_formatted(): void {
+		for ( $i = 0; $i < 200; $i++ ) {
+			$code = CodeFormat::generate();
+			$this->assertMatchesRegularExpression( '/^RB-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/', $code );
+			$this->assertTrue( CodeFormat::is_valid( $code ) );
+		}
+	}
+
+	public function test_deterministic_generation(): void {
+		$bytes = static fn( int $n ) => str_repeat( "\x01", $n );
+		$this->assertSame( CodeFormat::generate( $bytes ), CodeFormat::generate( $bytes ) );
+	}
