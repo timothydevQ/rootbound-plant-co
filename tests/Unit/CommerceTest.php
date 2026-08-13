@@ -72,3 +72,20 @@ final class CommerceTest extends TestCase {
 			$this->assertFalse( CodeFormat::is_valid( $s ), $s );
 		}
 	}
+
+	public function test_hash_is_keyed_and_normalised(): void {
+		$code = CodeFormat::generate();
+		$this->assertSame( CodeFormat::hash( $code, 'k' ), CodeFormat::hash( strtolower( $code ), 'k' ) );
+		$this->assertNotSame( CodeFormat::hash( $code, 'k1' ), CodeFormat::hash( $code, 'k2' ) );
+		$this->assertSame( 4, strlen( CodeFormat::last4( $code ) ) );
+	}
+
+	/* ---- Rate limiter ---- */
+
+	public function test_bucket_allows_burst_then_blocks_then_refills(): void {
+		$t       = 1000.0;
+		$limiter = new RateLimiter( new MemoryStore(), 3, 1.0, static function () use ( &$t ) {
+			return $t;
+		} );
+		$this->assertTrue( $limiter->attempt( 'ip' ) );
+		$this->assertTrue( $limiter->attempt( 'ip' ) );
