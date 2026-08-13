@@ -50,3 +50,19 @@ final class CommerceTest extends TestCase {
 		$bytes = static fn( int $n ) => str_repeat( "\x01", $n );
 		$this->assertSame( CodeFormat::generate( $bytes ), CodeFormat::generate( $bytes ) );
 	}
+
+	public function test_normalisation_forgives_typing(): void {
+		$code  = CodeFormat::generate( static fn( int $n ) => implode( '', array_map( 'chr', range( 0, $n - 1 ) ) ) ); // contains 0 and 1
+		$typed = strtolower( str_replace( array( '-', '0', '1' ), array( ' ', 'O', 'l' ), $code ) );
+		$this->assertTrue( CodeFormat::is_valid( $typed ) );
+		$this->assertSame( CodeFormat::normalize( $code ), CodeFormat::normalize( $typed ) );
+	}
+
+	public function test_single_typo_is_caught_by_checksum(): void {
+		$code = CodeFormat::generate();
+		$raw  = CodeFormat::normalize( $code );
+		$pos  = 3;
+		$swap = CodeFormat::ALPHABET[ ( strpos( CodeFormat::ALPHABET, $raw[ $pos ] ) + 1 ) % 32 ];
+		$bad  = substr_replace( $raw, $swap, $pos, 1 );
+		$this->assertFalse( CodeFormat::is_valid( $bad ) );
+	}
