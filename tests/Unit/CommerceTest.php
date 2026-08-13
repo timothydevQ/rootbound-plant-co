@@ -89,3 +89,12 @@ final class CommerceTest extends TestCase {
 		} );
 		$this->assertTrue( $limiter->attempt( 'ip' ) );
 		$this->assertTrue( $limiter->attempt( 'ip' ) );
+		$this->assertTrue( $limiter->attempt( 'ip' ) );
+		$this->assertFalse( $limiter->attempt( 'ip' ) );
+		$this->assertGreaterThanOrEqual( 1, $limiter->retry_after( 'ip' ) );
+		$t += 1.0;
+		$this->assertTrue( $limiter->attempt( 'ip' ) );
+		$this->assertFalse( $limiter->attempt( 'ip' ) );
+		$t += 100;
+		$this->assertTrue( $limiter->attempt( 'ip' ) ); // capped at capacity, not 100 tokens
+	}
