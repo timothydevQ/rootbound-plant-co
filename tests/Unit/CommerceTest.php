@@ -113,3 +113,17 @@ final class CommerceTest extends TestCase {
 			$this->assertTrue( AddressRules::is_po_box( $line ), $line );
 		}
 	}
+
+	public function test_real_streets_not_flagged(): void {
+		foreach ( array( '12 Boxwood Dr', '400 Pobox Lane', '9 Box Elder Ct', '55 Post Office Rd', 'Apt 4B' ) as $line ) {
+			$this->assertFalse( AddressRules::is_po_box( $line ), $line );
+		}
+	}
+
+	public function test_zip(): void {
+		$this->assertTrue( AddressRules::is_us_zip( '48843' ) );
+		$this->assertTrue( AddressRules::is_us_zip( '48843-1234' ) );
+		$this->assertFalse( AddressRules::is_us_zip( '4884' ) );
+		$this->assertFalse( AddressRules::is_us_zip( 'K1A 0B1' ) );
+	}
+}
