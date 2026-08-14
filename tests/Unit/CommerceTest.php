@@ -98,3 +98,18 @@ final class CommerceTest extends TestCase {
 		$t += 100;
 		$this->assertTrue( $limiter->attempt( 'ip' ) ); // capped at capacity, not 100 tokens
 	}
+
+	public function test_buckets_are_independent(): void {
+		$limiter = new RateLimiter( new MemoryStore(), 1, 0.001, static fn() => 5.0 );
+		$this->assertTrue( $limiter->attempt( 'a' ) );
+		$this->assertFalse( $limiter->attempt( 'a' ) );
+		$this->assertTrue( $limiter->attempt( 'b' ) );
+	}
+
+	/* ---- Address rules ---- */
+
+	public function test_po_box_variants_detected(): void {
+		foreach ( array( 'PO Box 12', 'P.O. Box #12', 'p o box 7', 'POB 4', 'Post Office Box 88', 'Box 12', '123 Main St, PO Box 5' ) as $line ) {
+			$this->assertTrue( AddressRules::is_po_box( $line ), $line );
+		}
+	}
