@@ -54,3 +54,17 @@ final class CheckoutRules {
 		$line1  = (string) ( $data[ "{$prefix}_address_1" ] ?? '' );
 		$line2  = (string) ( $data[ "{$prefix}_address_2" ] ?? '' );
 		$zip    = (string) ( $data[ "{$prefix}_postcode" ] ?? '' );
+
+		if ( $zip && ! AddressRules::is_us_zip( $zip ) ) {
+			$errors->add( 'rb_zip', esc_html__( 'Please enter a 5-digit US ZIP code.', 'rootbound-core' ) );
+		}
+		if ( ( AddressRules::is_po_box( $line1 ) || AddressRules::is_po_box( $line2 ) ) && $this->has_large_plants() ) {
+			$errors->add( 'rb_po_box', esc_html__( 'Plants in 8" pots and larger ship by UPS, which can\'t deliver to PO Boxes. Please use a street address.', 'rootbound-core' ) );
+		}
+	}
+
+	private function has_large_plants(): bool {
+		foreach ( WC()->cart->get_cart() as $line ) {
+			$profile = $line['data'] instanceof \WC_Product ? CareAdmin::profile( $line['data'] ) : null;
+			if ( $profile && $profile->pot_inches >= 8 ) {
+				return true;
