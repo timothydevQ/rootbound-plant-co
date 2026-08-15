@@ -42,3 +42,15 @@ final class CheckoutRules {
 		}
 		return $fields;
 	}
+
+	/**
+	 * @param array<string,mixed> $data
+	 */
+	public function validate( array $data, \WP_Error $errors ): void {
+		if ( ! WC()->cart || ! WC()->cart->needs_shipping() || $this->is_local_pickup() ) {
+			return;
+		}
+		$prefix = ! empty( $data['ship_to_different_address'] ) ? 'shipping' : 'billing';
+		$line1  = (string) ( $data[ "{$prefix}_address_1" ] ?? '' );
+		$line2  = (string) ( $data[ "{$prefix}_address_2" ] ?? '' );
+		$zip    = (string) ( $data[ "{$prefix}_postcode" ] ?? '' );
