@@ -68,3 +68,17 @@ final class CheckoutRules {
 			$profile = $line['data'] instanceof \WC_Product ? CareAdmin::profile( $line['data'] ) : null;
 			if ( $profile && $profile->pot_inches >= 8 ) {
 				return true;
+			}
+		}
+		return false;
+	}
+
+	private function is_local_pickup(): bool {
+		foreach ( (array) WC()->session?->get( 'chosen_shipping_methods', array() ) as $m ) {
+			if ( str_starts_with( (string) $m, 'local_pickup' ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+}
