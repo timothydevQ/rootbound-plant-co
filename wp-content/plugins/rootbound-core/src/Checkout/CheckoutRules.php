@@ -26,3 +26,19 @@ final class CheckoutRules {
 	 */
 	public function fields( array $fields ): array {
 		unset( $fields['billing']['billing_company'], $fields['shipping']['shipping_company'] );
+		if ( isset( $fields['billing']['billing_email'] ) ) {
+			$fields['billing']['billing_email']['priority'] = 1;
+			$fields['billing']['billing_email']['class']    = array( 'form-row-wide' );
+		}
+		if ( isset( $fields['billing']['billing_phone'] ) ) {
+			$fields['billing']['billing_phone']['required']    = true;
+			$fields['billing']['billing_phone']['description'] = __( 'Only used by the carrier if there\'s a delivery problem.', 'rootbound-core' );
+		}
+		foreach ( array( 'billing', 'shipping' ) as $g ) {
+			if ( isset( $fields[ $g ][ "{$g}_address_2" ] ) ) {
+				$fields[ $g ][ "{$g}_address_2" ]['label']       = __( 'Apartment, suite, gate code', 'rootbound-core' );
+				$fields[ $g ][ "{$g}_address_2" ]['label_class'] = array();
+			}
+		}
+		return $fields;
+	}
