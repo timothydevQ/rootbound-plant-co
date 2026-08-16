@@ -70,3 +70,13 @@ final class GiftOptions {
 		}
 		echo '</p>';
 	}
+
+	/** @param \WC_Order $order */
+	public function email( $order, bool $sent_to_admin, bool $plain ): void {
+		if ( ! $order instanceof \WC_Order || 'yes' !== $order->get_meta( '_rb_is_gift' ) ) {
+			return;
+		}
+		$text = __( 'Gift note on the card:', 'rootbound-core' ) . ' ' . (string) $order->get_meta( '_rb_gift_note' );
+		echo $plain ? esc_html( $text ) . "\n" : '<p>' . esc_html( $text ) . '</p>';
+	}
+}
