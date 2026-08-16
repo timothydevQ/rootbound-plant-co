@@ -21,3 +21,20 @@ final class GiftOptions {
 		add_action( 'woocommerce_admin_order_data_after_billing_address', array( $this, 'admin' ) );
 		add_action( 'woocommerce_email_after_order_table', array( $this, 'email' ), 10, 3 );
 	}
+
+	public function fields( \WC_Checkout $checkout ): void {
+		echo '<div class="rb-gift"><h3>' . esc_html__( 'Gift options', 'rootbound-core' ) . '</h3>';
+		woocommerce_form_field( 'rb_is_gift', array( 'type' => 'checkbox', 'label' => __( 'This order is a gift (include a note and hide prices on the packing slip)', 'rootbound-core' ), 'class' => array( 'form-row-wide' ) ), $checkout->get_value( 'rb_is_gift' ) );
+		woocommerce_form_field(
+			'rb_gift_note',
+			array(
+				'type'              => 'textarea',
+				'label'             => __( 'Gift note', 'rootbound-core' ),
+				'placeholder'       => __( 'Add a short message for the recipient', 'rootbound-core' ),
+				'class'             => array( 'form-row-wide', 'rb-gift__note' ),
+				'custom_attributes' => array( 'maxlength' => self::MAX ),
+			),
+			$checkout->get_value( 'rb_gift_note' )
+		);
+		echo '</div>';
+	}
