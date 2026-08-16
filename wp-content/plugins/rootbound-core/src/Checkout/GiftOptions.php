@@ -48,3 +48,25 @@ final class GiftOptions {
 			$errors->add( 'rb_gift_note', esc_html( sprintf( __( 'Gift notes are limited to %d characters so they fit on the card.', 'rootbound-core' ), self::MAX ) ) );
 		}
 	}
+
+	public function save( \WC_Order $order ): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing
+		if ( empty( $_POST['rb_is_gift'] ) ) {
+			return;
+		}
+		$order->update_meta_data( '_rb_is_gift', 'yes' );
+		$order->update_meta_data( '_rb_gift_note', mb_substr( sanitize_textarea_field( wp_unslash( $_POST['rb_gift_note'] ?? '' ) ), 0, self::MAX ) );
+		// phpcs:enable
+	}
+
+	public function admin( \WC_Order $order ): void {
+		if ( 'yes' !== $order->get_meta( '_rb_is_gift' ) ) {
+			return;
+		}
+		echo '<p class="rb-admin-gift"><strong>' . esc_html__( 'Gift order — no prices on packing slip', 'rootbound-core' ) . '</strong>';
+		$note = (string) $order->get_meta( '_rb_gift_note' );
+		if ( $note ) {
+			echo '<br>' . esc_html__( 'Card:', 'rootbound-core' ) . ' “' . esc_html( $note ) . '”';
+		}
+		echo '</p>';
+	}
