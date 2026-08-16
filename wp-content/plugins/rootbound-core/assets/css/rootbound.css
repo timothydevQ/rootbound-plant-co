@@ -105,3 +105,16 @@
 .rb-climate strong { display: block; margin-bottom: .15rem; }
 .rb-climate--heat_pack { border-left-color: #3f6f8f; background: #edf3f7; }      /* cold destination */
 .rb-climate--insulated_liner { border-left-color: var(--rb-clay); background: #f8efe9; } /* hot destination */
+
+.rb-giftcard { margin: 0 0 1.25rem; font-size: .875rem; }
+.rb-giftcard summary { color: var(--rb-leaf); font-weight: 600; cursor: pointer; }
+.rb-giftcard__row { display: flex; gap: .5rem; margin-top: .75rem; }
+.rb-giftcard__row input {
+  flex: 1;
+  min-height: 44px;
+  padding: .6rem .8rem;
+  border: 1px solid var(--rb-line-strong);
+  border-radius: var(--rb-radius);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  letter-spacing: .05em;
