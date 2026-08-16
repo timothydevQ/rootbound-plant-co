@@ -38,3 +38,13 @@ final class GiftOptions {
 		);
 		echo '</div>';
 	}
+
+	/** @param array<string,mixed> $data */
+	public function validate( array $data, \WP_Error $errors ): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$note = sanitize_textarea_field( wp_unslash( $_POST['rb_gift_note'] ?? '' ) );
+		if ( mb_strlen( $note ) > self::MAX ) {
+			/* translators: %d: max characters */
+			$errors->add( 'rb_gift_note', esc_html( sprintf( __( 'Gift notes are limited to %d characters so they fit on the card.', 'rootbound-core' ), self::MAX ) ) );
+		}
+	}
