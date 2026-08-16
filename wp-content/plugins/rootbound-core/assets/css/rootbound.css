@@ -65,3 +65,16 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--rb-radius);
+  background: var(--rb-leaf-soft);
+}
+.rb-finder__card h4 { margin: .85rem 0 .2rem; font-size: 1.0625rem; }
+.rb-finder__card h4 a { color: inherit; text-decoration: none; }
+.rb-finder__card h4 a:hover { text-decoration: underline; }
+.rb-finder__price { font-size: .875rem; font-weight: 600; }
+.rb-finder__why {
+  flex: 1;
+  margin: .6rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: .8125rem;
+  color: var(--rb-muted);
