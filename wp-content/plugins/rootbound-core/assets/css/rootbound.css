@@ -78,3 +78,16 @@
   list-style: none;
   font-size: .8125rem;
   color: var(--rb-muted);
+}
+.rb-finder__why li { position: relative; padding-left: 1rem; margin-bottom: .2rem; }
+.rb-finder__why li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rb-leaf);
+}
+.rb-finder__card .button { align-self: flex-start; }
