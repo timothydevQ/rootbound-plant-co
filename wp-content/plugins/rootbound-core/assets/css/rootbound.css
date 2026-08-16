@@ -24,3 +24,17 @@
   font-size: .9375rem;
   font-weight: 600;
   color: var(--rb-ink);
+}
+.rb-finder__options { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.rb-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .65rem .9rem;
+  border: 1px solid var(--rb-line-strong);
+  border-radius: var(--rb-radius);
+  background: var(--rb-surface);
+  font-size: .9375rem;
+  cursor: pointer;
