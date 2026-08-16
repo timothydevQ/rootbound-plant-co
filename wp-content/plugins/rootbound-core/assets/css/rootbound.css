@@ -91,3 +91,17 @@
   background: var(--rb-leaf);
 }
 .rb-finder__card .button { align-self: flex-start; }
+
+/* ---------- Checkout ---------- */
+
+.rb-climate {
+  margin: 0 0 1.25rem;
+  padding: .85rem 1rem;
+  border-left: 3px solid var(--rb-leaf);
+  border-radius: var(--rb-radius-sm);
+  background: var(--rb-leaf-soft);
+  font-size: .875rem;
+}
+.rb-climate strong { display: block; margin-bottom: .15rem; }
+.rb-climate--heat_pack { border-left-color: #3f6f8f; background: #edf3f7; }      /* cold destination */
+.rb-climate--insulated_liner { border-left-color: var(--rb-clay); background: #f8efe9; } /* hot destination */
