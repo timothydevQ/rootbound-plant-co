@@ -13,3 +13,14 @@
   --rb-radius: var(--rootbound-radius, 6px);
   --rb-radius-sm: var(--rootbound-radius-sm, 4px);
 }
+
+/* ---------- Plant Finder ---------- */
+
+.rb-finder { max-width: 46rem; }
+.rb-finder fieldset { margin: 0 0 1.75rem; padding: 0; border: 0; }
+.rb-finder legend {
+  margin-bottom: .75rem;
+  padding: 0;
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--rb-ink);
