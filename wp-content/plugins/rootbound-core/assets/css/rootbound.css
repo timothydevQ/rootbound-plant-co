@@ -1,0 +1,15 @@
+/* Rootbound Core components. Colours and shape inherit the theme tokens when present. */
+:root {
+  --rb-leaf: var(--rootbound-leaf, #2f5a3d);
+  --rb-leaf-dark: var(--rootbound-leaf-dark, #1f3d29);
+  --rb-leaf-soft: var(--rootbound-leaf-soft, #edf1eb);
+  --rb-clay: var(--rootbound-clay, #a4532f);
+  --rb-ink: var(--rootbound-ink, #1a1f1b);
+  --rb-muted: var(--rootbound-muted, #5b625c);
+  --rb-line: var(--rootbound-line, #e2e1db);
+  --rb-line-strong: var(--rootbound-line-strong, #c9c8c0);
+  --rb-surface: var(--rootbound-surface, #fff);
+  --rb-danger: var(--rootbound-danger, #9f2a1c);
+  --rb-radius: var(--rootbound-radius, 6px);
+  --rb-radius-sm: var(--rootbound-radius-sm, 4px);
+}
