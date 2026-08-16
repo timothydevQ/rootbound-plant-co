@@ -118,3 +118,20 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 16px;
   letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.rb-giftcard__applied { display: flex; justify-content: space-between; align-items: center; margin: .75rem 0 0; }
+.rb-giftcard__msg { margin: .5rem 0 0; }
+.rb-giftcard__msg:empty { display: none; }
+.rb-giftcard__msg.is-error { color: var(--rb-danger); }
+.rb-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rb-leaf);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  cursor: pointer;
+}
+.rb-gift { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rb-line); }
