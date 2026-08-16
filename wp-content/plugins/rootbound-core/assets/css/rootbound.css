@@ -135,3 +135,13 @@
   cursor: pointer;
 }
 .rb-gift { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rb-line); }
+
+/* ---------- Cart ---------- */
+
+.rb-bundle {
+  margin: 0 0 1.25rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--rb-line);
+  border-left: 3px solid var(--rb-leaf);
+  border-radius: var(--rb-radius-sm);
+  background: var(--rb-surface);
