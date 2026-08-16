@@ -38,3 +38,16 @@
   background: var(--rb-surface);
   font-size: .9375rem;
   cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.rb-chip:hover { border-color: var(--rb-ink); }
+.rb-chip:has(input:checked) { border-color: var(--rb-leaf); box-shadow: inset 0 0 0 1px var(--rb-leaf); background: var(--rb-leaf-soft); }
+.rb-chip:has(input:focus-visible) { outline: 2px solid var(--rb-leaf); outline-offset: 2px; }
+.rb-chip input { margin: 0; accent-color: var(--rb-leaf); }
+.rb-finder[aria-busy="true"] button[type="submit"] { opacity: .6; pointer-events: none; }
+
+.rb-finder__results:not(:empty) { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--rb-line); }
+.rb-finder__results h3 { margin: 0 0 1.25rem; font-size: 1.375rem; }
+.rb-finder__status { color: var(--rb-muted); }
+.rb-finder__status.is-error { color: var(--rb-danger); }
+.rb-finder__grid {
