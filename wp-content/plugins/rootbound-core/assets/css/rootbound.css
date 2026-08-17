@@ -159,3 +159,16 @@
   padding: 1.1rem 1.25rem;
   border: 1px solid var(--rb-line);
   border-radius: var(--rb-radius);
+  background: var(--rb-surface);
+}
+.rb-restock__title { margin: 0; font-weight: 600; }
+.rb-restock__hint { margin: -.35rem 0 .2rem; color: var(--rb-muted); font-size: .875rem; }
+.rb-restock__row { display: flex; gap: .5rem; }
+.rb-restock__row input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: .6rem .8rem;
+  border: 1px solid var(--rb-line-strong);
+  border-radius: var(--rb-radius);
+  font-size: 16px;
