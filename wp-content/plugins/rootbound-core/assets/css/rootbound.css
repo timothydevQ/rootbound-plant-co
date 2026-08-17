@@ -172,3 +172,16 @@
   border: 1px solid var(--rb-line-strong);
   border-radius: var(--rb-radius);
   font-size: 16px;
+}
+.rb-restock__msg { margin: 0; font-size: .875rem; color: var(--rb-muted); }
+.rb-restock__msg:empty { display: none; }
+.rb-restock__msg.is-error { color: var(--rb-danger); }
+.rb-hp { position: absolute !important; left: -9999px !important; }
+
+.rb-giftcard-fields { margin-bottom: 1.25rem; }
+.rb-giftcard-fields input,
+.rb-giftcard-fields textarea { width: 100%; }
+
+@media (max-width: 480px) {
+  .rb-restock__row, .rb-giftcard__row { flex-direction: column; }
+}
