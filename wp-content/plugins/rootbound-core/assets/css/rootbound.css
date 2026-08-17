@@ -145,3 +145,17 @@
   border-left: 3px solid var(--rb-leaf);
   border-radius: var(--rb-radius-sm);
   background: var(--rb-surface);
+  font-size: .875rem;
+}
+.rb-bundle a { margin-left: .35rem; font-weight: 600; }
+.rb-bundle--max { background: var(--rb-leaf-soft); font-weight: 600; }
+
+/* ---------- Product page ---------- */
+
+.rb-restock {
+  display: grid;
+  gap: .6rem;
+  margin: 1.25rem 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--rb-line);
+  border-radius: var(--rb-radius);
