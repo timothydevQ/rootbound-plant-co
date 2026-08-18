@@ -42,3 +42,16 @@ final class Dashboard {
 		}
 		echo $by_day ? '' : '<li>' . esc_html__( 'No orders waiting', 'rootbound-core' ) . '</li>';
 		echo '</ul>';
+
+		echo '<h3>' . esc_html__( 'Gift card liability', 'rootbound-core' ) . '</h3><p>' . wp_kses_post( wc_price( $this->ledger->liability() ) ) . ' <span class="description">' . esc_html__( 'unspent balances', 'rootbound-core' ) . '</span></p>';
+
+		echo '<h3>' . esc_html__( 'Most-wanted restocks', 'rootbound-core' ) . '</h3><ul>';
+		foreach ( BackInStock::demand( 5 ) as $row ) {
+			$p = wc_get_product( $row['product_id'] );
+			if ( $p ) {
+				echo '<li>' . esc_html( $p->get_name() ) . ' — ' . esc_html( sprintf( /* translators: %d: count */ _n( '%d waiting', '%d waiting', $row['waiting'], 'rootbound-core' ), $row['waiting'] ) ) . '</li>';
+			}
+		}
+		echo '</ul>';
+	}
+}
