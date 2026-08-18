@@ -23,3 +23,16 @@ defined( 'ABSPATH' ) || exit;
 final class Commands {
 
 	public function __construct( private Settings $settings, private Ledger $ledger ) {}
+
+	/**
+	 * Show when an order placed now (or at --at) ships and arrives.
+	 *
+	 * ## OPTIONS
+	 * [--state=<state>]
+	 * : Destination state. Default: MI
+	 *
+	 * [--at=<datetime>]
+	 * : Pretend "now", e.g. "2026-12-04 15:00".
+	 *
+	 * ## EXAMPLES
+	 *     wp rootbound ship-window --state=TX --at="2026-07-09 13:00"
