@@ -87,3 +87,17 @@ final class Commands {
 		\WP_CLI::log( sprintf( 'Boxes: %s | zone %d | protection: %s', wp_json_encode( $boxes ), $zone, $c['protection'] ?? 'none' ) );
 		\WP_CLI::success( '$' . number_format( $boxing->price( $boxes, $zone, $c['fee_per_box'] ), 2 ) );
 	}
+
+	/**
+	 * Gift card admin.
+	 *
+	 * ## OPTIONS
+	 * <action>
+	 * : create | balance | liability
+	 *
+	 * [<code>]
+	 * : Code for `balance`.
+	 *
+	 * [--amount=<amount>]
+	 * : Amount for `create`.
+	 *
