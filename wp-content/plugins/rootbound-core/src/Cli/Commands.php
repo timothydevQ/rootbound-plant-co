@@ -36,3 +36,16 @@ final class Commands {
 	 *
 	 * ## EXAMPLES
 	 *     wp rootbound ship-window --state=TX --at="2026-07-09 13:00"
+	 *
+	 * @subcommand ship-window
+	 */
+	public function ship_window( array $args, array $assoc ): void {
+		$state = strtoupper( $assoc['state'] ?? 'MI' );
+		$now   = isset( $assoc['at'] ) ? new \DateTimeImmutable( $assoc['at'], wp_timezone() ) : $this->settings->now();
+		$zone  = ZoneDistance::zone( (string) $this->settings->get( 'origin_state' ), $state );
+		[ $min, $max ] = ZoneDistance::transit_days( $zone );
+		$w     = $this->settings->ship_window()->delivery_window( $now, $min, $max );
+		$c     = ( new ClimateGuard() )->assess( $state, (int) $now->format( 'n' ) );
+		\WP_CLI\Utils\format_items(
+			'table',
+			array(
