@@ -61,3 +61,17 @@ final class Commands {
 			array( 'state', 'zone', 'ships', 'arrives', 'protection', 'hold' )
 		);
 	}
+
+	/**
+	 * Quote shipping for pot sizes.
+	 *
+	 * ## OPTIONS
+	 * --state=<state>
+	 * : Destination state.
+	 *
+	 * --pots=<list>
+	 * : Comma-separated pot sizes in inches, e.g. 4,4,6,10
+	 *
+	 * [--month=<n>]
+	 * : Month for climate protection (default: this month).
+	 */
