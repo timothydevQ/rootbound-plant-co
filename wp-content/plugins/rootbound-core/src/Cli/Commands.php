@@ -75,3 +75,15 @@ final class Commands {
 	 * [--month=<n>]
 	 * : Month for climate protection (default: this month).
 	 */
+	public function quote( array $args, array $assoc ): void {
+		$items = array();
+		foreach ( array_count_values( array_map( 'intval', explode( ',', $assoc['pots'] ) ) ) as $pot => $qty ) {
+			$items[] = array( 'pot_inches' => $pot, 'qty' => $qty );
+		}
+		$boxing = new PlantBoxing();
+		$boxes  = $boxing->boxes( $items );
+		$zone   = ZoneDistance::zone( (string) $this->settings->get( 'origin_state' ), $assoc['state'] );
+		$c      = ( new ClimateGuard() )->assess( $assoc['state'], (int) ( $assoc['month'] ?? wp_date( 'n' ) ) );
+		\WP_CLI::log( sprintf( 'Boxes: %s | zone %d | protection: %s', wp_json_encode( $boxes ), $zone, $c['protection'] ?? 'none' ) );
+		\WP_CLI::success( '$' . number_format( $boxing->price( $boxes, $zone, $c['fee_per_box'] ), 2 ) );
+	}
