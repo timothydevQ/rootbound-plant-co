@@ -49,3 +49,15 @@ final class Commands {
 		\WP_CLI\Utils\format_items(
 			'table',
 			array(
+				array(
+					'state'      => $state,
+					'zone'       => $zone . ( ZoneDistance::is_priority( $zone ) ? ' (priority)' : '' ),
+					'ships'      => $w['ship']->format( 'D Y-m-d' ),
+					'arrives'    => $w['from']->format( 'D M j' ) . ' – ' . $w['to']->format( 'D M j' ),
+					'protection' => $c['protection'] ?? 'none',
+					'hold'       => $c['hold'] ? 'yes' : 'no',
+				),
+			),
+			array( 'state', 'zone', 'ships', 'arrives', 'protection', 'hold' )
+		);
+	}
