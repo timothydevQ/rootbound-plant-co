@@ -101,3 +101,16 @@ final class Commands {
 	 * [--amount=<amount>]
 	 * : Amount for `create`.
 	 *
+	 * [--email=<email>]
+	 * : Recipient for `create` (customer-service goodwill cards).
+	 *
+	 * ## EXAMPLES
+	 *     wp rootbound giftcard create --amount=25 --email=customer@example.com
+	 *     wp rootbound giftcard balance RB-1234-ABCD-5678
+	 */
+	public function giftcard( array $args, array $assoc ): void {
+		switch ( $args[0] ?? '' ) {
+			case 'create':
+				$card = $this->ledger->issue( (float) ( $assoc['amount'] ?? 0 ), get_woocommerce_currency(), null, $assoc['email'] ?? null, ( new \DateTimeImmutable() )->modify( '+5 years' ) );
+				\WP_CLI::success( "Card #{$card['id']}: {$card['code']}  (shown once — it's stored hashed)" );
+				break;
