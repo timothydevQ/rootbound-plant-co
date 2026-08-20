@@ -129,3 +129,14 @@ final class Commands {
 				\WP_CLI::error( 'Use: create | balance | liability' );
 		}
 	}
+
+	/**
+	 * Restock demand, or manually trigger notifications.
+	 *
+	 * ## OPTIONS
+	 * [--notify=<product_id>]
+	 * : Send pending back-in-stock emails for a product now.
+	 */
+	public function restock( array $args, array $assoc ): void {
+		if ( isset( $assoc['notify'] ) ) {
+			( new BackInStock() )->send_batch( (int) $assoc['notify'] );
