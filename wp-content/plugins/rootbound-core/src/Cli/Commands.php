@@ -140,3 +140,16 @@ final class Commands {
 	public function restock( array $args, array $assoc ): void {
 		if ( isset( $assoc['notify'] ) ) {
 			( new BackInStock() )->send_batch( (int) $assoc['notify'] );
+			\WP_CLI::success( 'Batch sent.' );
+			return;
+		}
+		$rows = array_map( static fn( $r ) => array( 'product' => get_the_title( $r['product_id'] ), 'waiting' => $r['waiting'] ), BackInStock::demand( 20 ) );
+		\WP_CLI\Utils\format_items( 'table', $rows, array( 'product', 'waiting' ) );
+	}
+
+	/**
+	 * Security / performance / ops audit. Non-zero exit on failures (use in CI and after deploys).
+	 */
+	public function audit( array $args, array $assoc ): void {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		$prod  = 'production' === wp_get_environment_type();
