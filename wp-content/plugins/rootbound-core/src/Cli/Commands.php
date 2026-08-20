@@ -114,3 +114,18 @@ final class Commands {
 				$card = $this->ledger->issue( (float) ( $assoc['amount'] ?? 0 ), get_woocommerce_currency(), null, $assoc['email'] ?? null, ( new \DateTimeImmutable() )->modify( '+5 years' ) );
 				\WP_CLI::success( "Card #{$card['id']}: {$card['code']}  (shown once — it's stored hashed)" );
 				break;
+			case 'balance':
+				$code = (string) ( $args[1] ?? '' );
+				if ( ! CodeFormat::is_valid( $code ) ) {
+					\WP_CLI::error( 'Invalid code format/checksum.' );
+				}
+				$row = $this->ledger->find( $code );
+				$row ? \WP_CLI::log( sprintf( 'Card ending %s: %s %s of %s (expires %s)', $row['last4'], $row['balance'], $row['currency'], $row['initial_amount'], $row['expires_at'] ?? 'never' ) ) : \WP_CLI::error( 'Not found, used up or expired.' );
+				break;
+			case 'liability':
+				\WP_CLI::log( 'Outstanding gift card balances: ' . number_format( $this->ledger->liability(), 2 ) );
+				break;
+			default:
+				\WP_CLI::error( 'Use: create | balance | liability' );
+		}
+	}
