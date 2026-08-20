@@ -153,3 +153,16 @@ final class Commands {
 	public function audit( array $args, array $assoc ): void {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		$prod  = 'production' === wp_get_environment_type();
+		$rows  = array();
+		$check = static function ( string $name, bool $ok, string $detail = '', bool $critical = true ) use ( &$rows ): void {
+			$rows[] = array( 'check' => $name, 'status' => $ok ? 'ok' : ( $critical ? 'FAIL' : 'warn' ), 'detail' => $detail );
+		};
+		$check( 'HTTPS home URL', str_starts_with( home_url(), 'https://' ), home_url(), $prod );
+		$check( 'WP_DEBUG off', ! ( $prod && WP_DEBUG ) );
+		$check( 'File editing disabled', defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT );
+		$check( 'Plugin installs disabled (prod)', ! $prod || ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS ), '', $prod );
+		$check( 'No "admin" user', ! username_exists( 'admin' ), '', false );
+		$check( 'Two-factor plugin active', is_plugin_active( 'two-factor/two-factor.php' ), '', false );
+		$check( 'Object cache', wp_using_ext_object_cache(), 'Redis', false );
+		$check( 'HPOS', 'yes' === get_option( 'woocommerce_custom_orders_table_enabled' ), '', false );
+		$check( 'Cloudflare purge configured', CloudflarePurge::configured(), '', false );
