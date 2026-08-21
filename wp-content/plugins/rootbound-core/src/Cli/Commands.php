@@ -176,3 +176,18 @@ final class Commands {
 		$fails = count( array_filter( $rows, static fn( $r ) => 'FAIL' === $r['status'] ) );
 		$fails ? \WP_CLI::error( "{$fails} critical check(s) failed." ) : \WP_CLI::success( 'Audit passed.' );
 	}
+
+	/**
+	 * Purge Cloudflare (everything, or given URLs).
+	 *
+	 * [<url>...]
+	 * : URLs; omit to purge everything.
+	 */
+	public function purge( array $args ): void {
+		if ( ! CloudflarePurge::configured() ) {
+			\WP_CLI::error( 'Cloudflare not configured.' );
+		}
+		CloudflarePurge::purge( $args ?: null );
+		\WP_CLI::success( 'Purged.' );
+	}
+}
