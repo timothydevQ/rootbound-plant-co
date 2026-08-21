@@ -166,3 +166,13 @@ final class Commands {
 		$check( 'Object cache', wp_using_ext_object_cache(), 'Redis', false );
 		$check( 'HPOS', 'yes' === get_option( 'woocommerce_custom_orders_table_enabled' ), '', false );
 		$check( 'Cloudflare purge configured', CloudflarePurge::configured(), '', false );
+		$check( 'Behind Cloudflare flag', defined( 'ROOTBOUND_BEHIND_CLOUDFLARE' ), 'needed for real client IPs', false );
+		$check( 'Gift card pepper constant', defined( 'ROOTBOUND_GIFTCARD_PEPPER' ), 'falls back to a DB-stored salt', false );
+		$check( 'Real cron (DISABLE_WP_CRON)', defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON, 'Action Scheduler needs reliable cron', false );
+		$ship = $this->settings->ship_window()->next_ship_date( $this->settings->now() );
+		$check( 'Next ship date', true, $ship->format( 'D Y-m-d' ) );
+
+		\WP_CLI\Utils\format_items( 'table', $rows, array( 'check', 'status', 'detail' ) );
+		$fails = count( array_filter( $rows, static fn( $r ) => 'FAIL' === $r['status'] ) );
+		$fails ? \WP_CLI::error( "{$fails} critical check(s) failed." ) : \WP_CLI::success( 'Audit passed.' );
+	}
