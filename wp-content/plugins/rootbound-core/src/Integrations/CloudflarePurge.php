@@ -12,3 +12,12 @@ namespace Rootbound\Core\Integrations;
 defined( 'ABSPATH' ) || exit;
 
 final class CloudflarePurge {
+
+	public const HOOK = 'rootbound_cf_purge';
+
+	/** @var array<string,true> */
+	private array $urls = array();
+
+	public static function configured(): bool {
+		return defined( 'ROOTBOUND_CF_ZONE_ID' ) && ROOTBOUND_CF_ZONE_ID && defined( 'ROOTBOUND_CF_API_TOKEN' ) && ROOTBOUND_CF_API_TOKEN;
+	}
