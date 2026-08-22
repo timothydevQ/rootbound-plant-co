@@ -50,3 +50,21 @@ final class CloudflarePurge {
 			$this->urls[ $u ] = true;
 		}
 	}
+
+	public function dispatch(): void {
+		if ( ! $this->urls || ! function_exists( 'as_enqueue_async_action' ) ) {
+			return;
+		}
+		foreach ( array_chunk( array_keys( $this->urls ), 30 ) as $chunk ) {
+			as_enqueue_async_action( self::HOOK, array( 'urls' => $chunk ), 'rootbound' );
+		}
+		$this->urls = array();
+	}
+
+	/**
+	 * @param list<string>|null $urls Null purges everything (post-deploy).
+	 * @throws \RuntimeException So Action Scheduler records the failure and it's visible in wp-admin.
+	 */
+	public static function purge( ?array $urls = null ): bool {
+		$body = null === $urls ? array( 'purge_everything' => true ) : array( 'files' => array_values( $urls ) );
+		$res  = wp_remote_post(
