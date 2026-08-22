@@ -21,3 +21,22 @@ final class CloudflarePurge {
 	public static function configured(): bool {
 		return defined( 'ROOTBOUND_CF_ZONE_ID' ) && ROOTBOUND_CF_ZONE_ID && defined( 'ROOTBOUND_CF_API_TOKEN' ) && ROOTBOUND_CF_API_TOKEN;
 	}
+
+	public function register(): void {
+		if ( ! self::configured() ) {
+			return;
+		}
+		add_action( 'woocommerce_update_product', array( $this, 'collect' ) );
+		add_action( 'woocommerce_product_set_stock_status', array( $this, 'collect' ) );
+		add_action( 'woocommerce_variation_set_stock_status', array( $this, 'collect' ) );
+		add_action( 'shutdown', array( $this, 'dispatch' ) );
+		add_action( self::HOOK, array( self::class, 'purge' ) );
+	}
+
+	public function collect( int $product_id ): void {
+		$product = wc_get_product( $product_id );
+		if ( ! $product ) {
+			return;
+		}
+		$id   = $product->get_parent_id() ?: $product->get_id();
+		$urls = array( get_permalink( $id ), home_url( '/' ), wc_get_page_permalink( 'shop' ) );
