@@ -40,3 +40,13 @@ final class CloudflarePurge {
 		}
 		$id   = $product->get_parent_id() ?: $product->get_id();
 		$urls = array( get_permalink( $id ), home_url( '/' ), wc_get_page_permalink( 'shop' ) );
+		foreach ( (array) wp_get_post_terms( $id, 'product_cat', array( 'fields' => 'ids' ) ) as $term ) {
+			$link = get_term_link( (int) $term, 'product_cat' );
+			if ( ! is_wp_error( $link ) ) {
+				$urls[] = $link;
+			}
+		}
+		foreach ( array_filter( $urls ) as $u ) {
+			$this->urls[ $u ] = true;
+		}
+	}
