@@ -68,3 +68,16 @@ final class CloudflarePurge {
 	public static function purge( ?array $urls = null ): bool {
 		$body = null === $urls ? array( 'purge_everything' => true ) : array( 'files' => array_values( $urls ) );
 		$res  = wp_remote_post(
+			'https://api.cloudflare.com/client/v4/zones/' . rawurlencode( ROOTBOUND_CF_ZONE_ID ) . '/purge_cache',
+			array(
+				'timeout' => 15,
+				'headers' => array( 'Authorization' => 'Bearer ' . ROOTBOUND_CF_API_TOKEN, 'Content-Type' => 'application/json' ),
+				'body'    => wp_json_encode( $body ),
+			)
+		);
+		if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
+			throw new \RuntimeException( 'Cloudflare purge failed: ' . ( is_wp_error( $res ) ? $res->get_error_message() : wp_remote_retrieve_body( $res ) ) );
+		}
+		return true;
+	}
+}
