@@ -23,3 +23,14 @@ final class Optimizer {
 		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 		remove_action( 'wp_print_styles', 'print_emoji_styles' );
 	}
+
+	private function is_shop(): bool {
+		if ( ! function_exists( 'is_woocommerce' ) ) {
+			return false;
+		}
+		if ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) {
+			return true;
+		}
+		$post = get_post();
+		return $post && ( has_shortcode( $post->post_content, 'rootbound_plant_finder' ) || str_contains( (string) get_post_meta( $post->ID, '_elementor_data', true ), 'woocommerce' ) );
+	}
