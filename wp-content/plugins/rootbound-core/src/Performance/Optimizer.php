@@ -34,3 +34,16 @@ final class Optimizer {
 		$post = get_post();
 		return $post && ( has_shortcode( $post->post_content, 'rootbound_plant_finder' ) || str_contains( (string) get_post_meta( $post->ID, '_elementor_data', true ), 'woocommerce' ) );
 	}
+
+	public function trim(): void {
+		if ( is_admin() || $this->is_shop() ) {
+			return;
+		}
+		wp_dequeue_script( 'wc-cart-fragments' ); // uncached AJAX on every blog view
+		foreach ( array( 'woocommerce-general', 'woocommerce-layout', 'woocommerce-smallscreen', 'wc-blocks-style' ) as $h ) {
+			wp_dequeue_style( $h );
+		}
+		foreach ( array( 'woocommerce', 'wc-add-to-cart', 'sourcebuster-js', 'wc-order-attribution' ) as $h ) {
+			wp_dequeue_script( $h );
+		}
+	}
