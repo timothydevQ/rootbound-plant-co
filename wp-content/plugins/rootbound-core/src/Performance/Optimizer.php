@@ -59,3 +59,18 @@ final class Optimizer {
 			printf( '<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="(max-width: 768px) 100vw, 50vw" fetchpriority="high">' . "\n", esc_url( $src ), esc_attr( $srcset ) );
 		}
 	}
+
+	/**
+	 * @param array<string,string> $attr
+	 * @param \WP_Post             $attachment
+	 */
+	public function image_priority( array $attr, $attachment ): array {
+		if ( function_exists( 'is_product' ) && is_product() ) {
+			$product = wc_get_product( get_queried_object_id() );
+			if ( $product && (int) $product->get_image_id() === (int) $attachment->ID ) {
+				$attr['fetchpriority'] = 'high';
+				$attr['loading']       = 'eager';
+			}
+		}
+		return $attr;
+	}
