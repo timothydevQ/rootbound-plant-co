@@ -74,3 +74,17 @@ final class Optimizer {
 		}
 		return $attr;
 	}
+
+	/**
+	 * New JPEG/PNG uploads also get WebP sub-sizes (WordPress 6.1+ image_editor_output_format).
+	 *
+	 * @param array<string,string> $formats
+	 */
+	public function webp( array $formats ): array {
+		if ( wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
+			$formats['image/jpeg'] = 'image/webp';
+			$formats['image/png']  = 'image/webp';
+		}
+		return $formats;
+	}
+}
