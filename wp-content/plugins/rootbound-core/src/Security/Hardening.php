@@ -11,3 +11,17 @@ namespace Rootbound\Core\Security;
 defined( 'ABSPATH' ) || exit;
 
 final class Hardening {
+
+	public function register(): void {
+		add_action( 'template_redirect', array( $this, 'headers' ), 0 );
+		add_filter( 'xmlrpc_enabled', '__return_false' );
+		add_filter( 'wp_headers', static function ( array $h ): array {
+			unset( $h['X-Pingback'] );
+			return $h;
+		} );
+		remove_action( 'wp_head', 'wp_generator' );
+		add_filter( 'rest_endpoints', array( $this, 'hide_users' ) );
+		add_action( 'template_redirect', array( $this, 'block_author_scan' ), 1 );
+		add_filter( 'authenticate', array( $this, 'throttle_login' ), 25, 3 );
+		add_filter( 'login_errors', static fn() => esc_html__( 'Incorrect username or password.', 'rootbound-core' ) );
+	}
