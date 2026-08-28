@@ -39,3 +39,17 @@ final class Hardening {
 		}
 		header(
 			'Content-Security-Policy-Report-Only: ' . implode(
+				'; ',
+				array(
+					"default-src 'self'",
+					"script-src 'self' 'unsafe-inline' https://js.stripe.com https://www.paypal.com https://www.googletagmanager.com https://challenges.cloudflare.com",
+					"style-src 'self' 'unsafe-inline'",
+					"img-src 'self' data: https:",
+					"connect-src 'self' https://api.stripe.com https://www.paypal.com https://*.google-analytics.com https://challenges.cloudflare.com",
+					"frame-src https://js.stripe.com https://hooks.stripe.com https://www.paypal.com https://challenges.cloudflare.com",
+					"frame-ancestors 'self'",
+					"object-src 'none'",
+					"base-uri 'self'",
+				)
+			)
+		);
