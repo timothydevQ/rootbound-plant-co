@@ -91,3 +91,19 @@ final class Hardening {
 		}
 		return $user;
 	}
+
+	/**
+	 * Client IP. CF-Connecting-IP is only honoured when the origin accepts traffic from Cloudflare
+	 * alone (see infra/godaddy/htaccess.production) — otherwise it's attacker-controlled.
+	 */
+	public static function client_ip(): string {
+		$trust_cf = defined( 'ROOTBOUND_BEHIND_CLOUDFLARE' ) && ROOTBOUND_BEHIND_CLOUDFLARE;
+		foreach ( $trust_cf ? array( 'HTTP_CF_CONNECTING_IP', 'REMOTE_ADDR' ) : array( 'REMOTE_ADDR' ) as $h ) {
+			$ip = isset( $_SERVER[ $h ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ $h ] ) ) : '';
+			if ( filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+				return $ip;
+			}
+		}
+		return '0.0.0.0';
+	}
+}
