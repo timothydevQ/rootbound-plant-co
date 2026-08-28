@@ -65,3 +65,18 @@ final class Hardening {
 		}
 		return $endpoints;
 	}
+
+	public function block_author_scan(): void {
+		if ( isset( $_GET['author'] ) && ! is_admin() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			wp_safe_redirect( home_url( '/' ), 301 );
+			exit;
+		}
+	}
+
+	/**
+	 * Two buckets: per IP (credential stuffing across usernames) and per username (targeted guessing
+	 * from rotating IPs). Either running dry blocks the attempt before the password is checked.
+	 *
+	 * @param \WP_User|\WP_Error|null $user
+	 */
+	public function throttle_login( $user, string $username = '', string $password = '' ) {
