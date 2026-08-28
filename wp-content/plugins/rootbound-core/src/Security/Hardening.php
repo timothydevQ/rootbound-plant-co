@@ -80,3 +80,14 @@ final class Hardening {
 	 * @param \WP_User|\WP_Error|null $user
 	 */
 	public function throttle_login( $user, string $username = '', string $password = '' ) {
+		if ( '' === $username ) {
+			return $user;
+		}
+		$store = new TransientStore();
+		$by_ip = new RateLimiter( $store, 10, 1 / 60 ); // 10 burst, then 1/min
+		$by_un = new RateLimiter( $store, 5, 1 / 180 ); // 5 burst, then 1 per 3 min
+		if ( ! $by_ip->attempt( 'login-ip|' . self::client_ip() ) || ! $by_un->attempt( 'login-user|' . strtolower( $username ) ) ) {
+			return new \WP_Error( 'rb_throttled', esc_html__( 'Too many login attempts. Please wait a few minutes or reset your password.', 'rootbound-core' ) );
+		}
+		return $user;
+	}
