@@ -53,3 +53,15 @@ final class Hardening {
 				)
 			)
 		);
+		if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
+			header( 'Cache-Control: no-store, private' );
+		}
+	}
+
+	/** @param array<string,mixed> $endpoints */
+	public function hide_users( array $endpoints ): array {
+		if ( ! current_user_can( 'list_users' ) ) {
+			unset( $endpoints['/wp/v2/users'], $endpoints['/wp/v2/users/(?P<id>[\d]+)'] );
+		}
+		return $endpoints;
+	}
