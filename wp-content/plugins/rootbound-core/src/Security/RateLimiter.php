@@ -26,3 +26,13 @@ final class RateLimiter {
 	) {
 		$this->clock = $clock ?? static fn(): float => microtime( true );
 	}
+
+	/** Consumes one token; returns false when the caller is over the limit. */
+	public function attempt( string $bucket ): bool {
+		$key   = 'rb_rl_' . substr( hash( 'sha256', $bucket ), 0, 40 );
+		$now   = ( $this->clock )();
+		$state = $this->store->get( $key );
+
+		$tokens = is_array( $state ) ? (float) $state['t'] : (float) $this->capacity;
+		$last   = is_array( $state ) ? (float) $state['at'] : $now;
+		$tokens = min( $this->capacity, $tokens + max( 0.0, $now - $last ) * $this->refill_per_sec );
