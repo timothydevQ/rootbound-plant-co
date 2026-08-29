@@ -26,3 +26,17 @@ final class Turnstile {
 			array(
 				'timeout' => 5,
 				'body'    => array(
+					'secret'   => ROOTBOUND_TURNSTILE_SECRET,
+					'response' => $token,
+					'remoteip' => $ip,
+				),
+			)
+		);
+		if ( is_wp_error( $res ) ) {
+			// Fail closed for a signup form: a missed signup is cheaper than a spam flood.
+			return false;
+		}
+		$body = json_decode( (string) wp_remote_retrieve_body( $res ), true );
+		return ! empty( $body['success'] );
+	}
+}
