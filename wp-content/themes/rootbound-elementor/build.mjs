@@ -28,3 +28,17 @@ const options = {
   outdir: 'dist',
   entryNames: watch ? '[dir]/[name]' : '[dir]/[name].[hash]',
   bundle: true,
+  minify: !watch,
+  sourcemap: watch ? 'inline' : false,
+  target: ['es2020', 'safari15'],
+  external: ['../../assets/*'],
+  metafile: true,
+  logLevel: 'info',
+  plugins: [manifest],
+};
+
+if (watch) {
+  await (await esbuild.context(options)).watch();
+} else {
+  await esbuild.build(options);
+}
