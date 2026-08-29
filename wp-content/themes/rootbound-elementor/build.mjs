@@ -13,3 +13,18 @@ const manifest = {
     build.onEnd((result) => {
       if (!result.metafile) return;
       const out = {};
+      for (const [file, meta] of Object.entries(result.metafile.outputs)) {
+        if (meta.entryPoint) out[meta.entryPoint.replace(/^src\//, '')] = path.relative('dist', file).split(path.sep).join('/');
+      }
+      writeFileSync('dist/manifest.json', JSON.stringify(out, null, 2));
+      console.log('manifest:', out);
+    });
+  },
+};
+
+const options = {
+  entryPoints: ['src/js/main.js', 'src/css/main.css'],
+  outbase: 'src',
+  outdir: 'dist',
+  entryNames: watch ? '[dir]/[name]' : '[dir]/[name].[hash]',
+  bundle: true,
