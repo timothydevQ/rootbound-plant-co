@@ -24,3 +24,16 @@ function rootbound_asset( string $entry ): ?string {
 		? ROOTBOUND_THEME_URI . '/src/' . $entry
 		: null;
 }
+
+add_action(
+	'wp_enqueue_scripts',
+	static function (): void {
+		wp_enqueue_style( 'hello-elementor', get_template_directory_uri() . '/style.css', array(), wp_get_theme( 'hello-elementor' )->get( 'Version' ) );
+		$css = rootbound_asset( 'css/main.css' );
+		if ( $css ) {
+			wp_enqueue_style( 'rootbound-theme', $css, array( 'hello-elementor' ), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- hashed filename
+		}
+		$js = rootbound_asset( 'js/main.js' );
+		if ( $js ) {
+			wp_enqueue_script( 'rootbound-theme', $js, array(), null, array( 'in_footer' => true, 'strategy' => 'defer' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+			wp_localize_script(
