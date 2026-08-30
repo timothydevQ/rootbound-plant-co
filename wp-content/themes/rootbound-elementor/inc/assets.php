@@ -48,3 +48,17 @@ add_action(
 	},
 	20
 );
+
+// Self-hosted fonts, no third-party font requests.
+add_filter( 'elementor/frontend/print_google_fonts', '__return_false' );
+add_action(
+	'wp_head',
+	static function (): void {
+		foreach ( array( 'fraunces-var.woff2', 'inter-var.woff2' ) as $font ) {
+			if ( is_readable( ROOTBOUND_THEME_DIR . '/assets/fonts/' . $font ) ) {
+				printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( ROOTBOUND_THEME_URI . '/assets/fonts/' . $font ) );
+			}
+		}
+	},
+	1
+);
