@@ -37,3 +37,14 @@ add_action(
 		if ( $js ) {
 			wp_enqueue_script( 'rootbound-theme', $js, array(), null, array( 'in_footer' => true, 'strategy' => 'defer' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 			wp_localize_script(
+				'rootbound-theme',
+				'RootboundTheme',
+				array(
+					'shipWindow' => esc_url_raw( rest_url( 'rootbound/v1/ship-window' ) ),
+					'userState'  => function_exists( 'WC' ) && WC()->customer ? (string) WC()->customer->get_shipping_state() : '',
+				)
+			);
+		}
+	},
+	20
+);
