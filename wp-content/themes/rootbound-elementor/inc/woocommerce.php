@@ -40,3 +40,12 @@ add_filter(
 		return $tabs;
 	}
 );
+
+// Badges under the title.
+add_action(
+	'woocommerce_single_product_summary',
+	static function (): void {
+		get_template_part( 'template-parts/badges', null, array( 'care' => rootbound_care() ) );
+	},
+	7
+);
