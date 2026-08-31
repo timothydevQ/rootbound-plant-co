@@ -26,3 +26,17 @@ add_action(
 	},
 	20
 );
+
+add_filter( 'hello_elementor_header_footer', '__return_true' );
+
+/**
+ * Ship-window bar. The HTML is identical for every visitor (so pages stay edge-cacheable);
+ * JS fills in the live "order in 2h 10m to ship Tuesday" text from the REST API, using the
+ * visitor's state injected by the Cloudflare geo-hint Worker.
+ */
+add_action(
+	'wp_body_open',
+	static function (): void {
+		get_template_part( 'template-parts/ship-bar' );
+	}
+);
