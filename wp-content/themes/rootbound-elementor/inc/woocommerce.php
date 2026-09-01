@@ -78,3 +78,15 @@ add_filter(
 	10,
 	2
 );
+
+/* ---------- Catalog ---------- */
+
+add_filter( 'loop_shop_per_page', static fn() => 24 );
+
+// Care badges on product cards.
+add_action(
+	'woocommerce_after_shop_loop_item_title',
+	static function (): void {
+		$care = rootbound_care();
+		if ( $care ) {
+			echo '<ul class="rb-card-badges">';
