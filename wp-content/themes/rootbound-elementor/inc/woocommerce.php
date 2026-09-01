@@ -117,3 +117,16 @@ add_action(
 				echo '<a class="rb-need"' . $current . ' href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $label ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput -- $current is a literal
 			}
 		}
+		echo '<a class="rb-need rb-need--finder" href="' . esc_url( home_url( '/plant-finder/' ) ) . '">' . esc_html__( 'Help me choose', 'rootbound-elementor' ) . '</a>';
+		echo '</nav>';
+	},
+	5
+);
+
+// First row of images loads eagerly for LCP; the rest stay lazy.
+add_filter(
+	'woocommerce_product_get_image',
+	static function ( string $html ): string {
+		static $n = 0;
+		if ( is_admin() || ! ( is_shop() || is_product_taxonomy() ) ) {
+			return $html;
