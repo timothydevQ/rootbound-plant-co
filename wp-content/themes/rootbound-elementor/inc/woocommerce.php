@@ -64,3 +64,17 @@ add_filter(
 		if ( ! preg_match( '/pot|size|amount/i', $name ) || empty( $args['options'] ) ) {
 			return $html;
 		}
+		$buttons = '';
+		foreach ( $args['options'] as $option ) {
+			$buttons .= sprintf(
+				'<button type="button" class="rb-swatch" data-value="%1$s" aria-pressed="%2$s">%3$s</button>',
+				esc_attr( $option ),
+				$args['selected'] === $option ? 'true' : 'false',
+				esc_html( $option )
+			);
+		}
+		return '<div class="rb-swatches" role="group" aria-label="' . esc_attr( $name ) . '">' . $buttons . '</div><div class="rb-swatches__native">' . $html . '</div>';
+	},
+	10,
+	2
+);
