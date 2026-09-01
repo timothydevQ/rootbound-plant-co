@@ -49,3 +49,18 @@ add_action(
 	},
 	7
 );
+
+// Swap SKU/category meta for nothing — it's noise in the buy box.
+remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_meta', 40 );
+
+/**
+ * Pot-size swatches: render buttons alongside the (visually hidden) native select. JS keeps them
+ * in sync, so WooCommerce's variation logic, stock rules and price updates still drive everything.
+ */
+add_filter(
+	'woocommerce_dropdown_variation_attribute_options_html',
+	static function ( string $html, array $args ): string {
+		$name = wc_attribute_label( $args['attribute'] );
+		if ( ! preg_match( '/pot|size|amount/i', $name ) || empty( $args['options'] ) ) {
+			return $html;
+		}
