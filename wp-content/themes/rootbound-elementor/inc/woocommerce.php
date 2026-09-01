@@ -104,3 +104,16 @@ add_action(
 	'woocommerce_before_shop_loop',
 	static function (): void {
 		$chips = array(
+			'pet-safe'        => __( 'Safe for pets', 'rootbound-elementor' ),
+			'bundle-eligible' => __( 'Mix & match deals', 'rootbound-elementor' ),
+			'trees'           => __( 'Statement trees', 'rootbound-elementor' ),
+			'gifts'           => __( 'Gifts', 'rootbound-elementor' ),
+		);
+		echo '<nav class="rb-need-chips" aria-label="' . esc_attr__( 'Shop by need', 'rootbound-elementor' ) . '">';
+		foreach ( $chips as $slug => $label ) {
+			$term = get_term_by( 'slug', $slug, 'product_cat' );
+			if ( $term ) {
+				$current = is_product_category( $slug ) ? ' aria-current="page"' : '';
+				echo '<a class="rb-need"' . $current . ' href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $label ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput -- $current is a literal
+			}
+		}
