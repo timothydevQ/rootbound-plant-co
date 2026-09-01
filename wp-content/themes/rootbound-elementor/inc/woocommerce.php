@@ -90,3 +90,17 @@ add_action(
 		$care = rootbound_care();
 		if ( $care ) {
 			echo '<ul class="rb-card-badges">';
+			foreach ( array_slice( $care->badges(), 0, 2 ) as $b ) {
+				echo '<li class="rb-badge rb-badge--' . esc_attr( $b['key'] ) . '">' . esc_html( $b['label'] ) . '</li>';
+			}
+			echo '</ul>';
+		}
+	},
+	4
+);
+
+// "Shop by need" chips above the grid — people shop by problem ("I have a cat"), not by Latin name.
+add_action(
+	'woocommerce_before_shop_loop',
+	static function (): void {
+		$chips = array(
