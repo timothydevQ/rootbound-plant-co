@@ -143,3 +143,16 @@ function rootbound_cart_link(): string {
 		'<a class="rb-cart-link" href="%1$s" aria-label="%2$s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="rb-cart-count"%3$s>%4$d</span></a>',
 		esc_url( wc_get_cart_url() ),
 		/* translators: %d: count */
+		esc_attr( sprintf( _n( 'Cart, %d item', 'Cart, %d items', $count, 'rootbound-elementor' ), $count ) ),
+		$count ? '' : ' hidden',
+		$count
+	);
+}
+add_shortcode( 'rootbound_cart_link', 'rootbound_cart_link' );
+add_filter(
+	'woocommerce_add_to_cart_fragments',
+	static function ( array $f ): array {
+		$f['a.rb-cart-link'] = rootbound_cart_link();
+		return $f;
+	}
+);
