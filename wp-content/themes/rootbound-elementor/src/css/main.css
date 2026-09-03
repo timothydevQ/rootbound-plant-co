@@ -50,3 +50,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4, .product_title, .woocommerce-loop-product__title {
+  font-family: var(--rootbound-serif);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  color: var(--rootbound-ink);
+}
+a { color: var(--rootbound-leaf); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--rootbound-leaf-dark); }
+:focus-visible { outline: 2px solid var(--rootbound-leaf); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- Ship-window bar ---------- */
