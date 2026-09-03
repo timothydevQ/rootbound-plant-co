@@ -21,3 +21,20 @@
   --rootbound-line: #e2e1db;
   --rootbound-line-strong: #c9c8c0;
   --rootbound-danger: #9f2a1c;
+
+  /* Shape + depth */
+  --rootbound-radius: 6px;
+  --rootbound-radius-sm: 4px;
+  --rootbound-shadow: 0 1px 2px rgb(26 31 27 / .06), 0 4px 12px rgb(26 31 27 / .05);
+
+  /* Type */
+  --rootbound-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --rootbound-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rootbound-text-xs: .75rem;
+  --rootbound-text-sm: .875rem;
+  --rootbound-text-md: 1rem;
+  --rootbound-text-lg: 1.25rem;
+
+  /* Motion */
+  --rootbound-ease: 150ms ease;
+}
