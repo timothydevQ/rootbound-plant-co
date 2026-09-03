@@ -7,3 +7,17 @@
 @font-face { font-family: "Inter"; src: url("../../assets/fonts/inter-var.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
 
 /* ---------- Tokens ---------- */
+
+:root {
+  /* Colour */
+  --rootbound-leaf: #2f5a3d;        /* primary — 7.3:1 on paper */
+  --rootbound-leaf-dark: #1f3d29;
+  --rootbound-leaf-soft: #edf1eb;
+  --rootbound-clay: #a4532f;        /* accent: sale, urgency — 5.4:1 with white */
+  --rootbound-cream: #f7f6f2;       /* page background */
+  --rootbound-surface: #ffffff;
+  --rootbound-ink: #1a1f1b;
+  --rootbound-muted: #5b625c;       /* secondary text — 5.8:1 on paper */
+  --rootbound-line: #e2e1db;
+  --rootbound-line-strong: #c9c8c0;
+  --rootbound-danger: #9f2a1c;
