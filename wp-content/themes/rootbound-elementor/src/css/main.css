@@ -1,0 +1,9 @@
+/* ==========================================================================
+   Rootbound Plant Co. — design tokens + WooCommerce / Elementor styling
+   Elementor Global Colors map to the colour tokens (see docs/elementor.md).
+   ========================================================================== */
+
+@font-face { font-family: "Fraunces"; src: url("../../assets/fonts/fraunces-var.woff2") format("woff2-variations"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../../assets/fonts/inter-var.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+
+/* ---------- Tokens ---------- */
