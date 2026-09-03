@@ -38,3 +38,15 @@
   /* Motion */
   --rootbound-ease: 150ms ease;
 }
+
+/* ---------- Base ---------- */
+
+body {
+  background: var(--rootbound-cream);
+  color: var(--rootbound-ink);
+  font-family: var(--rootbound-sans);
+  font-size: var(--rootbound-text-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, .product_title, .woocommerce-loop-product__title {
