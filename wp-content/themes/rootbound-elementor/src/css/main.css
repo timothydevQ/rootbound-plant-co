@@ -74,3 +74,19 @@ a:hover { color: var(--rootbound-leaf-dark); }
 .rb-shipbar.is-hold { background: var(--rootbound-ink); }
 
 /* ---------- Buttons ---------- */
+
+.woocommerce .button,
+.woocommerce button.button,
+.woocommerce a.button,
+.woocommerce #place_order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .7em 1.4em;
+  border: 1px solid var(--rootbound-line-strong);
+  border-radius: var(--rootbound-radius);
+  background: var(--rootbound-surface);
+  color: var(--rootbound-ink);
+  font-family: var(--rootbound-sans);
+  font-size: var(--rootbound-text-sm);
