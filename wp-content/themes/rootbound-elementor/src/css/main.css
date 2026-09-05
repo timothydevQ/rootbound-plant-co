@@ -183,3 +183,17 @@ a:hover { color: var(--rootbound-leaf-dark); }
 .woocommerce ul.products li.product .price ins { text-decoration: none; color: var(--rootbound-clay); }
 .woocommerce span.onsale {
   top: .75rem !important;
+  left: .75rem !important;
+  right: auto !important;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 !important;
+  padding: .3rem .55rem;
+  border-radius: var(--rootbound-radius-sm);
+  background: var(--rootbound-clay);
+  font-size: var(--rootbound-text-xs);
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
