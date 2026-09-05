@@ -169,3 +169,17 @@ a:hover { color: var(--rootbound-leaf-dark); }
   transition: opacity var(--rootbound-ease);
 }
 .woocommerce ul.products li.product a:hover img { opacity: .92; }
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+  padding: 0 !important;
+  margin: 0 0 .25rem;
+  font-size: 1.125rem !important;
+}
+.woocommerce ul.products li.product .price {
+  color: var(--rootbound-ink);
+  font-size: var(--rootbound-text-sm);
+  font-weight: 600;
+}
+.woocommerce ul.products li.product .price del { color: var(--rootbound-muted); font-weight: 400; }
+.woocommerce ul.products li.product .price ins { text-decoration: none; color: var(--rootbound-clay); }
+.woocommerce span.onsale {
+  top: .75rem !important;
