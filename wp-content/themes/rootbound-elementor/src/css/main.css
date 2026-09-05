@@ -103,3 +103,17 @@ a:hover { color: var(--rootbound-leaf-dark); }
   color: var(--rootbound-ink);
 }
 /* WooCommerce ships high-specificity colours for .alt; the overrides must match them. */
+.woocommerce .button.alt,
+.woocommerce button.button.alt,
+.woocommerce a.button.alt,
+.woocommerce #place_order {
+  background: var(--rootbound-leaf) !important;
+  border-color: var(--rootbound-leaf) !important;
+  color: #fff !important;
+}
+.woocommerce .button.alt:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce a.button.alt:hover,
+.woocommerce #place_order:hover {
+  background: var(--rootbound-leaf-dark) !important;
+  border-color: var(--rootbound-leaf-dark) !important;
