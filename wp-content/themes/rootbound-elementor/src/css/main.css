@@ -62,3 +62,15 @@ a:hover { color: var(--rootbound-leaf-dark); }
 [hidden] { display: none !important; }
 
 /* ---------- Ship-window bar ---------- */
+
+.rb-shipbar {
+  background: var(--rootbound-leaf-dark);
+  color: #fff;
+  text-align: center;
+  font-size: var(--rootbound-text-sm);
+  letter-spacing: .01em;
+  padding: .55rem 1rem;
+}
+.rb-shipbar.is-hold { background: var(--rootbound-ink); }
+
+/* ---------- Buttons ---------- */
