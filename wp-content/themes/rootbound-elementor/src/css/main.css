@@ -90,3 +90,16 @@ a:hover { color: var(--rootbound-leaf-dark); }
   color: var(--rootbound-ink);
   font-family: var(--rootbound-sans);
   font-size: var(--rootbound-text-sm);
+  font-weight: 600;
+  letter-spacing: .01em;
+  line-height: 1.2;
+  transition: background-color var(--rootbound-ease), border-color var(--rootbound-ease), color var(--rootbound-ease);
+}
+.woocommerce .button:hover,
+.woocommerce button.button:hover,
+.woocommerce a.button:hover {
+  background: var(--rootbound-leaf-soft);
+  border-color: var(--rootbound-leaf);
+  color: var(--rootbound-ink);
+}
+/* WooCommerce ships high-specificity colours for .alt; the overrides must match them. */
