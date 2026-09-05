@@ -143,3 +143,16 @@ a:hover { color: var(--rootbound-leaf-dark); }
   text-decoration: none;
   transition: border-color var(--rootbound-ease), background-color var(--rootbound-ease);
 }
+.rb-need:hover { border-color: var(--rootbound-ink); color: var(--rootbound-ink); }
+.rb-need[aria-current="page"] { background: var(--rootbound-ink); border-color: var(--rootbound-ink); color: #fff; }
+.rb-need--finder {
+  margin-left: auto;
+  border-color: transparent;
+  background: none;
+  color: var(--rootbound-leaf);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.rb-need--finder:hover { border-color: transparent; color: var(--rootbound-leaf-dark); }
