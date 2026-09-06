@@ -209,3 +209,16 @@ a:hover { color: var(--rootbound-leaf-dark); }
   list-style: none;
 }
 .rb-card-badges { margin: 0 0 .5rem; }
+.rb-badge {
+  padding: .2rem .5rem;
+  border: 1px solid var(--rootbound-line-strong);
+  border-radius: var(--rootbound-radius-sm);
+  background: var(--rootbound-surface);
+  color: var(--rootbound-muted);
+  font-size: var(--rootbound-text-xs);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.rb-badge--pet-safe { border-color: #bcd0bf; background: var(--rootbound-leaf-soft); color: var(--rootbound-leaf-dark); }
+
+/* ---------- Single product ---------- */
