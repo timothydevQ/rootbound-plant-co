@@ -222,3 +222,16 @@ a:hover { color: var(--rootbound-leaf-dark); }
 .rb-badge--pet-safe { border-color: #bcd0bf; background: var(--rootbound-leaf-soft); color: var(--rootbound-leaf-dark); }
 
 /* ---------- Single product ---------- */
+
+.woocommerce div.product .product_title {
+  margin-bottom: .5rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+.woocommerce div.product p.price,
+.woocommerce div.product span.price {
+  color: var(--rootbound-ink);
+  font-size: var(--rootbound-text-lg);
+  font-weight: 600;
+}
+.woocommerce div.product .woocommerce-product-gallery { position: sticky; top: 1.5rem; }
+.woocommerce div.product .woocommerce-product-gallery img { border-radius: var(--rootbound-radius); }
