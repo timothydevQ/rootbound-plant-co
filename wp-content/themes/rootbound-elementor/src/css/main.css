@@ -197,3 +197,15 @@ a:hover { color: var(--rootbound-leaf-dark); }
   line-height: 1;
   text-transform: uppercase;
 }
+
+/* ---------- Care badges (cards + product page) ---------- */
+
+.rb-badges, .rb-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+  margin: .25rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.rb-card-badges { margin: 0 0 .5rem; }
