@@ -274,3 +274,14 @@ a:hover { color: var(--rootbound-leaf-dark); }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.rb-quickfacts {
+  display: grid;
+  gap: .35rem;
+  margin: .5rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--rootbound-text-sm);
+  color: var(--rootbound-muted);
+}
+.rb-quickfacts strong { color: var(--rootbound-ink); font-weight: 600; }
