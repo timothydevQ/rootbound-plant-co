@@ -310,3 +310,21 @@ a:hover { color: var(--rootbound-leaf-dark); }
 }
 
 /* ---------- Care guide (product tab) ---------- */
+
+.rb-care { margin: 0; border-top: 1px solid var(--rootbound-line); }
+.rb-care__row {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1.5rem;
+  padding: .8rem 0;
+  border-bottom: 1px solid var(--rootbound-line);
+}
+.rb-care dt {
+  color: var(--rootbound-muted);
+  font-size: var(--rootbound-text-xs);
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding-top: .2rem;
+}
+.rb-care dd { margin: 0; }
