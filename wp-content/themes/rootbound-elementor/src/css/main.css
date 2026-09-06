@@ -262,3 +262,15 @@ a:hover { color: var(--rootbound-leaf-dark); }
   font-weight: 600;
 }
 .rb-swatch:disabled {
+  color: var(--rootbound-muted);
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, var(--rootbound-line) 6px 7px), var(--rootbound-surface);
+  cursor: not-allowed;
+}
+.rb-swatches__native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
