@@ -339,3 +339,18 @@ a:hover { color: var(--rootbound-leaf-dark); }
 @media (max-width: 600px) { .rb-care__row { grid-template-columns: 1fr; gap: .2rem; } }
 
 /* ---------- Ship-window card (Elementor widget) ---------- */
+
+.rb-shipcard {
+  display: grid;
+  gap: .2rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--rootbound-line);
+  border-left: 3px solid var(--rootbound-leaf);
+  border-radius: var(--rootbound-radius);
+  background: var(--rootbound-surface);
+  font-size: var(--rootbound-text-sm);
+  font-weight: 600;
+}
+.rb-shipcard.is-hold { border-left-color: var(--rootbound-clay); }
+.rb-shipcard__climate { color: var(--rootbound-muted); font-weight: 400; }
+.rb-shipcard__climate:empty { display: none; }
