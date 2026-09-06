@@ -235,3 +235,17 @@ a:hover { color: var(--rootbound-leaf-dark); }
 }
 .woocommerce div.product .woocommerce-product-gallery { position: sticky; top: 1.5rem; }
 .woocommerce div.product .woocommerce-product-gallery img { border-radius: var(--rootbound-radius); }
+
+.woocommerce div.product form.cart .variations { margin-bottom: 1.25rem; }
+.woocommerce div.product form.cart .variations th.label {
+  padding-bottom: .5rem;
+  font-size: var(--rootbound-text-sm);
+  font-weight: 600;
+}
+.rb-swatches { display: flex; flex-wrap: wrap; gap: .5rem; }
+.rb-swatch {
+  min-width: 64px;
+  min-height: 44px;
+  padding: .45rem 1rem;
+  border: 1px solid var(--rootbound-line-strong);
+  border-radius: var(--rootbound-radius);
