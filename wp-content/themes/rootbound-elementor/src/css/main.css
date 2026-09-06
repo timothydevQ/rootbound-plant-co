@@ -285,3 +285,20 @@ a:hover { color: var(--rootbound-leaf-dark); }
   color: var(--rootbound-muted);
 }
 .rb-quickfacts strong { color: var(--rootbound-ink); font-weight: 600; }
+
+/* Product tabs */
+.woocommerce div.product .woocommerce-tabs ul.tabs { padding: 0; margin: 0 0 1.5rem; border-bottom: 1px solid var(--rootbound-line); }
+.woocommerce div.product .woocommerce-tabs ul.tabs::before,
+.woocommerce div.product .woocommerce-tabs ul.tabs li::before,
+.woocommerce div.product .woocommerce-tabs ul.tabs li::after { display: none; }
+.woocommerce div.product .woocommerce-tabs ul.tabs li {
+  margin: 0 1.75rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.woocommerce div.product .woocommerce-tabs ul.tabs li a {
+  padding: .75rem 0;
+  color: var(--rootbound-muted);
+  font-size: var(--rootbound-text-sm);
