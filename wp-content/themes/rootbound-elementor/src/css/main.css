@@ -328,3 +328,14 @@ a:hover { color: var(--rootbound-leaf-dark); }
   padding-top: .2rem;
 }
 .rb-care dd { margin: 0; }
+.rb-care__promise {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--rootbound-leaf);
+  background: var(--rootbound-leaf-soft);
+  font-size: var(--rootbound-text-sm);
+}
+.rb-care__promise strong { display: block; margin-bottom: .15rem; }
+@media (max-width: 600px) { .rb-care__row { grid-template-columns: 1fr; gap: .2rem; } }
+
+/* ---------- Ship-window card (Elementor widget) ---------- */
