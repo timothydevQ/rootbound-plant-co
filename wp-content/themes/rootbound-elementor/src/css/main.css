@@ -354,3 +354,17 @@ a:hover { color: var(--rootbound-leaf-dark); }
 .rb-shipcard.is-hold { border-left-color: var(--rootbound-clay); }
 .rb-shipcard__climate { color: var(--rootbound-muted); font-weight: 400; }
 .rb-shipcard__climate:empty { display: none; }
+
+/* ---------- Header cart link ---------- */
+
+.rb-cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--rootbound-ink);
+  text-decoration: none;
+}
+.rb-cart-link:hover { color: var(--rootbound-leaf); }
