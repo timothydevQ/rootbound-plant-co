@@ -302,3 +302,11 @@ a:hover { color: var(--rootbound-leaf-dark); }
   padding: .75rem 0;
   color: var(--rootbound-muted);
   font-size: var(--rootbound-text-sm);
+  font-weight: 600;
+}
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active a {
+  color: var(--rootbound-ink);
+  box-shadow: inset 0 -2px 0 var(--rootbound-ink);
+}
+
+/* ---------- Care guide (product tab) ---------- */
