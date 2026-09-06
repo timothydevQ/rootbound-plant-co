@@ -249,3 +249,16 @@ a:hover { color: var(--rootbound-leaf-dark); }
   padding: .45rem 1rem;
   border: 1px solid var(--rootbound-line-strong);
   border-radius: var(--rootbound-radius);
+  background: var(--rootbound-surface);
+  color: var(--rootbound-ink);
+  font: 500 var(--rootbound-text-sm)/1.2 var(--rootbound-sans);
+  cursor: pointer;
+  transition: border-color var(--rootbound-ease), box-shadow var(--rootbound-ease);
+}
+.rb-swatch:hover:not(:disabled) { border-color: var(--rootbound-ink); }
+.rb-swatch[aria-pressed="true"] {
+  border-color: var(--rootbound-ink);
+  box-shadow: inset 0 0 0 1px var(--rootbound-ink);
+  font-weight: 600;
+}
+.rb-swatch:disabled {
