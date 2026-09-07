@@ -368,3 +368,16 @@ a:hover { color: var(--rootbound-leaf-dark); }
   text-decoration: none;
 }
 .rb-cart-link:hover { color: var(--rootbound-leaf); }
+.rb-cart-link svg { width: 22px; height: 22px; }
+.rb-cart-count {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--rootbound-leaf);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
