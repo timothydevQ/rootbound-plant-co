@@ -421,3 +421,19 @@ a:hover { color: var(--rootbound-leaf-dark); }
   background: var(--rootbound-surface);
   box-shadow: var(--rootbound-shadow);
   font-size: var(--rootbound-text-sm);
+}
+.woocommerce-message::before,
+.woocommerce-info::before { color: var(--rootbound-leaf); }
+.woocommerce-error { border-left-color: var(--rootbound-danger); }
+.woocommerce-error::before { color: var(--rootbound-danger); }
+
+/* ---------- Cart + checkout ---------- */
+
+.woocommerce table.shop_table {
+  border: 1px solid var(--rootbound-line);
+  border-radius: var(--rootbound-radius);
+  background: var(--rootbound-surface);
+}
+.woocommerce table.shop_table th { font-size: var(--rootbound-text-sm); font-weight: 600; }
+.woocommerce table.shop_table td,
+.woocommerce table.shop_table th { border-color: var(--rootbound-line); }
