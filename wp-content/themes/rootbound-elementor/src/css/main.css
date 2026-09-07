@@ -381,3 +381,16 @@ a:hover { color: var(--rootbound-leaf-dark); }
   color: #fff;
   font-size: 11px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ---------- Forms ---------- */
+
+.woocommerce form .form-row label { font-size: var(--rootbound-text-sm); font-weight: 500; }
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row select,
+.woocommerce form .form-row textarea,
+.woocommerce .select2-container .select2-selection--single {
+  min-height: 44px;
