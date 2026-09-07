@@ -394,3 +394,18 @@ a:hover { color: var(--rootbound-leaf-dark); }
 .woocommerce form .form-row textarea,
 .woocommerce .select2-container .select2-selection--single {
   min-height: 44px;
+  padding: .65rem .8rem;
+  border: 1px solid var(--rootbound-line-strong);
+  border-radius: var(--rootbound-radius);
+  background: var(--rootbound-surface);
+  font-size: 16px; /* prevents iOS zoom on focus */
+  transition: border-color var(--rootbound-ease), box-shadow var(--rootbound-ease);
+}
+.woocommerce form .form-row input.input-text:focus,
+.woocommerce form .form-row select:focus,
+.woocommerce form .form-row textarea:focus {
+  outline: none;
+  border-color: var(--rootbound-leaf);
+  box-shadow: 0 0 0 3px rgb(47 90 61 / .15);
+}
+.woocommerce form .form-row.woocommerce-invalid input.input-text { border-color: var(--rootbound-danger); }
