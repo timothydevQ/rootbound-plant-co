@@ -409,3 +409,15 @@ a:hover { color: var(--rootbound-leaf-dark); }
   box-shadow: 0 0 0 3px rgb(47 90 61 / .15);
 }
 .woocommerce form .form-row.woocommerce-invalid input.input-text { border-color: var(--rootbound-danger); }
+
+/* ---------- Notices ---------- */
+
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+  border-top: 0;
+  border-left: 3px solid var(--rootbound-leaf);
+  border-radius: var(--rootbound-radius-sm);
+  background: var(--rootbound-surface);
+  box-shadow: var(--rootbound-shadow);
+  font-size: var(--rootbound-text-sm);
