@@ -10,3 +10,14 @@
 export function initShipWindow({ shipWindow, userState }) {
   const targets = document.querySelectorAll('[data-rb-shipbar]');
   if (!targets.length || !shipWindow) return;
+
+  const state = (userState || document.body.dataset.rbRegion || '').toUpperCase().slice(0, 2);
+  const url = `${shipWindow}?state=${encodeURIComponent(state)}`;
+
+  fetch(url, { headers: { Accept: 'application/json' } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((w) => {
+      const render = () => {
+        const left = w.cutoff_at ? w.cutoff_at * 1000 - Date.now() : 0;
+        let text;
+        if (left > 0) {
