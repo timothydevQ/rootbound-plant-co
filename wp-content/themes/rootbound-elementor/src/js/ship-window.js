@@ -21,3 +21,15 @@ export function initShipWindow({ shipWindow, userState }) {
         const left = w.cutoff_at ? w.cutoff_at * 1000 - Date.now() : 0;
         let text;
         if (left > 0) {
+          const h = Math.floor(left / 3.6e6);
+          const m = Math.floor((left % 3.6e6) / 6e4);
+          text = `Order in ${h ? `${h}h ` : ''}${m}m to ship today — arrives ${w.arrive_from}–${w.arrive_to}`;
+        } else {
+          text = `Ships ${w.ship_label} · arrives ${w.arrive_from}–${w.arrive_to}${w.state ? ` in ${w.state}` : ''}`;
+        }
+        targets.forEach((t) => {
+          const el = t.querySelector('[data-rb-shipbar-text]');
+          if (el) el.textContent = text;
+          const climate = t.querySelector('[data-rb-shipbar-climate]');
+          if (climate) climate.textContent = w.climate_note || '';
+          t.classList.toggle('is-hold', !!w.hold);
