@@ -17,3 +17,18 @@ export function initSwatches() {
         b.disabled = enabled.size > 0 && !enabled.has(b.dataset.value);
       });
     };
+
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        select.value = select.value === b.dataset.value ? '' : b.dataset.value; // click again to clear
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        window.jQuery?.(select).trigger('change');
+        sync();
+      })
+    );
+
+    select.addEventListener('change', sync);
+    window.jQuery?.(select.form).on('woocommerce_update_variation_values reset_data', sync);
+    sync();
+  });
+}
