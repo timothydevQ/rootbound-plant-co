@@ -8,3 +8,12 @@ export function initSwatches() {
     const select = group.nextElementSibling?.querySelector('select');
     if (!select) return;
     const buttons = [...group.querySelectorAll('.rb-swatch')];
+
+    const sync = () => {
+      // WooCommerce disables options that have no stock for the current combination.
+      const enabled = new Set([...select.options].filter((o) => !o.disabled && o.value).map((o) => o.value));
+      buttons.forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.value === select.value));
+        b.disabled = enabled.size > 0 && !enabled.has(b.dataset.value);
+      });
+    };
