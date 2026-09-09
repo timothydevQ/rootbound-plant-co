@@ -33,3 +33,14 @@ export function initShipWindow({ shipWindow, userState }) {
           const climate = t.querySelector('[data-rb-shipbar-climate]');
           if (climate) climate.textContent = w.climate_note || '';
           t.classList.toggle('is-hold', !!w.hold);
+        });
+        return left > 0;
+      };
+      if (render()) {
+        const timer = setInterval(() => render() || clearInterval(timer), 30000);
+      }
+    })
+    .catch(() => {
+      /* keep the static fallback text */
+    });
+}
