@@ -21,3 +21,15 @@ class Plant_Finder extends Widget_Base {
 	public function get_title(): string {
 		return __( 'Plant Finder Quiz', 'rootbound-elementor' );
 	}
+
+	public function get_icon(): string {
+		return 'eicon-form-horizontal';
+	}
+
+	public function get_categories(): array {
+		return array( 'rootbound' );
+	}
+
+	public function get_keywords(): array {
+		return array( 'quiz', 'plant', 'finder', 'recommend' );
+	}
