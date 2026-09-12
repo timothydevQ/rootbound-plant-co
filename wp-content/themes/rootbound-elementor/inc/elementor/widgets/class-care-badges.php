@@ -25,3 +25,13 @@ class Care_Badges extends Widget_Base {
 	public function get_icon(): string {
 		return 'eicon-product-info';
 	}
+
+	public function get_categories(): array {
+		return array( 'rootbound' );
+	}
+
+	protected function register_controls(): void {
+		$this->start_controls_section( 'content', array( 'label' => __( 'Display', 'rootbound-elementor' ) ) );
+		$this->add_control( 'show_facts', array( 'label' => __( 'Show light & water facts', 'rootbound-elementor' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
+		$this->end_controls_section();
+	}
