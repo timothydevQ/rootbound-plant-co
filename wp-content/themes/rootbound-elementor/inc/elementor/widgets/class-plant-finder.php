@@ -33,3 +33,14 @@ class Plant_Finder extends Widget_Base {
 	public function get_keywords(): array {
 		return array( 'quiz', 'plant', 'finder', 'recommend' );
 	}
+
+	protected function register_controls(): void {
+		$this->start_controls_section( 'content', array( 'label' => __( 'Content', 'rootbound-elementor' ) ) );
+		$this->add_control( 'heading', array( 'label' => __( 'Heading', 'rootbound-elementor' ), 'type' => Controls_Manager::TEXT, 'default' => __( 'Find the right plant for your space', 'rootbound-elementor' ) ) );
+		$this->add_control( 'intro', array( 'label' => __( 'Intro', 'rootbound-elementor' ), 'type' => Controls_Manager::TEXTAREA, 'default' => __( 'Answer three quick questions and we\'ll recommend plants suited to your light, schedule and household.', 'rootbound-elementor' ) ) );
+		$this->end_controls_section();
+
+		$this->start_controls_section( 'style', array( 'label' => __( 'Chips', 'rootbound-elementor' ), 'tab' => Controls_Manager::TAB_STYLE ) );
+		$this->add_control( 'chip_active', array( 'label' => __( 'Selected colour', 'rootbound-elementor' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .rb-chip:has(input:checked)' => 'border-color: {{VALUE}};' ) ) );
+		$this->end_controls_section();
+	}
