@@ -61,3 +61,16 @@ fi
 
 step "Shipping"
 bash /scripts/setup-shipping.sh
+
+step "Payments (sandbox)"
+wp option update woocommerce_cod_settings --format=json '{"enabled":"no"}'
+if [[ -n "${STRIPE_TEST_SECRET_KEY:-}" ]]; then
+  STRIPE_JSON="$(php -r 'echo json_encode(["enabled"=>"yes","testmode"=>"yes","test_publishable_key"=>getenv("STRIPE_TEST_PUBLISHABLE_KEY"),"test_secret_key"=>getenv("STRIPE_TEST_SECRET_KEY"),"payment_request"=>"yes"]);')"
+  wp option update woocommerce_stripe_settings --format=json "$STRIPE_JSON"
+fi
+
+step "Rootbound settings"
+wp option update rootbound_core --format=json '{
+  "ship_days": [1, 2, 3],
+  "ship_cutoff_hour": 12,
+  "max_transit_days": 3,
