@@ -10,3 +10,15 @@ namespace Rootbound\Elementor;
 
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
+
+defined( 'ABSPATH' ) || exit;
+
+class Ship_Window extends Widget_Base {
+
+	public function get_name(): string {
+		return 'rootbound-ship-window';
+	}
+
+	public function get_title(): string {
+		return __( 'Ship Window Countdown', 'rootbound-elementor' );
+	}
