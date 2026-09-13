@@ -31,3 +31,20 @@ wp plugin activate woocommerce-gateway-stripe woocommerce-paypal-payments 2>/dev
 wp plugin activate rootbound-core
 wp theme activate rootbound-elementor
 wp redis enable 2>/dev/null || true
+
+step "WooCommerce"
+wp option update woocommerce_store_address "214 Greenhouse Rd"
+wp option update woocommerce_store_city "Howell"
+wp option update woocommerce_default_country "US:MI"
+wp option update woocommerce_store_postcode "48843"
+wp option update woocommerce_currency "USD"
+wp option update woocommerce_weight_unit "lbs"
+wp option update woocommerce_dimension_unit "in"
+wp option update woocommerce_calc_taxes "yes"
+wp option update woocommerce_enable_guest_checkout "yes"
+wp option update woocommerce_enable_ajax_add_to_cart "yes"
+wp option update woocommerce_custom_orders_table_enabled "yes"
+wp option update woocommerce_ship_to_countries "specific"
+wp option update woocommerce_specific_ship_to_countries --format=json '["US"]'   # live plants: domestic only
+wp option update woocommerce_coming_soon "no" 2>/dev/null || true
+wp wc tool run install_pages --user="$ADMIN_USER" >/dev/null || true
