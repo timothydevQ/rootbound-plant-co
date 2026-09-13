@@ -10,3 +10,17 @@ set -euo pipefail
 
 wp() { command wp --path=/var/www/html "$@"; }
 step() { printf '\n\033[1;32m==>\033[0m %s\n' "$*"; }
+
+step "WordPress core"
+wp core is-installed 2>/dev/null || wp core install --url="$SITE_URL" --title="$SITE_TITLE" \
+  --admin_user="$ADMIN_USER" --admin_email="$ADMIN_EMAIL" --admin_password="$ADMIN_PASSWORD" --skip-email
+wp option update timezone_string 'America/Detroit'
+wp option update blog_public 0
+wp option update default_comment_status closed
+wp plugin delete hello akismet 2>/dev/null || true
+
+step "Apache hardening (.htaccess) — same file GoDaddy production uses"
+if [[ -f /config/htaccess.production ]] && ! grep -q 'Rootbound hardening' /var/www/html/.htaccess 2>/dev/null; then
+  { cat /config/htaccess.production; echo; cat /var/www/html/.htaccess 2>/dev/null || true; } > /tmp/htaccess && cp /tmp/htaccess /var/www/html/.htaccess
+fi
+wp rewrite structure '/%postname%/' --hard
