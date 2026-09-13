@@ -74,3 +74,15 @@ wp option update rootbound_core --format=json '{
   "ship_days": [1, 2, 3],
   "ship_cutoff_hour": 12,
   "max_transit_days": 3,
+  "holidays": ["2026-11-26", "2026-12-25", "2027-01-01"],
+  "bundle_category": "bundle-eligible",
+  "bundle_tiers": {"3": 10, "5": 15},
+  "care_reminder_days": 10,
+  "giftcard_expiry_years": 5
+}'
+
+step "Catalog"
+bash /scripts/seed-catalog.sh
+
+wp cache flush
+printf '\nDone → %s  |  admin: %s/wp-admin  |  mail: http://localhost:8026\n' "$SITE_URL" "$SITE_URL"
