@@ -48,3 +48,16 @@ wp option update woocommerce_ship_to_countries "specific"
 wp option update woocommerce_specific_ship_to_countries --format=json '["US"]'   # live plants: domestic only
 wp option update woocommerce_coming_soon "no" 2>/dev/null || true
 wp wc tool run install_pages --user="$ADMIN_USER" >/dev/null || true
+
+step "Classic cart + checkout (gift card field, gift options and checkout rules hook into them)"
+wp post update "$(wp option get woocommerce_cart_page_id)" --post_content='<!-- wp:shortcode -->[woocommerce_cart]<!-- /wp:shortcode -->'
+wp post update "$(wp option get woocommerce_checkout_page_id)" --post_content='<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->'
+
+step "Plant Finder page"
+if [[ -z "$(wp post list --post_type=page --name=plant-finder --field=ID)" ]]; then
+  wp post create --post_type=page --post_status=publish --post_title='Find your plant' --post_name=plant-finder \
+    --post_content='<!-- wp:shortcode -->[rootbound_plant_finder]<!-- /wp:shortcode -->' >/dev/null
+fi
+
+step "Shipping"
+bash /scripts/setup-shipping.sh
