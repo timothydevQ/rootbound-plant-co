@@ -27,3 +27,11 @@ plant() {
     "{\"light\":\"$light\",\"water\":\"$water\",\"difficulty\":$diff,\"pet_safe\":$pet,\"pot_inches\":$pot,\"humidity\":\"medium\"}" >/dev/null
   echo "  + $name"
 }
+
+plant RB-POTHOS-4   "Golden Pothos"          18 4  1.5 low    medium 1 false "[{\"id\":$FOLIAGE},{\"id\":$BUNDLE}]" "Trailing, forgiving, and happy almost anywhere."
+plant RB-SNAKE-6    "Snake Plant 'Laurentii'" 34 6 3.5 low    low    1 false "[{\"id\":$FOLIAGE},{\"id\":$BUNDLE}]" "Thrives on neglect. Water every 2–3 weeks."
+plant RB-CALATHEA-6 "Calathea Medallion"     38 6  3.0 medium high   3 true  "[{\"id\":$FOLIAGE},{\"id\":$PETSAFE}]" "Painted leaves that fold up at night. Loves humidity."
+plant RB-SPIDER-4   "Spider Plant"           16 4  1.2 medium medium 1 true  "[{\"id\":$PETSAFE},{\"id\":$BUNDLE}]" "Pet-safe, fast-growing, makes babies you can share."
+plant RB-PEPEROMIA-4 "Peperomia 'Hope'"      19 4  1.0 medium low    1 true  "[{\"id\":$PETSAFE},{\"id\":$BUNDLE}]" "Coin-shaped succulent leaves. Perfect desk plant."
+plant RB-FIDDLE-10  "Fiddle Leaf Fig"        89 10 14  bright medium 3 false "[{\"id\":$TREES}]" "The statement tree. Wants bright light and consistency."
+plant RB-LEMON-8    "Meyer Lemon Tree"       79 8  9   bright medium 2 false "[{\"id\":$TREES}]" "Fragrant blooms and real lemons indoors."
