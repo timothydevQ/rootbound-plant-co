@@ -44,3 +44,17 @@ class Plant_Finder extends Widget_Base {
 		$this->add_control( 'chip_active', array( 'label' => __( 'Selected colour', 'rootbound-elementor' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .rb-chip:has(input:checked)' => 'border-color: {{VALUE}};' ) ) );
 		$this->end_controls_section();
 	}
+
+	protected function render(): void {
+		$s = $this->get_settings_for_display();
+		echo '<div class="rb-finder-widget">';
+		if ( $s['heading'] ) {
+			echo '<h2 class="rb-finder-widget__title">' . esc_html( $s['heading'] ) . '</h2>';
+		}
+		if ( $s['intro'] ) {
+			echo '<p>' . esc_html( $s['intro'] ) . '</p>';
+		}
+		echo do_shortcode( '[rootbound_plant_finder]' );
+		echo '</div>';
+	}
+}
