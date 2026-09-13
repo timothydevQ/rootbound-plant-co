@@ -22,3 +22,11 @@ class Ship_Window extends Widget_Base {
 	public function get_title(): string {
 		return __( 'Ship Window Countdown', 'rootbound-elementor' );
 	}
+
+	public function get_icon(): string {
+		return 'eicon-countdown';
+	}
+
+	public function get_categories(): array {
+		return array( 'rootbound' );
+	}
