@@ -24,3 +24,10 @@ if [[ -f /config/htaccess.production ]] && ! grep -q 'Rootbound hardening' /var/
   { cat /config/htaccess.production; echo; cat /var/www/html/.htaccess 2>/dev/null || true; } > /tmp/htaccess && cp /tmp/htaccess /var/www/html/.htaccess
 fi
 wp rewrite structure '/%postname%/' --hard
+
+step "Plugins + theme (installed by Composer)"
+wp plugin activate woocommerce elementor redis-cache two-factor
+wp plugin activate woocommerce-gateway-stripe woocommerce-paypal-payments 2>/dev/null || echo "  (gateway plugins missing — run composer install)"
+wp plugin activate rootbound-core
+wp theme activate rootbound-elementor
+wp redis enable 2>/dev/null || true
