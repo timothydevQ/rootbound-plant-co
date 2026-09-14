@@ -61,3 +61,17 @@ if ! exists RB-STRING-PEARLS; then
   wp post meta update "$id" _rb_care --format=json '{"light":"bright","water":"low","difficulty":2,"pet_safe":false,"pot_inches":4,"humidity":"low"}' >/dev/null
   echo "  + String of Pearls (out of stock)"
 fi
+
+# Gift card: virtual, variable denominations.
+if ! exists RB-GIFTCARD; then
+  GC="$(wp wc product create --sku=RB-GIFTCARD --name='Rootbound Gift Card' --type=variable --virtual=true \
+    --categories="[{\"id\":$GIFT}]" --short_description='Delivered by email. Never goes out of style, unlike that ZZ plant you forgot to water.' \
+    --attributes='[{"name":"Amount","options":["$25","$50","$100"],"visible":true,"variation":true}]' --porcelain)"
+  wp post meta update "$GC" _rb_is_giftcard yes >/dev/null
+  for a in 25 50 100; do
+    wp wc product_variation create "$GC" --regular_price="$a" --virtual=true --sku="RB-GIFTCARD-$a" \
+      --attributes="[{\"name\":\"Amount\",\"option\":\"\$$a\"}]" >/dev/null
+  done
+  echo "  + Gift card (\$25/\$50/\$100)"
+fi
+echo "Catalog seeded."
