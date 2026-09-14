@@ -53,3 +53,11 @@ if ! exists RB-MONSTERA; then
   done
   echo "  + Monstera Deliciosa (3 pot sizes)"
 fi
+
+# Out-of-stock plant to demo back-in-stock alerts.
+if ! exists RB-STRING-PEARLS; then
+  id="$(wp wc product create --sku=RB-STRING-PEARLS --name='String of Pearls' --type=simple --regular_price=26 \
+    --weight=1 --categories="[{\"id\":$FOLIAGE}]" --manage_stock=true --stock_quantity=0 --porcelain)"
+  wp post meta update "$id" _rb_care --format=json '{"light":"bright","water":"low","difficulty":2,"pet_safe":false,"pot_inches":4,"humidity":"low"}' >/dev/null
+  echo "  + String of Pearls (out of stock)"
+fi
