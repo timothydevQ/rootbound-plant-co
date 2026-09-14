@@ -35,3 +35,21 @@ plant RB-SPIDER-4   "Spider Plant"           16 4  1.2 medium medium 1 true  "[{
 plant RB-PEPEROMIA-4 "Peperomia 'Hope'"      19 4  1.0 medium low    1 true  "[{\"id\":$PETSAFE},{\"id\":$BUNDLE}]" "Coin-shaped succulent leaves. Perfect desk plant."
 plant RB-FIDDLE-10  "Fiddle Leaf Fig"        89 10 14  bright medium 3 false "[{\"id\":$TREES}]" "The statement tree. Wants bright light and consistency."
 plant RB-LEMON-8    "Meyer Lemon Tree"       79 8  9   bright medium 2 false "[{\"id\":$TREES}]" "Fragrant blooms and real lemons indoors."
+
+# Example agricultural restriction (illustrative — verify current USDA/state citrus rules before launch).
+LEMON="$(wp wc product list --sku=RB-LEMON-8 --field=id)"
+wp post meta update "$LEMON" _rb_restricted_states --format=json '["CA","AZ","TX","FL","LA","HI"]' >/dev/null
+
+# Variable product: one plant, three pot sizes (rendered as swatches by the theme).
+if ! exists RB-MONSTERA; then
+  PID="$(wp wc product create --sku=RB-MONSTERA --name='Monstera Deliciosa' --type=variable \
+    --categories="[{\"id\":$FOLIAGE}]" --short_description='Split-leaf icon. Fast-growing in bright, indirect light.' \
+    --attributes='[{"name":"Pot size","options":["4 in","6 in","10 in"],"visible":true,"variation":true}]' --porcelain)"
+  wp post meta update "$PID" _rb_care --format=json '{"light":"medium","water":"medium","difficulty":2,"pet_safe":false,"pot_inches":6,"humidity":"medium"}' >/dev/null
+  for row in "4 in|24|1.5|4" "6 in|48|4|6" "10 in|129|15|10"; do
+    IFS='|' read -r size price lb pot <<<"$row"
+    wp wc product_variation create "$PID" --regular_price="$price" --weight="$lb" --manage_stock=true --stock_quantity=12 \
+      --sku="RB-MONSTERA-${pot}" --attributes="[{\"name\":\"Pot size\",\"option\":\"$size\"}]" >/dev/null
+  done
+  echo "  + Monstera Deliciosa (3 pot sizes)"
+fi
