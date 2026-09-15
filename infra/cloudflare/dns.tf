@@ -14,3 +14,11 @@ resource "cloudflare_record" "www" {
   content = var.domain
   proxied = true
 }
+
+resource "cloudflare_record" "staging" {
+  zone_id = local.zone_id
+  name    = "staging"
+  type    = "A"
+  content = var.staging_ip != "" ? var.staging_ip : var.origin_ip
+  proxied = true
+}
