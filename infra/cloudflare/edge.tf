@@ -11,3 +11,12 @@ resource "cloudflare_zone_settings_override" "site" {
     brotli                   = "on"
     early_hints              = "on"
     rocket_loader            = "off" # breaks checkout/payment iframes
+    browser_cache_ttl        = 0     # respect origin headers
+    security_level           = "medium"
+  }
+}
+
+resource "cloudflare_tiered_cache" "site" {
+  zone_id    = local.zone_id
+  cache_type = "smart"
+}
