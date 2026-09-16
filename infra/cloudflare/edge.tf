@@ -34,3 +34,19 @@ resource "cloudflare_ruleset" "cache" {
     action      = "set_cache_settings"
     action_parameters { cache = false }
   }
+
+  rules {
+    description = "Public APIs: honour origin s-maxage (Plant Finder, ship window)"
+    expression  = "${local.cacheable_api} and not (${local.dynamic_expression})"
+    action      = "set_cache_settings"
+    action_parameters {
+      cache = true
+      edge_ttl { mode = "respect_origin" }
+    }
+  }
+
+  rules {
+    description = "Hashed assets + uploads: 1 year"
+    expression  = "http.request.uri.path.extension in {\"css\" \"js\" \"woff2\" \"webp\" \"avif\" \"jpg\" \"jpeg\" \"png\" \"svg\"}"
+    action      = "set_cache_settings"
+    action_parameters {
