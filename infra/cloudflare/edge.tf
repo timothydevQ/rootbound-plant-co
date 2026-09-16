@@ -20,3 +20,17 @@ resource "cloudflare_tiered_cache" "site" {
   zone_id    = local.zone_id
   cache_type = "smart"
 }
+
+# ---------- Cache rules ----------
+resource "cloudflare_ruleset" "cache" {
+  zone_id = local.zone_id
+  name    = "Rootbound cache"
+  kind    = "zone"
+  phase   = "http_request_cache_settings"
+
+  rules {
+    description = "Bypass: carts, checkout, accounts, admin, sessions"
+    expression  = local.dynamic_expression
+    action      = "set_cache_settings"
+    action_parameters { cache = false }
+  }
