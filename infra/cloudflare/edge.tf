@@ -50,3 +50,14 @@ resource "cloudflare_ruleset" "cache" {
     expression  = "http.request.uri.path.extension in {\"css\" \"js\" \"woff2\" \"webp\" \"avif\" \"jpg\" \"jpeg\" \"png\" \"svg\"}"
     action      = "set_cache_settings"
     action_parameters {
+      cache = true
+      edge_ttl {
+        mode    = "override_origin"
+        default = 31536000
+      }
+      browser_ttl {
+        mode    = "override_origin"
+        default = 31536000
+      }
+    }
+  }
