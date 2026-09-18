@@ -61,3 +61,18 @@ resource "cloudflare_ruleset" "cache" {
       }
     }
   }
+
+  rules {
+    description = "Anonymous HTML"
+    expression  = "not starts_with(http.request.uri.path, \"/wp-json\") and not (${local.dynamic_expression})"
+    action      = "set_cache_settings"
+    action_parameters {
+      cache = true
+      edge_ttl {
+        mode    = "override_origin"
+        default = var.edge_html_ttl
+      }
+      browser_ttl { mode = "bypass" }
+      cache_key {
+        ignore_query_strings_order = true
+        custom_key {
