@@ -92,3 +92,9 @@ resource "cloudflare_workers_script" "geo_hint" {
   content    = file("${path.module}/workers/geo-hint.js")
   module     = true
 }
+
+resource "cloudflare_workers_route" "geo_hint" {
+  zone_id     = local.zone_id
+  pattern     = "*${var.domain}/*" # apex, www and staging
+  script_name = cloudflare_workers_script.geo_hint.name
+}
