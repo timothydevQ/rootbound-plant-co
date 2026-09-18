@@ -98,3 +98,19 @@ resource "cloudflare_workers_route" "geo_hint" {
   pattern     = "*${var.domain}/*" # apex, www and staging
   script_name = cloudflare_workers_script.geo_hint.name
 }
+
+# Don't run the Worker on assets/APIs/admin (saves invocations; only HTML needs the hint).
+resource "cloudflare_workers_route" "skip_assets" {
+  for_each = toset(["wp-content/*", "wp-includes/*", "wp-json/*", "wp-admin/*"])
+  zone_id  = local.zone_id
+  pattern  = "*${var.domain}/${each.value}"
+  # no script_name = Worker disabled on this route
+}
+
+# ---------- Turnstile (back-in-stock form, can be reused for login/contact) ----------
+resource "cloudflare_turnstile_widget" "forms" {
+  account_id = var.account_id
+  name       = "Rootbound forms"
+  domains    = [var.domain, "staging.${var.domain}"]
+  mode       = "managed"
+}
