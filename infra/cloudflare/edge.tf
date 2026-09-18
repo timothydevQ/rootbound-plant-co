@@ -76,3 +76,19 @@ resource "cloudflare_ruleset" "cache" {
       cache_key {
         ignore_query_strings_order = true
         custom_key {
+          query_string {
+            exclude = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"]
+          }
+        }
+      }
+    }
+  }
+}
+
+# ---------- Geo-hint Worker ----------
+resource "cloudflare_workers_script" "geo_hint" {
+  account_id = var.account_id
+  name       = "rootbound-geo-hint"
+  content    = file("${path.module}/workers/geo-hint.js")
+  module     = true
+}
