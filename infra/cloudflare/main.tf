@@ -11,3 +11,14 @@ terraform {
     }
   }
 }
+
+provider "cloudflare" {
+  api_token = var.cloudflare_api_token
+}
+
+data "cloudflare_zone" "site" {
+  name = var.domain
+}
+
+locals {
+  zone_id = data.cloudflare_zone.site.id
