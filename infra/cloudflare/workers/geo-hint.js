@@ -13,3 +13,7 @@ export default {
     const response = await fetch(request);
     const type = response.headers.get('content-type') || '';
     if (!type.includes('text/html')) return response;
+
+    const cf = request.cf || {};
+    const country = typeof cf.country === 'string' ? cf.country : '';
+    const region = country === 'US' && /^[A-Z]{2}$/.test(cf.regionCode || '') ? cf.regionCode : '';
