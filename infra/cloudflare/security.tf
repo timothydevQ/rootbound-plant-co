@@ -27,3 +27,17 @@ resource "cloudflare_ruleset" "waf" {
     expression  = "(starts_with(http.request.uri.path, \"/wp-json/wp/v2/users\") and not http.cookie contains \"wordpress_logged_in_\") or (http.request.uri.query contains \"author=\" and not starts_with(http.request.uri.path, \"/wp-admin\"))"
     action      = "block"
   }
+
+  rules {
+    description = "Live plants ship US-only: challenge non-US checkout traffic (card-testing is mostly foreign)"
+    expression  = "(http.request.uri.query contains \"wc-ajax=checkout\" or http.request.uri.query contains \"wc-ajax=rb_apply_giftcard\") and ip.geoip.country ne \"US\""
+    action      = "managed_challenge"
+  }
+}
+
+# Plan limits: Free = 1 rule / 10s window; Pro = 2 rules / 60s. Tune to your plan.
+resource "cloudflare_ruleset" "rate_limits" {
+  zone_id = local.zone_id
+  name    = "Rootbound rate limits"
+  kind    = "zone"
+  phase   = "http_ratelimit"
