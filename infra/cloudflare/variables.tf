@@ -13,3 +13,14 @@ variable "domain" {
   description = "Apex domain registered at GoDaddy, e.g. rootboundplants.com"
   type        = string
 }
+
+variable "origin_ip" {
+  description = "GoDaddy hosting IPv4 (cPanel → General Information → Shared IP Address)."
+  type        = string
+}
+
+variable "staging_ip" {
+  description = "Optional separate staging server; empty = staging lives on the production host."
+  type        = string
+  default     = ""
+}
