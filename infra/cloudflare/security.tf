@@ -41,3 +41,16 @@ resource "cloudflare_ruleset" "rate_limits" {
   name    = "Rootbound rate limits"
   kind    = "zone"
   phase   = "http_ratelimit"
+
+  rules {
+    description = "Checkout + gift card guessing"
+    expression  = "(http.request.uri.query contains \"wc-ajax=checkout\" or http.request.uri.query contains \"wc-ajax=rb_apply_giftcard\" or http.request.uri.path eq \"/wp-login.php\") and http.request.method eq \"POST\""
+    action      = "managed_challenge"
+    ratelimit {
+      characteristics     = ["ip.src", "cf.colo.id"]
+      period              = 60
+      requests_per_period = 8
+      mitigation_timeout  = 600
+    }
+  }
+}
