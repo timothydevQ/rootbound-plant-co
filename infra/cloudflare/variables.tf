@@ -24,3 +24,20 @@ variable "staging_ip" {
   type        = string
   default     = ""
 }
+
+variable "edge_html_ttl" {
+  description = "Seconds anonymous HTML is cached at the edge (product changes purge it sooner)."
+  type        = number
+  default     = 14400
+}
+
+variable "admin_countries" {
+  description = "Countries that reach wp-admin/wp-login without a challenge."
+  type        = list(string)
+  default     = ["US"]
+}
+
+variable "spf" {
+  type    = string
+  default = "v=spf1 include:_spf.google.com include:secureserver.net ~all"
+}
