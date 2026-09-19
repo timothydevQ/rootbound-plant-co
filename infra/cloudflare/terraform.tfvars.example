@@ -1,0 +1,5 @@
+domain          = "rootboundplants.com"
+account_id      = "0123456789abcdef0123456789abcdef"
+origin_ip       = "203.0.113.20"
+admin_countries = ["US"]
+# export TF_VAR_cloudflare_api_token=...   (never commit it)
