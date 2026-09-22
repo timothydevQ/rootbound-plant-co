@@ -38,3 +38,15 @@ log "Backup → ~/backups/$STAMP"
 ssh "$HOST" "mkdir -p ~/backups/$STAMP && cd $DOCROOT && tar -czf ~/backups/$STAMP/code.tgz wp-content/plugins wp-content/themes wp-content/mu-plugins"
 wpr db export - | gzip > "/tmp/rootbound-$ENV-$STAMP.sql.gz"
 scp -q "/tmp/rootbound-$ENV-$STAMP.sql.gz" "$HOST:~/backups/$STAMP/db.sql.gz" && rm -f "/tmp/rootbound-$ENV-$STAMP.sql.gz"
+
+rollback() {
+  log "FAILED — restoring code from ~/backups/$STAMP"
+  ssh "$HOST" "cd $DOCROOT && tar -xzf ~/backups/$STAMP/code.tgz"
+  wpr maintenance-mode deactivate || true
+  wpr cache flush || true
+  exit 1
+}
+trap rollback ERR
+
+RSYNC=(-az --delete --checksum --exclude-from="$ROOT/infra/godaddy/rsync-exclude.txt")
+[[ "$DRY" == --dry-run ]] && RSYNC+=(--dry-run --itemize-changes) || wpr maintenance-mode activate
