@@ -50,3 +50,19 @@ trap rollback ERR
 
 RSYNC=(-az --delete --checksum --exclude-from="$ROOT/infra/godaddy/rsync-exclude.txt")
 [[ "$DRY" == --dry-run ]] && RSYNC+=(--dry-run --itemize-changes) || wpr maintenance-mode activate
+
+log "Sync"
+for dir in wp-content/plugins wp-content/themes wp-content/mu-plugins; do
+  rsync "${RSYNC[@]}" "$ROOT/$dir/" "$HOST:$DOCROOT/$dir/"
+done
+if [[ "$DRY" == --dry-run ]]; then trap - ERR; log "Dry run done."; exit 0; fi
+
+log "Migrate"
+wpr core update-db --quiet
+wpr wc update --quiet || true
+wpr plugin activate woocommerce elementor rootbound-core
+wpr theme activate rootbound-elementor
+wpr elementor flush-css 2>/dev/null || true
+wpr rewrite flush
+wpr cache flush
+wpr maintenance-mode deactivate
