@@ -25,3 +25,16 @@ if [[ "$ENV" == production && "$DRY" != --dry-run ]]; then
   read -r -p "Deploy to PRODUCTION ($URL)? Type the domain to confirm: " ok
   [[ "$ok" == "rootboundplants.com" ]] || { echo "aborted"; exit 1; }
 fi
+
+log "Build"
+(cd "$ROOT" && composer install --no-dev --optimize-autoloader --no-interaction --quiet)
+(cd "$ROOT/wp-content/themes/rootbound-elementor" && npm ci --silent && npm run build --silent)
+
+log "Preflight"
+wpr core is-installed
+wpr rootbound audit || { echo "Audit has critical failures on $ENV — fix before deploying."; exit 1; }
+
+log "Backup → ~/backups/$STAMP"
+ssh "$HOST" "mkdir -p ~/backups/$STAMP && cd $DOCROOT && tar -czf ~/backups/$STAMP/code.tgz wp-content/plugins wp-content/themes wp-content/mu-plugins"
+wpr db export - | gzip > "/tmp/rootbound-$ENV-$STAMP.sql.gz"
+scp -q "/tmp/rootbound-$ENV-$STAMP.sql.gz" "$HOST:~/backups/$STAMP/db.sql.gz" && rm -f "/tmp/rootbound-$ENV-$STAMP.sql.gz"
