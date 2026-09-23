@@ -1,0 +1,13 @@
+# --- Rootbound hardening (Apache / LiteSpeed on GoDaddy cPanel) ----------------
+# Merged above the "# BEGIN WordPress" block. The local Docker stack uses this same file.
+
+Options -Indexes
+
+<Files xmlrpc.php>
+  Require all denied
+</Files>
+<FilesMatch "^(wp-config\.php|readme\.html|license\.txt|\.env.*|composer\.(json|lock)|wp-cli\.yml)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
