@@ -11,3 +11,19 @@ Options -Indexes
 </FilesMatch>
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # No PHP execution in uploads
+  RewriteRule ^wp-content/uploads/.*\.php$ - [F,L]
+  # HTTPS (Cloudflare forwards the original scheme)
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP_HOST} !^localhost [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Origin lockdown — accept web traffic from Cloudflare only (uncomment after DNS is proxied,
+# then set ROOTBOUND_BEHIND_CLOUDFLARE in wp-config). Keep in sync with cloudflare.com/ips.
+#<RequireAny>
+#  Require ip 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18
+#  Require ip 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13
+#  Require ip 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22
+#</RequireAny>
