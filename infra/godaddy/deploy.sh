@@ -66,3 +66,13 @@ wpr elementor flush-css 2>/dev/null || true
 wpr rewrite flush
 wpr cache flush
 wpr maintenance-mode deactivate
+
+log "Edge"
+wpr rootbound purge || echo "  (Cloudflare purge not configured on $ENV)"
+
+log "Smoke test"
+bash "$ROOT/tests/smoke/storefront.sh" "$URL"
+
+trap - ERR
+ssh "$HOST" "find ~/backups -maxdepth 1 -mindepth 1 -type d -mtime +14 -exec rm -rf {} +" || true
+log "Deployed $ENV at $STAMP"
