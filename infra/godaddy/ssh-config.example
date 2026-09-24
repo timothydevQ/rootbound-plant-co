@@ -1,0 +1,16 @@
+# Append to ~/.ssh/config so wp-cli.yml aliases and deploy.sh can reach GoDaddy.
+# cPanel → Security → SSH Access → Manage SSH Keys → import your public key and authorize it.
+
+Host rootbound-prod
+  HostName rootboundplants.com     # or the server hostname from cPanel → General Information
+  User cpaneluser
+  Port 22
+  IdentityFile ~/.ssh/rootbound_ed25519
+  IdentitiesOnly yes
+
+Host rootbound-staging
+  HostName rootboundplants.com
+  User cpaneluser
+  Port 22
+  IdentityFile ~/.ssh/rootbound_ed25519
+  IdentitiesOnly yes
