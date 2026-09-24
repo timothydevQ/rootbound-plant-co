@@ -1,0 +1,14 @@
+# Relative to each synced wp-content subfolder; leading "/" anchors to that folder's root.
+node_modules/
+.DS_Store
+*.map
+/rootbound-elementor/src/
+/rootbound-elementor/build.mjs
+/rootbound-elementor/package.json
+/rootbound-elementor/package-lock.json
+# Installed by GoDaddy on the host — never touch.
+/gd-system-plugin/
+/gd-system-plugin.php
+/object-cache.php
+/advanced-cache.php
+/sso.php
