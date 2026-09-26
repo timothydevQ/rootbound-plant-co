@@ -27,3 +27,18 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: SSH config for wp-cli aliases
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          echo "${{ secrets.GODADDY_SSH_KEY }}" > ~/.ssh/rootbound_ed25519 && chmod 600 ~/.ssh/rootbound_ed25519
+          for h in rootbound-prod rootbound-staging; do
+            printf 'Host %s\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/rootbound_ed25519\n  IdentitiesOnly yes\n' "$h" "${{ secrets.GODADDY_HOST }}" "${{ secrets.GODADDY_USER }}" >> ~/.ssh/config
+          done
+          ssh-keyscan -H "${{ secrets.GODADDY_HOST }}" >> ~/.ssh/known_hosts
+      - name: Deploy
+        run: echo "rootboundplants.com" | ./infra/godaddy/deploy.sh ${{ github.event.inputs.environment }}
+
+  backup:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
