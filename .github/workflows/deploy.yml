@@ -1,0 +1,13 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: staging or production
+        required: true
+        default: staging
+        type: choice
+        options: [staging, production]
+  schedule:
+    - cron: "17 7 * * *"   # nightly backup of production (03:17 ET)
