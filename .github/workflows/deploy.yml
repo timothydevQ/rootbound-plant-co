@@ -42,3 +42,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.3", tools: "wp-cli" }
+      - name: SSH
+        run: |
+          mkdir -p ~/.ssh && echo "${{ secrets.GODADDY_SSH_KEY }}" > ~/.ssh/rootbound_ed25519 && chmod 600 ~/.ssh/rootbound_ed25519
+          printf 'Host rootbound-prod\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/rootbound_ed25519\n' "${{ secrets.GODADDY_HOST }}" "${{ secrets.GODADDY_USER }}" >> ~/.ssh/config
+          ssh-keyscan -H "${{ secrets.GODADDY_HOST }}" >> ~/.ssh/known_hosts
+      - run: ./infra/godaddy/backup.sh production
+      - name: Store encrypted off-site
+        run: |
+          tar -czf backup.tgz backups/
+          gpg --batch --yes --symmetric --passphrase "${{ secrets.BACKUP_PASSPHRASE }}" backup.tgz
+      - uses: actions/upload-artifact@v4
+        with: { name: "rootbound-backup-${{ github.run_id }}", path: backup.tgz.gpg, retention-days: 30 }
