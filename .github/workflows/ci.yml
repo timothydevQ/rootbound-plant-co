@@ -32,3 +32,15 @@ jobs:
         run: |
           js=$(stat -c%s dist/js/*.js); css=$(stat -c%s dist/css/*.css); echo "js=$js css=$css"
           [ "$js" -le 12288 ] && [ "$css" -le 25600 ]
+
+  edge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra/cloudflare fmt -check -recursive
+      - run: terraform -chdir=infra/cloudflare init -backend=false && terraform -chdir=infra/cloudflare validate
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Worker syntax
+        run: node --check infra/cloudflare/workers/geo-hint.js
