@@ -19,3 +19,16 @@ jobs:
       - run: composer lint
       - run: vendor/bin/phpcs --report=summary
       - run: vendor/bin/phpunit --testdox
+
+  theme:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: wp-content/themes/rootbound-elementor } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: wp-content/themes/rootbound-elementor/package-lock.json }
+      - run: npm ci && npm run build
+      - name: Bundle budget (JS ≤ 12 KB, CSS ≤ 25 KB)
+        run: |
+          js=$(stat -c%s dist/js/*.js); css=$(stat -c%s dist/css/*.css); echo "js=$js css=$css"
+          [ "$js" -le 12288 ] && [ "$css" -le 25600 ]
