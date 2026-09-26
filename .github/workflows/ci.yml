@@ -44,3 +44,19 @@ jobs:
         with: { node-version: 22 }
       - name: Worker syntax
         run: node --check infra/cloudflare/workers/geo-hint.js
+
+  e2e:
+    needs: [php, theme]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.3", tools: "composer:v2" }
+      - run: cp .env.example .env && composer install --no-dev --no-interaction
+      - run: cd wp-content/themes/rootbound-elementor && npm ci && npm run build
+      - run: docker compose up -d --build && sleep 25
+      - run: docker compose run --rm cli bash /scripts/provision.sh
+      - run: docker compose run --rm cli wp rootbound audit
+      - run: bash tests/smoke/storefront.sh http://localhost:8090
+      - if: failure()
+        run: docker compose logs --tail=200 wordpress
