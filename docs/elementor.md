@@ -10,3 +10,15 @@ Map these in Site Settings so Elementor sections and WooCommerce pages match.
 | Secondary | `#edf1eb` | `--rootbound-leaf-soft` |
 | Text | `#1a1f1b` | `--rootbound-ink` |
 | Accent | `#a4532f` (clay) | `--rootbound-clay` |
+
+Fonts: **Fraunces** (headings) and **Inter** (body), both self-hosted. Google Fonts are disabled in the theme.
+
+## Widgets (category "Rootbound")
+
+| Widget | Use it on | Notes |
+|---|---|---|
+| **Plant Finder Quiz** | Home, landing pages, 404 page | Wraps `[rootbound_plant_finder]`. Results come from the edge-cacheable REST API. Heading, intro and chip colour are editable. |
+| **Plant Care Badges** | Single Product template | Pet-safe, easy-care and low-light badges, plus optional light and water facts. Shows a preview in the editor. |
+| **Ship Window Countdown** | Product template, campaign pages | A cache-safe placeholder that the theme JS fills live ("Order in 1h 42m to ship today"). Has fallback text you can edit. |
+
+## Templates (Theme Builder)
