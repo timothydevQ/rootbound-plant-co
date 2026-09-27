@@ -21,3 +21,21 @@
 8. Run `wp @production rootbound audit`.
 
 ## Deploys
+
+```bash
+./infra/godaddy/deploy.sh staging --dry-run
+./infra/godaddy/deploy.sh staging
+./infra/godaddy/deploy.sh production      # asks you to type the domain
+```
+
+1. **Preflight:** the audit must pass before anything changes.
+2. **Backup:** code tarball plus a gzipped DB dump, kept in `~/backups/<stamp>` on the server.
+3. **Maintenance on.**
+4. **rsync:** only our plugin and theme plus Composer plugins. GoDaddy's own system plugins are excluded.
+5. **Database and caches:**
+   - DB and WooCommerce updates
+   - Elementor CSS regenerated
+   - rewrite rules and object cache flushed
+6. **Maintenance off.**
+7. **Cloudflare purge.**
+8. **Smoke test** against the live URL.
