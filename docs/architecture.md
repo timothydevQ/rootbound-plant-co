@@ -36,3 +36,17 @@ All shipping, catalog, gift card, bundle, address and rate-limit logic sits in p
 | `rb_giftcards` | Money. Needs atomic `UPDATE … WHERE balance >= x` and a unique index on the code hash. Post meta can't give either. |
 | `rb_giftcard_tx` | Append-only ledger, so every balance can be explained, and reversals are idempotent (`SUM` per order). |
 | `rb_restock` | Unique `(product_id, email)` and an index on pending rows, for batching sends at scale. |
+
+Schema changes are versioned (`ROOTBOUND_DB_VERSION`) and applied on load with `dbDelta`.
+
+Plant care data lives in product meta (`_rb_care`). It's validated through the `CareProfile` value object everywhere it's read, so bad data degrades to "no profile" instead of a fatal error.
+
+## Async work (Action Scheduler)
+
+| Job | Trigger | Why async |
+|---|---|---|
+| `rootbound_restock_notify` | stock status → instock | A popular restock can mean thousands of emails. Sent in batches of 50, one per minute, and the job stops if the plant sells out again. |
+| `rootbound_care_reminder` | order completed + N days | Scheduled in the future, and survives deploys. |
+| `rootbound_cf_purge` | product save, stock change | Saving a product or decrementing stock at checkout never waits on Cloudflare. |
+
+Production needs real cron (`DISABLE_WP_CRON` plus a cPanel cron job); `wp rootbound audit` checks for it.
