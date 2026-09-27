@@ -39,3 +39,15 @@
 6. **Maintenance off.**
 7. **Cloudflare purge.**
 8. **Smoke test** against the live URL.
+
+**Any failure restores the code from the backup automatically.** Production deploys run through GitHub Actions `workflow_dispatch`, gated by an environment with required reviewers. A nightly job pulls an encrypted backup off-site.
+
+## Security layers
+
+| Layer | Controls |
+|---|---|
+| Cloudflare | TLS 1.2+ (Full Strict), WAF (xmlrpc, secrets, PHP in uploads, user enumeration), country challenge on admin, non-US checkout challenge, rate limits on login, checkout and gift-card attempts, Turnstile |
+| Origin | Cloudflare-only IP allowlist, no directory listing, sensitive files denied, PHP blocked in uploads |
+| WordPress | `DISALLOW_FILE_EDIT/MODS`, Two-Factor plugin, login token buckets (per IP **and** per username), generic login errors, users API hidden |
+| Application | Nonces + capability checks, all output escaped, prepared SQL, honeypot + Turnstile on public forms, gift codes hashed with a pepper and checked by checksum before lookup, atomic balance updates |
+| Headers | CSP (report-only, then enforced), nosniff, frame-options, referrer and permissions policies, HSTS, `no-store` on cart/checkout/account |
