@@ -51,3 +51,14 @@
 | WordPress | `DISALLOW_FILE_EDIT/MODS`, Two-Factor plugin, login token buckets (per IP **and** per username), generic login errors, users API hidden |
 | Application | Nonces + capability checks, all output escaped, prepared SQL, honeypot + Turnstile on public forms, gift codes hashed with a pepper and checked by checksum before lookup, atomic balance updates |
 | Headers | CSP (report-only, then enforced), nosniff, frame-options, referrer and permissions policies, HSTS, `no-store` on cart/checkout/account |
+
+**Incident playbook:**
+
+1. Turn on Cloudflare "Under Attack" mode.
+2. Turn on maintenance mode.
+3. Rotate salts, API tokens and the Turnstile secret. **Do not rotate the gift card pepper.**
+4. Run `wp core verify-checksums && wp plugin verify-checksums --all`.
+5. Restore from the last clean backup if needed.
+6. Review the Cloudflare security events.
+
+## Performance budgets
