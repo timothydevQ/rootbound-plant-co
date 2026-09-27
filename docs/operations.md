@@ -11,3 +11,13 @@
 4. **Cloudflare:**
    - Add the site.
    - `cd infra/cloudflare`, copy `terraform.tfvars.example` to `terraform.tfvars`, and run `export TF_VAR_cloudflare_api_token=…`.
+   - Run `terraform apply`.
+5. **GoDaddy domain:** go to DNS → Nameservers → *Enter my own* and paste the `nameservers` output. Disable GoDaddy DNSSEC first.
+6. **Put the Terraform outputs into wp-config:** `zone_id`, `turnstile_site_key`, and `terraform output -raw turnstile_secret`.
+7. **After DNS is proxied:**
+   - Merge `infra/godaddy/htaccess.production`.
+   - Uncomment the Cloudflare-only origin lockdown.
+   - Set `ROOTBOUND_BEHIND_CLOUDFLARE`.
+8. Run `wp @production rootbound audit`.
+
+## Deploys
