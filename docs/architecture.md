@@ -24,3 +24,15 @@ A plant shop's most valuable message changes by the minute and by location: *"Or
 3. **Theme JS** asks `GET /wp-json/rootbound/v1/ship-window?state=TX`. That response is itself edge-cached for 5 minutes per state and carries an **absolute** cutoff timestamp, so the countdown stays correct even when served from cache.
 
 The origin sees roughly 50 ship-window requests every 5 minutes (one per state), whatever the traffic.
+
+## Pure core, thin adapters
+
+All shipping, catalog, gift card, bundle, address and rate-limit logic sits in plain PHP classes with no WordPress calls (marked `*` in the README). They're unit-tested with fixed dates and an injected clock and random source. The WordPress classes only translate between hooks and that core.
+
+## Data
+
+| Table | Why custom |
+|---|---|
+| `rb_giftcards` | Money. Needs atomic `UPDATE … WHERE balance >= x` and a unique index on the code hash. Post meta can't give either. |
+| `rb_giftcard_tx` | Append-only ledger, so every balance can be explained, and reversals are idempotent (`SUM` per order). |
+| `rb_restock` | Unique `(product_id, email)` and an index on pending rows, for batching sends at scale. |
