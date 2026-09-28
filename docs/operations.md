@@ -73,3 +73,19 @@
 | Origin load from the countdown | ~50 req / 5 min | Ship-window API cached per state at the edge |
 
 ## Plugin management
+
+- Every third-party plugin is declared in `composer.json` (WPackagist) and locked in `composer.lock`.
+- `DISALLOW_FILE_MODS` in production means no wp-admin installs or updates.
+- **Weekly:** `composer outdated` (`composer run outdated`).
+- **Within 48 h:** security releases.
+- **Major WooCommerce/Elementor releases:** wait for the .1, test on staging, and check WooCommerce → Status → Templates.
+- **Keep the plugin count low.** Gift cards, back-in-stock, swatches, bundles and the quiz are usually five separate plugins; here they're about 1,500 lines of code we own and have tested.
+
+| Plugin | Purpose |
+|---|---|
+| WooCommerce | Commerce engine (HPOS) |
+| Elementor | Marketing pages |
+| Stripe / PayPal Payments | Payment rails |
+| Redis Object Cache | Persistent object cache (when the plan has Redis) |
+| WP Mail SMTP | Authenticated transactional email (SPF/DMARC set in Terraform) |
+| Two-Factor | 2FA for every admin and shop manager |
