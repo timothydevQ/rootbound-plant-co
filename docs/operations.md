@@ -89,3 +89,15 @@
 | Redis Object Cache | Persistent object cache (when the plan has Redis) |
 | WP Mail SMTP | Authenticated transactional email (SPF/DMARC set in Terraform) |
 | Two-Factor | 2FA for every admin and shop manager |
+
+## Launch checklist
+
+- [ ] `wp @production rootbound audit` passes
+- [ ] Real-card test order → refund → gift card purchase → redemption → cancel (balance restored)
+- [ ] Ship-window bar shows the right state (check the `X-RB-Geo` response header)
+- [ ] `cf-cache-status: HIT` on a product page; `BYPASS`/`DYNAMIC` on checkout
+- [ ] Back-in-stock: subscribe, restock, receive the email, unsubscribe link works
+- [ ] Restricted-state list verified with current USDA/state rules
+- [ ] Transactional email passes SPF/DKIM/DMARC
+- [ ] `blog_public` set to 1
+- [ ] CSP report-only reviewed for a week, then enforced
