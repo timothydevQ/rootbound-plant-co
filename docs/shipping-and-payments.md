@@ -49,3 +49,15 @@ Reverse: order cancelled / failed / refunded → Ledger::reverse_order() (idempo
 ```
 
 **Code design (`CodeFormat`):**
+
+- Format is `RB-XXXX-XXXX-XXXX` in Crockford Base32, with no I/L/O/U, so codes can be read aloud.
+- Input is forgiving: lowercase, spaces, and O→0 or I/L→1 typos are all accepted.
+- The last character is a checksum, so typos are rejected without touching the database.
+- About 55 bits of randomness.
+- **Codes are stored as HMAC-SHA256 hashes** with a dedicated pepper, so a database leak doesn't leak spendable codes.
+
+**Liability.** Unspent balances are a real liability on the books. The dashboard widget shows the total, and so does `wp rootbound giftcard liability`.
+
+**Customer service.** Issue a goodwill card with `wp rootbound giftcard create --amount=15 --email=...`, and check a balance with `wp rootbound giftcard balance RB-....`.
+
+**Never change `ROOTBOUND_GIFTCARD_PEPPER` after launch.** Every existing code would stop matching.
