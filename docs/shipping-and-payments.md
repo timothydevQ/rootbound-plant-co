@@ -22,3 +22,15 @@ wp rootbound quote --state=TX --pots=4,4,6 --month=7          # liner fees in Ju
 ```
 
 **Before launch:** climate bands, centroid zones and the citrus list are simplified examples. Swap in your carrier's ZIP3 zone chart via the `rootbound_zone` filter, and verify agricultural restrictions with USDA APHIS and the destination states.
+
+## Payments
+
+| Method | Notes |
+|---|---|
+| Stripe (official plugin) | Cards, Apple Pay and Google Pay. Sandbox keys come from `.env` at provisioning. |
+| PayPal Payments | PayPal and Venmo. Connected through wp-admin OAuth onboarding. |
+| **Rootbound gift cards** | Custom system, described below. Can cover all of an order or part of it. |
+
+Live plants ship to the US only (`woocommerce_specific_ship_to_countries`). A WAF rule also challenges non-US checkout traffic, which cuts down card-testing.
+
+## Gift card system
