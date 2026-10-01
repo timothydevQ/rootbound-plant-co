@@ -34,3 +34,18 @@ wp rootbound quote --state=TX --pots=4,4,6 --month=7          # liner fees in Ju
 Live plants ship to the US only (`woocommerce_specific_ship_to_countries`). A WAF rule also challenges non-US checkout traffic, which cuts down card-testing.
 
 ## Gift card system
+
+```
+Buy:     product page → recipient email/name/message → cart line (one line per recipient)
+Issue:   order processing/completed → Ledger::issue() per unit → branded email with code
+         → order note shows "ending 7KQ2" only (idempotent per line item)
+Redeem:  checkout "Have a gift card?" → wc-ajax=rb_apply_giftcard
+         (nonce · 5 tries then 1/min per IP · checksum check before any DB lookup)
+         → card id in session → negative, non-taxable fee capped at amount still due
+Capture: woocommerce_checkout_order_processed → atomic debit per card
+         (UPDATE … SET balance = balance - x WHERE balance >= x)
+         → if a card was spent elsewhere meanwhile: reverse partial debits, fail order, clear message
+Reverse: order cancelled / failed / refunded → Ledger::reverse_order() (idempotent)
+```
+
+**Code design (`CodeFormat`):**
