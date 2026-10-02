@@ -1,4 +1,6 @@
-Optional self-hosted fonts (SIL OFL):
-  fraunces-var.woff2  https://github.com/undercasetype/Fraunces
-  inter-var.woff2     https://rsms.me/inter/
-Without them the theme falls back to Georgia / system UI.
+Self-hosted variable fonts (Latin subset, weight axis), both SIL Open Font License 1.1:
+
+  inter-var.woff2     Inter (https://rsms.me/inter/) — body and UI text. Licence: OFL-Inter.txt
+  fraunces-var.woff2  Fraunces (https://github.com/undercasetype/Fraunces) — display headings. Licence: OFL-Fraunces.txt
+
+Taken from the @fontsource-variable/inter and @fontsource-variable/fraunces npm packages (v5.3.0).

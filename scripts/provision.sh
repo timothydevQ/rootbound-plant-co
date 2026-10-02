@@ -53,12 +53,6 @@ step "Classic cart + checkout (gift card field, gift options and checkout rules 
 wp post update "$(wp option get woocommerce_cart_page_id)" --post_content='<!-- wp:shortcode -->[woocommerce_cart]<!-- /wp:shortcode -->'
 wp post update "$(wp option get woocommerce_checkout_page_id)" --post_content='<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->'
 
-step "Plant Finder page"
-if [[ -z "$(wp post list --post_type=page --name=plant-finder --field=ID)" ]]; then
-  wp post create --post_type=page --post_status=publish --post_title='Find your plant' --post_name=plant-finder \
-    --post_content='<!-- wp:shortcode -->[rootbound_plant_finder]<!-- /wp:shortcode -->' >/dev/null
-fi
-
 step "Shipping"
 bash /scripts/setup-shipping.sh
 
@@ -81,7 +75,7 @@ wp option update rootbound_core --format=json '{
   "giftcard_expiry_years": 5
 }'
 
-step "Catalog"
+step "Catalog, pages and menus"
 bash /scripts/seed-catalog.sh
 
 wp cache flush

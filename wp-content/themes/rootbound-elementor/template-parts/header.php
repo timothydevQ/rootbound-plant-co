@@ -1,0 +1,88 @@
+<?php
+/**
+ * Site header: logo, primary navigation, live search, account and cart.
+ * Overrides Hello Elementor's template-parts/header.php.
+ *
+ * @package RootboundElementor
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$rootbound_has_woo = class_exists( 'WooCommerce' );
+?>
+<a class="rb-skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'rootbound-elementor' ); ?></a>
+<header class="rb-header" data-rb-header>
+	<div class="rb-container rb-header__inner">
+		<button type="button" class="rb-header__icon rb-header__menu-toggle" aria-controls="rb-nav" aria-expanded="false" data-rb-nav-toggle>
+			<?php echo rootbound_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+			<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'rootbound-elementor' ); ?></span>
+		</button>
+
+		<a class="rb-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+			<svg class="rb-logo__mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+				<rect width="32" height="32" rx="7" fill="currentColor"/>
+				<g fill="#f7f6f2"><path d="M15 27h2V15h-2z"/><path d="M16 19.5c-5.8 0-9-3.6-9-9 5.6 0 9 3.4 9 9z"/><path d="M16 15.5c0-6.2 3.6-10 10-10 0 6.2-3.8 10-10 10z"/></g>
+			</svg>
+			<span class="rb-logo__text"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
+		</a>
+
+		<nav id="rb-nav" class="rb-nav" aria-label="<?php esc_attr_e( 'Main', 'rootbound-elementor' ); ?>" data-rb-nav>
+			<div class="rb-nav__head">
+				<span class="rb-nav__title"><?php esc_html_e( 'Menu', 'rootbound-elementor' ); ?></span>
+				<button type="button" class="rb-header__icon" data-rb-nav-close>
+					<?php echo rootbound_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+					<span class="screen-reader-text"><?php esc_html_e( 'Close menu', 'rootbound-elementor' ); ?></span>
+				</button>
+			</div>
+			<?php
+			if ( has_nav_menu( 'rootbound-primary' ) ) {
+				wp_nav_menu(
+					array(
+						'theme_location' => 'rootbound-primary',
+						'container'      => false,
+						'menu_class'     => 'rb-nav__list',
+						'depth'          => 1,
+					)
+				);
+			} elseif ( $rootbound_has_woo ) {
+				// Fallback until a menu is assigned: shop + top-level product categories.
+				echo '<ul class="rb-nav__list">';
+				printf( '<li><a href="%s">%s</a></li>', esc_url( wc_get_page_permalink( 'shop' ) ), esc_html__( 'Shop all', 'rootbound-elementor' ) );
+				foreach ( rootbound_product_categories() as $rootbound_cat ) {
+					printf( '<li><a href="%s">%s</a></li>', esc_url( get_term_link( $rootbound_cat ) ), esc_html( $rootbound_cat->name ) );
+				}
+				echo '</ul>';
+			}
+			?>
+		</nav>
+
+		<div class="rb-header__actions">
+			<?php if ( $rootbound_has_woo ) : ?>
+				<button type="button" class="rb-header__icon" aria-controls="rb-search" aria-expanded="false" data-rb-search-toggle>
+					<?php echo rootbound_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+					<span class="screen-reader-text"><?php esc_html_e( 'Search', 'rootbound-elementor' ); ?></span>
+				</button>
+				<a class="rb-header__icon rb-header__account" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">
+					<?php echo rootbound_icon( 'user' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+					<span class="screen-reader-text"><?php esc_html_e( 'Account', 'rootbound-elementor' ); ?></span>
+				</a>
+				<?php echo rootbound_cart_link(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+			<?php endif; ?>
+		</div>
+	</div>
+
+	<?php if ( $rootbound_has_woo ) : ?>
+		<div id="rb-search" class="rb-search" hidden data-rb-search>
+			<div class="rb-container">
+				<form role="search" method="get" class="rb-search__form" action="<?php echo esc_url( home_url( '/' ) ); ?>" data-endpoint="<?php echo esc_url( rest_url( 'wc/store/v1/products' ) ); ?>">
+					<label class="screen-reader-text" for="rb-search-field"><?php esc_html_e( 'Search plants', 'rootbound-elementor' ); ?></label>
+					<?php echo rootbound_icon( 'search', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+					<input type="search" id="rb-search-field" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Search monstera, pet-safe, terracotta…', 'rootbound-elementor' ); ?>" autocomplete="off">
+					<input type="hidden" name="post_type" value="product">
+					<button type="submit" class="rb-button"><?php esc_html_e( 'Search', 'rootbound-elementor' ); ?></button>
+				</form>
+			</div>
+		</div>
+	<?php endif; ?>
+</header>
+<div class="rb-nav-overlay" hidden data-rb-nav-overlay></div>

@@ -13,12 +13,12 @@ if ( ! class_exists( 'WooCommerce' ) ) {
 }
 
 /** Care profile for the given (or current loop) product, if the Rootbound plugin is active. */
-function rootbound_care( ?WC_Product $for = null ): ?\Rootbound\Core\Catalog\CareProfile {
-	if ( ! $for ) {
+function rootbound_care( ?WC_Product $for_product = null ): ?\Rootbound\Core\Catalog\CareProfile {
+	if ( ! $for_product ) {
 		global $product;
-		$for = $product instanceof WC_Product ? $product : null;
+		$for_product = $product instanceof WC_Product ? $product : null;
 	}
-	return ( $for && class_exists( \Rootbound\Core\Catalog\CareAdmin::class ) ) ? \Rootbound\Core\Catalog\CareAdmin::profile( $for ) : null;
+	return ( $for_product && class_exists( \Rootbound\Core\Catalog\CareAdmin::class ) ) ? \Rootbound\Core\Catalog\CareAdmin::profile( $for_product ) : null;
 }
 
 /* ---------- Product page ---------- */
@@ -35,7 +35,8 @@ add_filter(
 			);
 		}
 		if ( isset( $tabs['additional_information'] ) ) {
-			unset( $tabs['additional_information'] ); // weight/dimensions of a shipping box aren't useful to shoppers
+			// Lists botanical name, mature size and pot (seeded as visible attributes).
+			$tabs['additional_information']['title'] = __( 'Details', 'rootbound-elementor' );
 		}
 		return $tabs;
 	}
@@ -48,6 +49,33 @@ add_action(
 		get_template_part( 'template-parts/badges', null, array( 'care' => rootbound_care() ) );
 	},
 	7
+);
+
+// Weight and dimensions describe the shipping box, not the plant: keep them out of "Details".
+add_filter( 'wc_product_enable_dimensions_display', '__return_false' );
+
+// Variable products: "From $24" reads more clearly than "$24 – $129".
+add_filter(
+	'woocommerce_variable_price_html',
+	static function ( string $html, WC_Product_Variable $product ): string {
+		$min = $product->get_variation_price( 'min', true );
+		$max = $product->get_variation_price( 'max', true );
+		/* translators: %s: lowest price */
+		return $min !== $max ? sprintf( __( 'From %s', 'rootbound-elementor' ), wc_price( $min ) ) : $html;
+	},
+	10,
+	2
+);
+
+// Mobile sticky add-to-cart bar, shown by JS once the buy box scrolls out of view.
+add_action(
+	'woocommerce_after_single_product',
+	static function (): void {
+		global $product;
+		if ( $product instanceof WC_Product && $product->is_purchasable() && $product->is_in_stock() ) {
+			get_template_part( 'template-parts/sticky-atc', null, array( 'product' => $product ) );
+		}
+	}
 );
 
 // Swap SKU/category meta for nothing — it's noise in the buy box.
@@ -99,29 +127,39 @@ add_action(
 	4
 );
 
-// "Shop by need" chips above the grid — people shop by problem ("I have a cat"), not by Latin name.
+// Category pills above the grid, plus the Plant Finder: people shop by problem ("I have a cat"),
+// not by Latin name, so the need-based categories sit alongside the plant types.
 add_action(
 	'woocommerce_before_shop_loop',
 	static function (): void {
-		$chips = array(
-			'pet-safe'        => __( 'Safe for pets', 'rootbound-elementor' ),
-			'bundle-eligible' => __( 'Mix & match deals', 'rootbound-elementor' ),
-			'trees'           => __( 'Statement trees', 'rootbound-elementor' ),
-			'gifts'           => __( 'Gifts', 'rootbound-elementor' ),
-		);
-		echo '<nav class="rb-need-chips" aria-label="' . esc_attr__( 'Shop by need', 'rootbound-elementor' ) . '">';
-		foreach ( $chips as $slug => $label ) {
-			$term = get_term_by( 'slug', $slug, 'product_cat' );
-			if ( $term ) {
-				$current = is_product_category( $slug ) ? ' aria-current="page"' : '';
-				echo '<a class="rb-need"' . $current . ' href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $label ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput -- $current is a literal
-			}
+		if ( ! ( is_shop() || is_product_category() ) ) {
+			return;
 		}
-		echo '<a class="rb-need rb-need--finder" href="' . esc_url( home_url( '/plant-finder/' ) ) . '">' . esc_html__( 'Help me choose', 'rootbound-elementor' ) . '</a>';
+		$current = is_product_category() ? get_queried_object_id() : 0;
+		echo '<nav class="rb-need-chips" aria-label="' . esc_attr__( 'Product categories', 'rootbound-elementor' ) . '">';
+		printf(
+			'<a class="rb-need" href="%s"%s>%s</a>',
+			esc_url( wc_get_page_permalink( 'shop' ) ),
+			is_shop() ? ' aria-current="page"' : '',
+			esc_html__( 'All plants', 'rootbound-elementor' )
+		);
+		foreach ( rootbound_product_categories() as $term ) {
+			printf(
+				'<a class="rb-need" href="%s"%s>%s</a>',
+				esc_url( get_term_link( $term ) ),
+				$term->term_id === $current ? ' aria-current="page"' : '',
+				esc_html( $term->name )
+			);
+		}
+		echo '<a class="rb-need rb-need--finder" href="' . esc_url( rootbound_page_url( 'plant-finder' ) ) . '">' . esc_html__( 'Help me choose', 'rootbound-elementor' ) . '</a>';
 		echo '</nav>';
 	},
 	5
 );
+
+// Cart: three cross-sells ("Pairs well with") in one row.
+add_filter( 'woocommerce_cross_sells_total', static fn() => 3 );
+add_filter( 'woocommerce_cross_sells_columns', static fn() => 3 );
 
 // First row of images loads eagerly for LCP; the rest stay lazy.
 add_filter(
