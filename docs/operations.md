@@ -40,7 +40,7 @@
 7. **Cloudflare purge.**
 8. **Smoke test** against the live URL.
 
-**Any failure restores the code from the backup automatically.** Production deploys run through GitHub Actions `workflow_dispatch`, gated by an environment with required reviewers. A nightly job pulls an encrypted backup off-site.
+**Any failure restores the code from the backup automatically.** Production deploys run through GitHub Actions `workflow_dispatch`, gated by an environment with required reviewers. A nightly job pulls an encrypted backup off-site; it is opt-in (repository variable `BACKUPS_ENABLED=true`) so it does not fail before the production secrets exist.
 
 ## Security layers
 

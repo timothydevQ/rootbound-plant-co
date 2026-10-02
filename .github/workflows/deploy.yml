@@ -38,7 +38,9 @@ jobs:
         run: echo "rootboundplants.com" | ./infra/godaddy/deploy.sh ${{ github.event.inputs.environment }}
 
   backup:
-    if: github.event_name == 'schedule'
+    # Opt-in: set the repository variable BACKUPS_ENABLED=true once the production host and
+    # GODADDY_* / BACKUP_PASSPHRASE secrets exist. Until then the nightly run is skipped, not failed.
+    if: github.event_name == 'schedule' && vars.BACKUPS_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
