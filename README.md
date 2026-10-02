@@ -1,72 +1,163 @@
 # Rootbound Plant Co.
 
-A WooCommerce + Elementor store for a fictional online plant shop. Live plants are an awkward thing to sell online: they freeze, cook, die over weekends in carrier depots, and some can't legally cross state lines. This project solves those problems in code.
+An online houseplant shop built on WordPress, WooCommerce and Elementor, with a custom plugin and child theme.
 
-| Skill area | Where it lives |
+Rootbound is a fictional greenhouse in Howell, Michigan. Live plants are hard to sell online: they freeze in winter, cook in summer, die over a weekend in a carrier depot, and some cannot legally be shipped into certain states. The store handles all of this. It ships only Monday to Wednesday, adds heat or cool packs based on the destination's climate, holds orders during a cold snap, and blocks restricted plants at checkout.
+
+![Browsing the store, choosing a pot size and adding a plant to the cart](docs/screenshots/demo.gif)
+
+## Screenshots
+
+| Home | Shop |
 |---|---|
-| **Front-end development** | Child theme with design tokens, pot-size swatches synced to WooCommerce's variation engine, a live cache-safe ship-window countdown, Plant Finder quiz UI, esbuild + hashed assets |
-| **Back-end development** | `rootbound-core` plugin: typed PHP 8.1, 3 custom DB tables via `dbDelta`, 3 REST endpoints, Action Scheduler jobs, WP-CLI commands, 51 unit tests |
-| **WordPress / WooCommerce / Elementor** | Custom shipping method, product data tab, order meta, emails, HPOS-compatible; 3 custom Elementor widgets; provisioning entirely through WP-CLI |
-| **GoDaddy, Cloudflare, hosting** | Terraform: DNS, TLS, cache rules, WAF, rate limits, a **Cloudflare Worker** (edge geolocation), **Turnstile**; GoDaddy cPanel deploys through **WP-CLI SSH aliases** with backup and rollback; Apache `.htaccess` tested locally in Docker |
-| **Security** | Token-bucket rate limiting (login, gift codes, APIs), Turnstile + honeypot, hashed gift card codes, CSP, origin lockdown, user-enumeration blocking |
-| **Performance** | Edge-cached HTML *with* personalisation (Worker + cacheable APIs), targeted purges, WebP generation, LCP preload, asset trimming, bundle budgets in CI |
-| **E-commerce UX / conversion** | Plant Finder quiz, "shop by need" chips, care badges, Mix & Match bundle tiers with nudges, back-in-stock capture, delivery-date transparency |
-| **Product pages, journeys, checkout** | Care guide tab, happy-plant guarantee, gift orders (note + no-price slip), PO-box/ZIP validation, climate notices, post-purchase care-tip emails |
-| **Payments, shipping, plugins** | **Gift card system** (sell → issue → email → redeem → ledger → reverse), Stripe/PayPal config, a **live-plant shipping method** (box packing, distance zones, heat/cool packs, Mon–Wed ship windows, state restrictions), Composer-pinned plugins |
+| ![Home page](docs/screenshots/home.jpg) | ![Shop page with category filters](docs/screenshots/shop.jpg) |
 
-## Quick start
+| Product | Cart |
+|---|---|
+| ![Product page with pot-size options](docs/screenshots/product.jpg) | ![Cart with live-plant delivery estimate](docs/screenshots/cart.jpg) |
+
+| Plant Finder | Mobile |
+|---|---|
+| ![Plant Finder quiz](docs/screenshots/plant-finder.jpg) | <img src="docs/screenshots/mobile-home.jpg" alt="Home page on a phone" width="220"> <img src="docs/screenshots/mobile-product.jpg" alt="Product page on a phone" width="220"> |
+
+## Features
+
+**Shopping**
+- Product catalog with real photography, pot-size options, care badges (easy care, pet-safe) and a care guide on every product page.
+- Plant Finder: a short quiz that recommends plants based on light, experience, pets and travel.
+- Live search with product suggestions as you type.
+- Mix & match savings: 10% off 3 plants and 15% off 5 or more, with a reminder in the cart showing how close you are to the next tier.
+- Back-in-stock alerts, gift orders with a note and a packing slip that hides prices, and plant care tips emailed after purchase.
+
+**Shipping**
+- A custom live-plant shipping method that packs orders by pot size, prices by distance and adds heat or cool packs when needed.
+- An estimated ship date and delivery window shown on every page, which updates without breaking page caching.
+- PO box and ZIP code checks, plus state restrictions (for example, citrus trees are not sold into some states).
+
+**Payments and gift cards**
+- Stripe and PayPal in test mode.
+- A built-in gift card system covering purchase, delivery by email, redemption at checkout, a balance history and refunds.
+
+**Security and performance**
+- Login, gift card and API requests are rate limited. Forms are protected with Cloudflare Turnstile and a hidden spam trap. Security headers are set.
+- Pages are cached at the Cloudflare edge, and theme assets are minified and fingerprinted. CI fails the build if the CSS or JS bundle grows past its size limit.
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Platform | WordPress, WooCommerce, Elementor, Hello Elementor child theme |
+| Custom code | PHP 8.1+ plugin (`rootbound-core`) with REST endpoints, WP-CLI commands and background jobs |
+| Front end | Vanilla JavaScript and CSS, bundled with esbuild, self-hosted variable fonts |
+| Local environment | Docker Compose: Apache + PHP 8.3, MariaDB, Redis, Mailpit |
+| Hosting | GoDaddy cPanel with SSH deploys, Cloudflare (DNS, cache, firewall, Workers) managed with Terraform |
+| Quality | PHPUnit, WordPress Coding Standards, GitHub Actions, end-to-end smoke tests |
+
+## Running it locally
+
+### Requirements
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- [Node.js](https://nodejs.org/) 20 or newer
+- Git, plus `make` (built into macOS and Linux; on Windows, use Git Bash or WSL)
+
+You do not need PHP or Composer installed. They run inside Docker in the steps below.
+
+### 1. Get the code
 
 ```bash
-cp .env.example .env        # set ADMIN_PASSWORD
-make up                     # composer install + docker compose up (Apache, MariaDB, Redis, Mailpit)
-make assets                 # build theme CSS/JS
-make provision              # WordPress, WooCommerce, shipping, plants, gift card, Plant Finder page
-open http://localhost:8090  # store · /wp-admin · Mailpit on :8026
+git clone https://github.com/timothydevQ/rootbound-plant-co.git
+cd rootbound-plant-co
+cp .env.example .env
 ```
+
+Open `.env` and set `ADMIN_PASSWORD` to a password you choose. If port 8090 is already taken on your machine, change `HTTP_PORT` and `SITE_URL` as well.
+
+### 2. Install WordPress plugins
 
 ```bash
-make test                                            # PHPUnit
-make wp ARGS="rootbound ship-window --state=TX"      # when would a Texas order ship and arrive?
-make wp ARGS="rootbound quote --state=MN --pots=4,4,6,10 --month=1"
-make wp ARGS="rootbound giftcard create --amount=25"
-make wp ARGS="rootbound audit"
-bash tests/smoke/storefront.sh http://localhost:8090
+docker run --rm -v "$PWD:/app" -w /app composer:2 install --ignore-platform-reqs
 ```
 
-## Layout
+This downloads WooCommerce, Elementor, the payment plugins and the development tools.
 
-```
-docker-compose.yml              Apache/PHP 8.3 (mirrors GoDaddy cPanel), MariaDB, Redis, Mailpit, WP-CLI
-wp-cli.yml                      @local / @staging / @production aliases → `wp @production rootbound audit`
-scripts/                        provision, shipping zones, catalog (care profiles, variants, restricted citrus, gift card)
-wp-content/plugins/rootbound-core/src/
-  Shipping/   ShipWindow*, ClimateGuard*, ZoneDistance*, PlantBoxing*, StateRestrictions*,
-              LivePlantsMethod, ShippingHooks, ShipWindowController (REST)
-  Giftcards/  CodeFormat*, Ledger, Issuer, Redemption
-  Catalog/    CareProfile*, PlantFinder*, CareAdmin, PlantFinderController (REST)
-  Conversion/ BundleDiscount*, BundleHooks, BackInStock (REST), CareReminders, Analytics
-  Checkout/   AddressRules*, CheckoutRules, GiftOptions
-  Security/   RateLimiter*, Hardening, Turnstile      Performance/ Optimizer
-  Integrations/CloudflarePurge   Admin/Dashboard   Cli/Commands   Support/Installer, Settings
-                                                           (* = pure PHP, unit-tested)
-wp-content/themes/rootbound-elementor/   tokens, swatches, care tab, ship bar, Elementor widgets
-infra/cloudflare/               Terraform + workers/geo-hint.js
-infra/godaddy/                  deploy.sh, backup.sh, .htaccess, wp-config additions, ssh config
-tests/Unit, tests/smoke         PHPUnit + end-to-end storefront checks
-.github/workflows/              CI (lint, phpcs, tests, budgets, terraform, e2e) · deploy + nightly encrypted backup
-docs/                           architecture · shipping & payments · UX & conversion · operations · Elementor
+### 3. Start the containers
+
+```bash
+docker compose up -d --build
 ```
 
-## Docs
+### 4. Build the theme's CSS and JavaScript
+
+```bash
+cd wp-content/themes/rootbound-elementor
+npm ci
+npm run build
+cd ../../..
+```
+
+### 5. Set up the store
+
+```bash
+docker compose run --rm cli bash /scripts/provision.sh
+```
+
+This installs WordPress, configures WooCommerce and shipping, and adds the product catalog, photos, menus, pages and a sample gift card. It takes a few minutes the first time.
+
+### 6. Open it
+
+| What | Where |
+|---|---|
+| Store | http://localhost:8090 |
+| Admin dashboard | http://localhost:8090/wp-admin (user `rootbound_admin` and the password from `.env`) |
+| Outgoing email (Mailpit) | http://localhost:8026 |
+
+To stop everything, run `docker compose down`. Your data is kept for the next `docker compose up -d`.
+
+### With PHP and Composer installed
+
+If you already have PHP 8.1+ and Composer, the Makefile shortens steps 2 to 5:
+
+```bash
+make up          # composer install and start the containers
+make assets      # build the theme
+make provision   # set up the store
+```
+
+### Useful commands
+
+```bash
+make test                                              # unit tests (51 tests)
+make wp ARGS="rootbound ship-window --state=TX"        # when would an order to Texas ship and arrive?
+make wp ARGS="rootbound quote --state=MN --pots=4,4,6,10 --month=1"   # shipping quote for a January order
+make wp ARGS="rootbound giftcard create --amount=25"   # issue a gift card
+make wp ARGS="rootbound audit"                         # configuration health check
+bash tests/smoke/storefront.sh http://localhost:8090   # end-to-end checks against the running store
+```
+
+## Project structure
+
+```
+wp-content/plugins/rootbound-core/   Custom plugin: shipping, gift cards, catalog, checkout, security
+wp-content/themes/rootbound-elementor/   Child theme: templates, styles, scripts, Elementor widgets
+scripts/                             Store setup: WooCommerce settings, shipping zones, catalog
+docker/, docker-compose.yml          Local environment
+infra/cloudflare/                    Terraform for DNS, caching, firewall and the edge Worker
+infra/godaddy/                       Deploy, backup and server configuration
+tests/                               PHPUnit tests and end-to-end smoke tests
+docs/                                Design notes and operating guides
+```
+
+## Documentation
 
 - [Architecture](docs/architecture.md)
-- [Shipping & payments](docs/shipping-and-payments.md)
-- [UX & conversion](docs/ux-conversion.md)
-- [Operations: GoDaddy, Cloudflare, security, performance, plugins](docs/operations.md)
+- [Shipping and payments](docs/shipping-and-payments.md)
+- [UX and conversion](docs/ux-conversion.md)
+- [Operations: hosting, Cloudflare, security and performance](docs/operations.md)
 - [Elementor](docs/elementor.md)
 
-## Honest notes
+## Notes
 
-- **Climate bands, distance zones and the citrus restriction list are illustrative.** The logic is real and tested, but the data is deliberately simple and editable. Before taking real orders, verify agricultural shipping rules with USDA APHIS and the destination states, and replace the state-centroid zones with your carrier's ZIP3 zone chart (`rootbound_zone` filter).
-- Composer uses `*` for WPackagist packages; `composer.lock` pins the exact versions on the first install.
-- Fonts (Bricolage Grotesque, Instrument Sans) are self-hosted from `assets/fonts/` (both SIL OFL).
+- Rootbound Plant Co. is a fictional business. Product photos are from [Pexels](https://www.pexels.com) (see [credits](scripts/catalog/images/CREDITS.md)), and Stripe and PayPal run in test mode.
+- The climate bands, shipping zones and restricted-plant list are simplified examples. Before taking real orders, check agricultural shipping rules with USDA APHIS and the destination states, and replace the zones with your carrier's zone chart.
+- Fonts (Bricolage Grotesque and Instrument Sans) are self-hosted under the SIL Open Font License.
