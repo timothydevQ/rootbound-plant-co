@@ -28,7 +28,14 @@ final class CareReminders {
 
 	public function optin(): void {
 		// Unticked by default: consent must be given, not assumed.
-		woocommerce_form_field( 'rb_care_optin', array( 'type' => 'checkbox', 'class' => array( 'form-row-wide' ), 'label' => __( 'Email me care tips for my new plants (one email, ~10 days after delivery)', 'rootbound-core' ) ) );
+		woocommerce_form_field(
+			'rb_care_optin',
+			array(
+				'type'  => 'checkbox',
+				'class' => array( 'form-row-wide' ),
+				'label' => __( 'Email me care tips for my new plants (one email, ~10 days after delivery)', 'rootbound-core' ),
+			)
+		);
 	}
 
 	public function save_optin( \WC_Order $order ): void {

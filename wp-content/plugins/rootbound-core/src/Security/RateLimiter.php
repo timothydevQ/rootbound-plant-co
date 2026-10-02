@@ -42,7 +42,14 @@ final class RateLimiter {
 			$tokens -= 1.0;
 		}
 		$ttl = (int) ceil( $this->capacity / max( 0.001, $this->refill_per_sec ) ) + 1;
-		$this->store->set( $key, array( 't' => $tokens, 'at' => $now ), $ttl );
+		$this->store->set(
+			$key,
+			array(
+				't'  => $tokens,
+				'at' => $now,
+			),
+			$ttl
+		);
 		return $allowed;
 	}
 

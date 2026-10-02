@@ -16,9 +16,18 @@ final class PlantBoxing {
 
 	/** Base price per box by box type, and the per-zone increment. */
 	private const PRICES = array(
-		'small'  => array( 'base' => 9.95, 'per_zone' => 1.10 ),
-		'medium' => array( 'base' => 16.95, 'per_zone' => 2.25 ),
-		'large'  => array( 'base' => 29.95, 'per_zone' => 4.50 ),
+		'small'  => array(
+			'base'     => 9.95,
+			'per_zone' => 1.10,
+		),
+		'medium' => array(
+			'base'     => 16.95,
+			'per_zone' => 2.25,
+		),
+		'large'  => array(
+			'base'     => 29.95,
+			'per_zone' => 4.50,
+		),
 	);
 
 	private const SMALL_BOX_SLOTS = 4; // a 4" pot uses 1 slot, a 6" pot uses 2
@@ -28,7 +37,11 @@ final class PlantBoxing {
 	 * @return array<string,int> box type => count
 	 */
 	public function boxes( array $items ): array {
-		$boxes = array( 'small' => 0, 'medium' => 0, 'large' => 0 );
+		$boxes = array(
+			'small'  => 0,
+			'medium' => 0,
+			'large'  => 0,
+		);
 		$slots = 0;
 		foreach ( $items as $item ) {
 			$qty = max( 0, (int) $item['qty'] );

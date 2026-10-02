@@ -78,7 +78,11 @@ final class CareProfile {
 	}
 
 	public function difficulty_label(): string {
-		return array( 1 => 'Easy', 2 => 'Moderate', 3 => 'Expert' )[ $this->difficulty ];
+		return array(
+			1 => 'Easy',
+			2 => 'Moderate',
+			3 => 'Expert',
+		)[ $this->difficulty ];
 	}
 
 	/**
@@ -89,13 +93,22 @@ final class CareProfile {
 	public function badges(): array {
 		$badges = array();
 		if ( $this->pet_safe ) {
-			$badges[] = array( 'key' => 'pet-safe', 'label' => 'Pet-safe' );
+			$badges[] = array(
+				'key'   => 'pet-safe',
+				'label' => 'Pet-safe',
+			);
 		}
 		if ( 1 === $this->difficulty ) {
-			$badges[] = array( 'key' => 'easy', 'label' => 'Easy care' );
+			$badges[] = array(
+				'key'   => 'easy',
+				'label' => 'Easy care',
+			);
 		}
 		if ( 'low' === $this->light ) {
-			$badges[] = array( 'key' => 'low-light', 'label' => 'Low light OK' );
+			$badges[] = array(
+				'key'   => 'low-light',
+				'label' => 'Low light OK',
+			);
 		}
 		return $badges;
 	}

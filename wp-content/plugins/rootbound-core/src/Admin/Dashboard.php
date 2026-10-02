@@ -28,10 +28,17 @@ final class Dashboard {
 	}
 
 	public function render(): void {
-		$to_pack = wc_get_orders( array( 'status' => array( 'processing' ), 'limit' => -1, 'return' => 'ids' ) );
+		$to_pack = wc_get_orders(
+			array(
+				'status' => array( 'processing' ),
+				'limit'  => -1,
+				'return' => 'ids',
+			)
+		);
 		$by_day  = array();
 		foreach ( $to_pack as $id ) {
-			$day            = (string) ( wc_get_order( $id )?->get_meta( '_rb_ship_date' ) ?: 'unscheduled' );
+			$day            = (string) wc_get_order( $id )?->get_meta( '_rb_ship_date' );
+			$day            = '' !== $day ? $day : 'unscheduled';
 			$by_day[ $day ] = ( $by_day[ $day ] ?? 0 ) + 1;
 		}
 		ksort( $by_day );

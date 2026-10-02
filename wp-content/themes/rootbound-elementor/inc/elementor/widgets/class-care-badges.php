@@ -32,7 +32,14 @@ class Care_Badges extends Widget_Base {
 
 	protected function register_controls(): void {
 		$this->start_controls_section( 'content', array( 'label' => __( 'Display', 'rootbound-elementor' ) ) );
-		$this->add_control( 'show_facts', array( 'label' => __( 'Show light & water facts', 'rootbound-elementor' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
+		$this->add_control(
+			'show_facts',
+			array(
+				'label'   => __( 'Show light & water facts', 'rootbound-elementor' ),
+				'type'    => Controls_Manager::SWITCHER,
+				'default' => 'yes',
+			)
+		);
 		$this->end_controls_section();
 	}
 

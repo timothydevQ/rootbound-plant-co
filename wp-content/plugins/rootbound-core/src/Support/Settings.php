@@ -25,7 +25,10 @@ final class Settings {
 			'max_transit_days'      => 3,
 			'holidays'              => array(),
 			'bundle_category'       => 'bundle-eligible',
-			'bundle_tiers'          => array( 3 => 10, 5 => 15 ),
+			'bundle_tiers'          => array(
+				3 => 10,
+				5 => 15,
+			),
 			'care_reminder_days'    => 10,
 			'giftcard_expiry_years' => 5,
 			'origin_state'          => 'MI',

@@ -24,7 +24,15 @@ final class GiftOptions {
 
 	public function fields( \WC_Checkout $checkout ): void {
 		echo '<div class="rb-gift"><h3>' . esc_html__( 'Gift options', 'rootbound-core' ) . '</h3>';
-		woocommerce_form_field( 'rb_is_gift', array( 'type' => 'checkbox', 'label' => __( 'This order is a gift (include a note and hide prices on the packing slip)', 'rootbound-core' ), 'class' => array( 'form-row-wide' ) ), $checkout->get_value( 'rb_is_gift' ) );
+		woocommerce_form_field(
+			'rb_is_gift',
+			array(
+				'type'  => 'checkbox',
+				'label' => __( 'This order is a gift (include a note and hide prices on the packing slip)', 'rootbound-core' ),
+				'class' => array( 'form-row-wide' ),
+			),
+			$checkout->get_value( 'rb_is_gift' )
+		);
 		woocommerce_form_field(
 			'rb_gift_note',
 			array(

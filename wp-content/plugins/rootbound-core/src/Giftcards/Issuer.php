@@ -27,7 +27,7 @@ final class Issuer {
 	}
 
 	public static function is_giftcard( \WC_Product $p ): bool {
-		return 'yes' === get_post_meta( $p->get_parent_id() ?: $p->get_id(), '_rb_is_giftcard', true );
+		return 'yes' === get_post_meta( $p->get_parent_id() ? $p->get_parent_id() : $p->get_id(), '_rb_is_giftcard', true );
 	}
 
 	public function fields(): void {
@@ -76,7 +76,10 @@ final class Issuer {
 	/** @param array<int,array<string,string>> $display */
 	public function display( array $display, array $item ): array {
 		if ( ! empty( $item['rb_gc']['email'] ) ) {
-			$display[] = array( 'name' => __( 'To', 'rootbound-core' ), 'value' => esc_html( trim( $item['rb_gc']['name'] . ' <' . $item['rb_gc']['email'] . '>' ) ) );
+			$display[] = array(
+				'name'  => __( 'To', 'rootbound-core' ),
+				'value' => esc_html( trim( $item['rb_gc']['name'] . ' <' . $item['rb_gc']['email'] . '>' ) ),
+			);
 		}
 		return $display;
 	}
@@ -104,7 +107,8 @@ final class Issuer {
 			}
 			$unit  = round( (float) $item->get_total() / max( 1, $item->get_quantity() ), 2 );
 			$last4 = array();
-			for ( $i = 0; $i < $item->get_quantity(); $i++ ) {
+			$qty   = $item->get_quantity();
+			for ( $i = 0; $i < $qty; $i++ ) {
 				$card    = $this->ledger->issue( $unit, $order->get_currency(), $order_id, $meta['email'], $expires );
 				$last4[] = CodeFormat::last4( $card['code'] );
 				$this->email( $meta, $card['code'], $unit, $order, $expires );
@@ -120,13 +124,21 @@ final class Issuer {
 		$mailer  = WC()->mailer();
 		$from    = trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() );
 		$heading = sprintf( /* translators: %s: amount */ __( 'You\'ve received a %s Rootbound gift card', 'rootbound-core' ), wp_strip_all_tags( wc_price( $amount ) ) );
-		$body    = '<p>' . esc_html( sprintf( /* translators: 1: recipient 2: sender */ __( 'Hi %1$s — %2$s sent you a Rootbound gift card.', 'rootbound-core' ), $meta['name'] ?: __( 'there', 'rootbound-core' ), $from ) ) . '</p>';
+		$body    = '<p>' . esc_html( sprintf( /* translators: 1: recipient 2: sender */ __( 'Hi %1$s — %2$s sent you a Rootbound gift card.', 'rootbound-core' ), ! empty( $meta['name'] ) ? $meta['name'] : __( 'there', 'rootbound-core' ), $from ) ) . '</p>';
 		if ( $meta['message'] ) {
 			$body .= '<blockquote style="border-left:3px solid #4f7a5a;padding-left:12px;font-style:italic">' . nl2br( esc_html( $meta['message'] ) ) . '</blockquote>';
 		}
 		$body .= '<p style="font-size:22px;font-weight:bold;letter-spacing:2px;font-family:monospace">' . esc_html( $code ) . '</p>';
 		$body .= '<p>' . esc_html( sprintf( /* translators: %s: date */ __( 'Enter it at checkout. Valid until %s.', 'rootbound-core' ), wp_date( 'F j, Y', $expires->getTimestamp() ) ) ) . '</p>';
-		$body .= '<p><a href="' . esc_url( add_query_arg( array( 'utm_source' => 'giftcard', 'utm_medium' => 'email' ), wc_get_page_permalink( 'shop' ) ) ) . '">' . esc_html__( 'Start shopping →', 'rootbound-core' ) . '</a></p>';
+		$body .= '<p><a href="' . esc_url(
+			add_query_arg(
+				array(
+					'utm_source' => 'giftcard',
+					'utm_medium' => 'email',
+				),
+				wc_get_page_permalink( 'shop' )
+			)
+		) . '">' . esc_html__( 'Start shopping →', 'rootbound-core' ) . '</a></p>';
 		$mailer->send( $meta['email'], $heading, $mailer->wrap_message( $heading, $body ), array( 'Content-Type: text/html; charset=UTF-8' ) );
 	}
 }

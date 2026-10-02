@@ -34,33 +34,37 @@ final class ShipWindowController {
 				'permission_callback' => '__return_true',
 				'callback'            => array( $this, 'handle' ),
 				'args'                => array(
-					'state' => array( 'type' => 'string', 'default' => '', 'pattern' => '^[A-Za-z]{0,2}$' ),
+					'state' => array(
+						'type'    => 'string',
+						'default' => '',
+						'pattern' => '^[A-Za-z]{0,2}$',
+					),
 				),
 			)
 		);
 	}
 
 	public function handle( \WP_REST_Request $req ): \WP_REST_Response {
-		$state  = strtoupper( (string) $req['state'] );
-		$now    = $this->settings->now();
-		$zone   = $state ? ZoneDistance::zone( (string) $this->settings->get( 'origin_state' ), $state ) : 4;
+		$state         = strtoupper( (string) $req['state'] );
+		$now           = $this->settings->now();
+		$zone          = $state ? ZoneDistance::zone( (string) $this->settings->get( 'origin_state' ), $state ) : 4;
 		[ $min, $max ] = ZoneDistance::transit_days( $zone );
-		$sw     = $this->settings->ship_window();
-		$window = $sw->delivery_window( $now, $min, $max );
-		$climate = $state ? ( new ClimateGuard() )->assess( $state, (int) $now->format( 'n' ) ) : null;
+		$sw            = $this->settings->ship_window();
+		$window        = $sw->delivery_window( $now, $min, $max );
+		$climate       = $state ? ( new ClimateGuard() )->assess( $state, (int) $now->format( 'n' ) ) : null;
 
 		$response = new \WP_REST_Response(
 			array(
-				'state'             => $state ?: null,
-				'ship_date'         => $window['ship']->format( 'Y-m-d' ),
-				'ship_label'        => wp_date( 'l, M j', $window['ship']->getTimestamp() ),
-				'arrive_from'       => wp_date( 'M j', $window['from']->getTimestamp() ),
-				'arrive_to'         => wp_date( 'M j', $window['to']->getTimestamp() ),
+				'state'        => $state ? $state : null,
+				'ship_date'    => $window['ship']->format( 'Y-m-d' ),
+				'ship_label'   => wp_date( 'l, M j', $window['ship']->getTimestamp() ),
+				'arrive_from'  => wp_date( 'M j', $window['from']->getTimestamp() ),
+				'arrive_to'    => wp_date( 'M j', $window['to']->getTimestamp() ),
 				// Absolute deadline, not a relative countdown: stays correct while the response sits in the edge cache.
-				'cutoff_at'         => ( static fn( ?int $s ) => null === $s ? null : $now->getTimestamp() + $s )( $sw->seconds_to_cutoff( $now, $max ) ),
-				'protection'        => $climate['protection'] ?? null,
-				'climate_note'      => $climate['note'] ?? '',
-				'hold'              => (bool) ( $climate['hold'] ?? false ),
+				'cutoff_at'    => ( static fn( ?int $s ) => null === $s ? null : $now->getTimestamp() + $s )( $sw->seconds_to_cutoff( $now, $max ) ),
+				'protection'   => $climate['protection'] ?? null,
+				'climate_note' => $climate['note'] ?? '',
+				'hold'         => (bool) ( $climate['hold'] ?? false ),
 			)
 		);
 		$response->header( 'Cache-Control', 'public, max-age=60, s-maxage=300' );

@@ -57,7 +57,10 @@ final class Ledger {
 			if ( $ok ) {
 				$id = (int) $wpdb->insert_id;
 				$this->log( $id, $order_id, $amount, 'issue', 'Issued' );
-				return array( 'id' => $id, 'code' => $code );
+				return array(
+					'id'   => $id,
+					'code' => $code,
+				);
 			}
 			// Unique-key collision on code_hash (astronomically unlikely) → try a new code.
 		}
@@ -102,13 +105,13 @@ final class Ledger {
 	/** Restores everything an order took from cards (cancel/fail/full refund). Idempotent. */
 	public function reverse_order( int $order_id ): float {
 		global $wpdb;
-		$rows = $wpdb->get_results(
+		$rows     = $wpdb->get_results(
 			$wpdb->prepare( "SELECT card_id, SUM(amount) AS net FROM {$this->tx()} WHERE order_id = %d AND type IN ('debit','reversal') GROUP BY card_id", $order_id ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			ARRAY_A
 		);
 		$restored = 0.0;
 		foreach ( $rows as $r ) {
-			$net = round( -(float) $r['net'], 2 ); // debits are negative; positive net means still owed back
+			$net = round( - (float) $r['net'], 2 ); // debits are negative; positive net means still owed back
 			if ( $net <= 0 ) {
 				continue;
 			}

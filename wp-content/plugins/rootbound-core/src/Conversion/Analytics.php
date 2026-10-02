@@ -28,7 +28,7 @@ final class Analytics {
 	/** @return array<string,mixed> */
 	private static function item( \WC_Product $p, int $qty = 1, ?float $price = null ): array {
 		return array(
-			'item_id'   => $p->get_sku() ?: (string) $p->get_id(),
+			'item_id'   => '' !== $p->get_sku() ? $p->get_sku() : (string) $p->get_id(),
 			'item_name' => $p->get_name(),
 			'price'     => round( $price ?? (float) wc_get_price_to_display( $p ), 2 ),
 			'quantity'  => $qty,
@@ -36,13 +36,22 @@ final class Analytics {
 	}
 
 	private function push( string $event, array $ecommerce ): void {
-		$this->queue[] = array( 'event' => $event, 'ecommerce' => array( 'currency' => get_woocommerce_currency() ) + $ecommerce );
+		$this->queue[] = array(
+			'event'     => $event,
+			'ecommerce' => array( 'currency' => get_woocommerce_currency() ) + $ecommerce,
+		);
 	}
 
 	public function view_item(): void {
 		global $product;
 		if ( $product instanceof \WC_Product ) {
-			$this->push( 'view_item', array( 'value' => (float) wc_get_price_to_display( $product ), 'items' => array( self::item( $product ) ) ) );
+			$this->push(
+				'view_item',
+				array(
+					'value' => (float) wc_get_price_to_display( $product ),
+					'items' => array( self::item( $product ) ),
+				)
+			);
 		}
 	}
 
@@ -51,7 +60,13 @@ final class Analytics {
 		foreach ( WC()->cart->get_cart() as $l ) {
 			$items[] = self::item( $l['data'], (int) $l['quantity'] );
 		}
-		$this->push( 'begin_checkout', array( 'value' => (float) WC()->cart->get_total( 'edit' ), 'items' => $items ) );
+		$this->push(
+			'begin_checkout',
+			array(
+				'value' => (float) WC()->cart->get_total( 'edit' ),
+				'items' => $items,
+			)
+		);
 	}
 
 	public function purchase( int $order_id ): void {

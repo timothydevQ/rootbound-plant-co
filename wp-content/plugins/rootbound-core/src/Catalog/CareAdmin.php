@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class CareAdmin {
 
-	public const META         = '_rb_care';
+	public const META          = '_rb_care';
 	public const RESTRICT_META = '_rb_restricted_states';
 
 	public function register(): void {
@@ -22,7 +22,7 @@ final class CareAdmin {
 
 	/** Profile for a product or variation (variations inherit the parent's care data, override pot size). */
 	public static function profile( \WC_Product $product ): ?CareProfile {
-		$parent_id = $product->get_parent_id() ?: $product->get_id();
+		$parent_id = $product->get_parent_id() ? $product->get_parent_id() : $product->get_id();
 		$data      = get_post_meta( $parent_id, self::META, true );
 		if ( ! is_array( $data ) ) {
 			return null;
@@ -63,13 +63,72 @@ final class CareAdmin {
 		$restr = (array) get_post_meta( $post->ID, self::RESTRICT_META, true );
 		echo '<div id="rb_care_panel" class="panel woocommerce_options_panel"><div class="options_group">';
 		wp_nonce_field( 'rb_care_save', 'rb_care_nonce' );
-		woocommerce_wp_select( array( 'id' => 'rb_light', 'label' => __( 'Light', 'rootbound-core' ), 'value' => $care['light'] ?? 'medium', 'options' => array_combine( CareProfile::LIGHT, array_map( 'ucfirst', CareProfile::LIGHT ) ) ) );
-		woocommerce_wp_select( array( 'id' => 'rb_water', 'label' => __( 'Water', 'rootbound-core' ), 'value' => $care['water'] ?? 'medium', 'options' => array_combine( CareProfile::WATER, array_map( 'ucfirst', CareProfile::WATER ) ) ) );
-		woocommerce_wp_select( array( 'id' => 'rb_humidity', 'label' => __( 'Humidity', 'rootbound-core' ), 'value' => $care['humidity'] ?? 'medium', 'options' => array_combine( CareProfile::HUMIDITY, array_map( 'ucfirst', CareProfile::HUMIDITY ) ) ) );
-		woocommerce_wp_select( array( 'id' => 'rb_difficulty', 'label' => __( 'Difficulty', 'rootbound-core' ), 'value' => (string) ( $care['difficulty'] ?? 1 ), 'options' => array( '1' => 'Easy', '2' => 'Moderate', '3' => 'Expert' ) ) );
-		woocommerce_wp_text_input( array( 'id' => 'rb_pot_inches', 'label' => __( 'Pot size (in)', 'rootbound-core' ), 'type' => 'number', 'value' => (string) ( $care['pot_inches'] ?? 4 ), 'custom_attributes' => array( 'min' => 2, 'max' => 24 ) ) );
-		woocommerce_wp_checkbox( array( 'id' => 'rb_pet_safe', 'label' => __( 'Pet-safe', 'rootbound-core' ), 'value' => ! empty( $care['pet_safe'] ) ? 'yes' : 'no', 'description' => __( 'Only tick if listed non-toxic to cats and dogs (ASPCA).', 'rootbound-core' ) ) );
-		woocommerce_wp_text_input( array( 'id' => 'rb_restricted', 'label' => __( 'Cannot ship to', 'rootbound-core' ), 'value' => implode( ',', array_filter( $restr ) ), 'placeholder' => 'CA,AZ,TX', 'desc_tip' => true, 'description' => __( 'Comma-separated state codes blocked by agricultural rules.', 'rootbound-core' ) ) );
+		woocommerce_wp_select(
+			array(
+				'id'      => 'rb_light',
+				'label'   => __( 'Light', 'rootbound-core' ),
+				'value'   => $care['light'] ?? 'medium',
+				'options' => array_combine( CareProfile::LIGHT, array_map( 'ucfirst', CareProfile::LIGHT ) ),
+			)
+		);
+		woocommerce_wp_select(
+			array(
+				'id'      => 'rb_water',
+				'label'   => __( 'Water', 'rootbound-core' ),
+				'value'   => $care['water'] ?? 'medium',
+				'options' => array_combine( CareProfile::WATER, array_map( 'ucfirst', CareProfile::WATER ) ),
+			)
+		);
+		woocommerce_wp_select(
+			array(
+				'id'      => 'rb_humidity',
+				'label'   => __( 'Humidity', 'rootbound-core' ),
+				'value'   => $care['humidity'] ?? 'medium',
+				'options' => array_combine( CareProfile::HUMIDITY, array_map( 'ucfirst', CareProfile::HUMIDITY ) ),
+			)
+		);
+		woocommerce_wp_select(
+			array(
+				'id'      => 'rb_difficulty',
+				'label'   => __( 'Difficulty', 'rootbound-core' ),
+				'value'   => (string) ( $care['difficulty'] ?? 1 ),
+				'options' => array(
+					'1' => 'Easy',
+					'2' => 'Moderate',
+					'3' => 'Expert',
+				),
+			)
+		);
+		woocommerce_wp_text_input(
+			array(
+				'id'                => 'rb_pot_inches',
+				'label'             => __( 'Pot size (in)', 'rootbound-core' ),
+				'type'              => 'number',
+				'value'             => (string) ( $care['pot_inches'] ?? 4 ),
+				'custom_attributes' => array(
+					'min' => 2,
+					'max' => 24,
+				),
+			)
+		);
+		woocommerce_wp_checkbox(
+			array(
+				'id'          => 'rb_pet_safe',
+				'label'       => __( 'Pet-safe', 'rootbound-core' ),
+				'value'       => ! empty( $care['pet_safe'] ) ? 'yes' : 'no',
+				'description' => __( 'Only tick if listed non-toxic to cats and dogs (ASPCA).', 'rootbound-core' ),
+			)
+		);
+		woocommerce_wp_text_input(
+			array(
+				'id'          => 'rb_restricted',
+				'label'       => __( 'Cannot ship to', 'rootbound-core' ),
+				'value'       => implode( ',', array_filter( $restr ) ),
+				'placeholder' => 'CA,AZ,TX',
+				'desc_tip'    => true,
+				'description' => __( 'Comma-separated state codes blocked by agricultural rules.', 'rootbound-core' ),
+			)
+		);
 		echo '</div></div>';
 	}
 

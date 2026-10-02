@@ -40,12 +40,12 @@ final class Commands {
 	 * @subcommand ship-window
 	 */
 	public function ship_window( array $args, array $assoc ): void {
-		$state = strtoupper( $assoc['state'] ?? 'MI' );
-		$now   = isset( $assoc['at'] ) ? new \DateTimeImmutable( $assoc['at'], wp_timezone() ) : $this->settings->now();
-		$zone  = ZoneDistance::zone( (string) $this->settings->get( 'origin_state' ), $state );
+		$state         = strtoupper( $assoc['state'] ?? 'MI' );
+		$now           = isset( $assoc['at'] ) ? new \DateTimeImmutable( $assoc['at'], wp_timezone() ) : $this->settings->now();
+		$zone          = ZoneDistance::zone( (string) $this->settings->get( 'origin_state' ), $state );
 		[ $min, $max ] = ZoneDistance::transit_days( $zone );
-		$w     = $this->settings->ship_window()->delivery_window( $now, $min, $max );
-		$c     = ( new ClimateGuard() )->assess( $state, (int) $now->format( 'n' ) );
+		$w             = $this->settings->ship_window()->delivery_window( $now, $min, $max );
+		$c             = ( new ClimateGuard() )->assess( $state, (int) $now->format( 'n' ) );
 		\WP_CLI\Utils\format_items(
 			'table',
 			array(
@@ -78,7 +78,10 @@ final class Commands {
 	public function quote( array $args, array $assoc ): void {
 		$items = array();
 		foreach ( array_count_values( array_map( 'intval', explode( ',', $assoc['pots'] ) ) ) as $pot => $qty ) {
-			$items[] = array( 'pot_inches' => $pot, 'qty' => $qty );
+			$items[] = array(
+				'pot_inches' => $pot,
+				'qty'        => $qty,
+			);
 		}
 		$boxing = new PlantBoxing();
 		$boxes  = $boxing->boxes( $items );
@@ -143,19 +146,29 @@ final class Commands {
 			\WP_CLI::success( 'Batch sent.' );
 			return;
 		}
-		$rows = array_map( static fn( $r ) => array( 'product' => get_the_title( $r['product_id'] ), 'waiting' => $r['waiting'] ), BackInStock::demand( 20 ) );
+		$rows = array_map(
+			static fn( $r ) => array(
+				'product' => get_the_title( $r['product_id'] ),
+				'waiting' => $r['waiting'],
+			),
+			BackInStock::demand( 20 )
+		);
 		\WP_CLI\Utils\format_items( 'table', $rows, array( 'product', 'waiting' ) );
 	}
 
 	/**
 	 * Security / performance / ops audit. Non-zero exit on failures (use in CI and after deploys).
 	 */
-	public function audit( array $args, array $assoc ): void {
+	public function audit( array $args, array $assoc ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- WP-CLI command signature
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		$prod  = 'production' === wp_get_environment_type();
 		$rows  = array();
 		$check = static function ( string $name, bool $ok, string $detail = '', bool $critical = true ) use ( &$rows ): void {
-			$rows[] = array( 'check' => $name, 'status' => $ok ? 'ok' : ( $critical ? 'FAIL' : 'warn' ), 'detail' => $detail );
+			$rows[] = array(
+				'check'  => $name,
+				'status' => $ok ? 'ok' : ( $critical ? 'FAIL' : 'warn' ),
+				'detail' => $detail,
+			);
 		};
 		$check( 'HTTPS home URL', str_starts_with( home_url(), 'https://' ), home_url(), $prod );
 		$check( 'WP_DEBUG off', ! ( $prod && WP_DEBUG ) );
@@ -187,7 +200,7 @@ final class Commands {
 		if ( ! CloudflarePurge::configured() ) {
 			\WP_CLI::error( 'Cloudflare not configured.' );
 		}
-		CloudflarePurge::purge( $args ?: null );
+		CloudflarePurge::purge( $args ? $args : null );
 		\WP_CLI::success( 'Purged.' );
 	}
 }

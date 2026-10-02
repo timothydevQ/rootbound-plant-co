@@ -38,7 +38,7 @@ final class CloudflarePurge {
 		if ( ! $product ) {
 			return;
 		}
-		$id   = $product->get_parent_id() ?: $product->get_id();
+		$id   = $product->get_parent_id() ? $product->get_parent_id() : $product->get_id();
 		$urls = array( get_permalink( $id ), home_url( '/' ), wc_get_page_permalink( 'shop' ) );
 		foreach ( (array) wp_get_post_terms( $id, 'product_cat', array( 'fields' => 'ids' ) ) as $term ) {
 			$link = get_term_link( (int) $term, 'product_cat' );
@@ -71,12 +71,15 @@ final class CloudflarePurge {
 			'https://api.cloudflare.com/client/v4/zones/' . rawurlencode( ROOTBOUND_CF_ZONE_ID ) . '/purge_cache',
 			array(
 				'timeout' => 15,
-				'headers' => array( 'Authorization' => 'Bearer ' . ROOTBOUND_CF_API_TOKEN, 'Content-Type' => 'application/json' ),
+				'headers' => array(
+					'Authorization' => 'Bearer ' . ROOTBOUND_CF_API_TOKEN,
+					'Content-Type'  => 'application/json',
+				),
 				'body'    => wp_json_encode( $body ),
 			)
 		);
 		if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
-			throw new \RuntimeException( 'Cloudflare purge failed: ' . ( is_wp_error( $res ) ? $res->get_error_message() : wp_remote_retrieve_body( $res ) ) );
+			throw new \RuntimeException( 'Cloudflare purge failed: ' . ( is_wp_error( $res ) ? $res->get_error_message() : wp_remote_retrieve_body( $res ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- logged / shown in WP-CLI, never rendered as HTML
 		}
 		return true;
 	}

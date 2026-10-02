@@ -37,10 +37,22 @@ final class PlantFinderController {
 				'callback'            => array( $this, 'handle' ),
 				'permission_callback' => '__return_true',
 				'args'                => array(
-					'light'      => array( 'required' => true, 'enum' => CareProfile::LIGHT ),
-					'experience' => array( 'required' => true, 'enum' => array( 'beginner', 'some', 'expert' ) ),
-					'pets'       => array( 'type' => 'boolean', 'default' => false ),
-					'away'       => array( 'type' => 'boolean', 'default' => false ),
+					'light'      => array(
+						'required' => true,
+						'enum'     => CareProfile::LIGHT,
+					),
+					'experience' => array(
+						'required' => true,
+						'enum'     => array( 'beginner', 'some', 'expert' ),
+					),
+					'pets'       => array(
+						'type'    => 'boolean',
+						'default' => false,
+					),
+					'away'       => array(
+						'type'    => 'boolean',
+						'default' => false,
+					),
 				),
 			)
 		);
@@ -58,12 +70,19 @@ final class PlantFinderController {
 			'pets'       => (bool) $req['pets'],
 			'away'       => (bool) $req['away'],
 		);
-		$key  = 'rb_finder_' . md5( wp_json_encode( $answers ) . get_option( 'rootbound_catalog_version', 0 ) );
-		$data = get_transient( $key );
+		$key     = 'rb_finder_' . md5( wp_json_encode( $answers ) . get_option( 'rootbound_catalog_version', 0 ) );
+		$data    = get_transient( $key );
 
 		if ( ! is_array( $data ) ) {
 			$catalog = array();
-			$ids     = wc_get_products( array( 'status' => 'publish', 'stock_status' => 'instock', 'limit' => 300, 'return' => 'ids' ) );
+			$ids     = wc_get_products(
+				array(
+					'status'       => 'publish',
+					'stock_status' => 'instock',
+					'limit'        => 300,
+					'return'       => 'ids',
+				)
+			);
 			foreach ( $ids as $id ) {
 				$product = wc_get_product( $id );
 				$profile = $product ? CareAdmin::profile( $product ) : null;
@@ -74,12 +93,13 @@ final class PlantFinderController {
 			$data = array();
 			foreach ( ( new PlantFinder() )->recommend( $catalog, $answers, 3 ) as $rec ) {
 				$p      = wc_get_product( $rec['id'] );
+				$image  = wp_get_attachment_image_url( $p->get_image_id(), 'woocommerce_thumbnail' );
 				$data[] = array(
 					'id'         => $rec['id'],
 					'name'       => $p->get_name(),
 					'url'        => $p->get_permalink(),
 					'price_html' => $p->get_price_html(),
-					'image'      => wp_get_attachment_image_url( $p->get_image_id(), 'woocommerce_thumbnail' ) ?: wc_placeholder_img_src(),
+					'image'      => $image ? $image : wc_placeholder_img_src(),
 					'reasons'    => $rec['reasons'],
 					'add_url'    => $p->is_type( 'simple' ) ? $p->add_to_cart_url() : $p->get_permalink(),
 				);
@@ -93,7 +113,16 @@ final class PlantFinderController {
 	}
 
 	public function shortcode(): string {
-		wp_enqueue_script( 'rootbound-plant-finder', ROOTBOUND_URL . 'assets/js/plant-finder.js', array(), ROOTBOUND_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_enqueue_script(
+			'rootbound-plant-finder',
+			ROOTBOUND_URL . 'assets/js/plant-finder.js',
+			array(),
+			ROOTBOUND_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 		wp_enqueue_style( 'rootbound', ROOTBOUND_URL . 'assets/css/rootbound.css', array(), ROOTBOUND_VERSION );
 		wp_localize_script( 'rootbound-plant-finder', 'RootboundFinder', array( 'endpoint' => esc_url_raw( rest_url( 'rootbound/v1/plant-finder' ) ) ) );
 
@@ -103,7 +132,13 @@ final class PlantFinderController {
 			<fieldset>
 				<legend><?php esc_html_e( 'How much light does the spot get?', 'rootbound-core' ); ?></legend>
 				<div class="rb-finder__options">
-				<?php foreach ( array( 'low' => __( 'Low light', 'rootbound-core' ), 'medium' => __( 'Bright, indirect light', 'rootbound-core' ), 'bright' => __( 'A few hours of direct sun', 'rootbound-core' ) ) as $v => $l ) : ?>
+				<?php
+				foreach ( array(
+					'low'    => __( 'Low light', 'rootbound-core' ),
+					'medium' => __( 'Bright, indirect light', 'rootbound-core' ),
+					'bright' => __( 'A few hours of direct sun', 'rootbound-core' ),
+				) as $v => $l ) :
+					?>
 					<label class="rb-chip"><input type="radio" name="light" value="<?php echo esc_attr( $v ); ?>" required> <?php echo esc_html( $l ); ?></label>
 				<?php endforeach; ?>
 				</div>
@@ -111,7 +146,13 @@ final class PlantFinderController {
 			<fieldset>
 				<legend><?php esc_html_e( 'How much experience do you have with houseplants?', 'rootbound-core' ); ?></legend>
 				<div class="rb-finder__options">
-				<?php foreach ( array( 'beginner' => __( 'This is my first', 'rootbound-core' ), 'some' => __( 'Some experience', 'rootbound-core' ), 'expert' => __( 'Very experienced', 'rootbound-core' ) ) as $v => $l ) : ?>
+				<?php
+				foreach ( array(
+					'beginner' => __( 'This is my first', 'rootbound-core' ),
+					'some'     => __( 'Some experience', 'rootbound-core' ),
+					'expert'   => __( 'Very experienced', 'rootbound-core' ),
+				) as $v => $l ) :
+					?>
 					<label class="rb-chip"><input type="radio" name="experience" value="<?php echo esc_attr( $v ); ?>" required> <?php echo esc_html( $l ); ?></label>
 				<?php endforeach; ?>
 				</div>

@@ -36,7 +36,14 @@ final class CodeFormat {
 		if ( str_starts_with( $s, self::PREFIX ) && 14 === strlen( $s ) ) {
 			$s = substr( $s, 2 );
 		}
-		return strtr( $s, array( 'O' => '0', 'I' => '1', 'L' => '1' ) );
+		return strtr(
+			$s,
+			array(
+				'O' => '0',
+				'I' => '1',
+				'L' => '1',
+			)
+		);
 	}
 
 	public static function is_valid( string $input ): bool {

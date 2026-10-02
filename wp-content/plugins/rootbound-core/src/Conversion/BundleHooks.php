@@ -33,7 +33,10 @@ final class BundleHooks {
 		foreach ( $cart->get_cart() as $line ) {
 			$parent = $line['product_id'];
 			if ( has_term( $slug, 'product_cat', $parent ) ) {
-				$lines[] = array( 'price' => (float) $line['data']->get_price(), 'qty' => (int) $line['quantity'] );
+				$lines[] = array(
+					'price' => (float) $line['data']->get_price(),
+					'qty'   => (int) $line['quantity'],
+				);
 			}
 		}
 		return $lines;

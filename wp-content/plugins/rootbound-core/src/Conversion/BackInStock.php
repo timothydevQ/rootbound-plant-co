@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class BackInStock {
 
-	public const HOOK  = 'rootbound_restock_notify';
+	public const HOOK   = 'rootbound_restock_notify';
 	private const BATCH = 50;
 
 	private function table(): string {
@@ -44,7 +44,16 @@ final class BackInStock {
 		if ( ! $product instanceof \WC_Product || $product->is_in_stock() ) {
 			return;
 		}
-		wp_enqueue_script( 'rootbound-restock', ROOTBOUND_URL . 'assets/js/back-in-stock.js', array(), ROOTBOUND_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_enqueue_script(
+			'rootbound-restock',
+			ROOTBOUND_URL . 'assets/js/back-in-stock.js',
+			array(),
+			ROOTBOUND_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 		wp_localize_script( 'rootbound-restock', 'RootboundRestock', array( 'endpoint' => esc_url_raw( rest_url( 'rootbound/v1/restock' ) ) ) );
 		if ( Turnstile::configured() ) {
 			wp_enqueue_script( 'cf-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', array(), null, array( 'strategy' => 'defer' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
@@ -76,8 +85,15 @@ final class BackInStock {
 				'permission_callback' => '__return_true',
 				'callback'            => array( $this, 'subscribe' ),
 				'args'                => array(
-					'product_id' => array( 'required' => true, 'type' => 'integer' ),
-					'email'      => array( 'required' => true, 'type' => 'string', 'format' => 'email' ),
+					'product_id' => array(
+						'required' => true,
+						'type'     => 'integer',
+					),
+					'email'      => array(
+						'required' => true,
+						'type'     => 'string',
+						'format'   => 'email',
+					),
 				),
 			)
 		);
@@ -135,11 +151,18 @@ final class BackInStock {
 		if ( ! $subs ) {
 			return;
 		}
-		$mailer  = WC()->mailer();
+		$mailer = WC()->mailer();
 		/* translators: %s: product name */
 		$subject = sprintf( __( '%s is back in stock', 'rootbound-core' ), $product->get_name() );
 		foreach ( $subs as $s ) {
-			$url  = add_query_arg( array( 'utm_source' => 'restock', 'utm_medium' => 'email', 'utm_campaign' => $product->get_sku() ), $product->get_permalink() );
+			$url  = add_query_arg(
+				array(
+					'utm_source'   => 'restock',
+					'utm_medium'   => 'email',
+					'utm_campaign' => $product->get_sku(),
+				),
+				$product->get_permalink()
+			);
 			$off  = add_query_arg( array( 'rb_unsub' => $s['token'] ), home_url( '/' ) );
 			$body = '<p>' . esc_html__( 'Good news — the plant you asked about just came back. Restocks of this one tend to go quickly.', 'rootbound-core' ) . '</p>'
 				. '<p><a href="' . esc_url( $url ) . '" style="font-weight:bold">' . esc_html( $product->get_name() ) . ' →</a></p>'
@@ -167,6 +190,12 @@ final class BackInStock {
 	public static function demand( int $limit = 10 ): array {
 		global $wpdb;
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT product_id, COUNT(*) AS waiting FROM {$wpdb->prefix}rb_restock WHERE notified_at IS NULL GROUP BY product_id ORDER BY waiting DESC LIMIT %d", $limit ), ARRAY_A );
-		return array_map( static fn( $r ) => array( 'product_id' => (int) $r['product_id'], 'waiting' => (int) $r['waiting'] ), (array) $rows );
+		return array_map(
+			static fn( $r ) => array(
+				'product_id' => (int) $r['product_id'],
+				'waiting'    => (int) $r['waiting'],
+			),
+			(array) $rows
+		);
 	}
 }

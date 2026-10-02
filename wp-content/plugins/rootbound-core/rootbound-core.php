@@ -21,10 +21,10 @@ define( 'ROOTBOUND_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ROOTBOUND_URL', plugin_dir_url( __FILE__ ) );
 
 spl_autoload_register(
-	static function ( string $class ): void {
+	static function ( string $class_name ): void {
 		$prefix = 'Rootbound\\Core\\';
-		if ( str_starts_with( $class, $prefix ) ) {
-			$file = ROOTBOUND_DIR . 'src/' . str_replace( '\\', '/', substr( $class, strlen( $prefix ) ) ) . '.php';
+		if ( str_starts_with( $class_name, $prefix ) ) {
+			$file = ROOTBOUND_DIR . 'src/' . str_replace( '\\', '/', substr( $class_name, strlen( $prefix ) ) ) . '.php';
 			if ( is_readable( $file ) ) {
 				require $file;
 			}

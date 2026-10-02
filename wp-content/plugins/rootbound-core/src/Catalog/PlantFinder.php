@@ -13,9 +13,21 @@ namespace Rootbound\Core\Catalog;
 
 final class PlantFinder {
 
-	private const LIGHT_RANK = array( 'low' => 0, 'medium' => 1, 'bright' => 2 );
-	private const EXPERIENCE = array( 'beginner' => 1, 'some' => 2, 'expert' => 3 );
-	private const WATER_RANK = array( 'low' => 0, 'medium' => 1, 'high' => 2 );
+	private const LIGHT_RANK = array(
+		'low'    => 0,
+		'medium' => 1,
+		'bright' => 2,
+	);
+	private const EXPERIENCE = array(
+		'beginner' => 1,
+		'some'     => 2,
+		'expert'   => 3,
+	);
+	private const WATER_RANK = array(
+		'low'    => 0,
+		'medium' => 1,
+		'high'   => 2,
+	);
 
 	/**
 	 * @param array{light:string,pets:bool,experience:string,away:bool} $answers
@@ -83,10 +95,14 @@ final class PlantFinder {
 				$reasons[] = 'Non-toxic to cats and dogs';
 			}
 
-			$results[] = array( 'id' => (int) $id, 'score' => $score, 'reasons' => $reasons );
+			$results[] = array(
+				'id'      => (int) $id,
+				'score'   => $score,
+				'reasons' => $reasons,
+			);
 		}
 
-		usort( $results, static fn( $x, $y ) => $y['score'] <=> $x['score'] ?: $x['id'] <=> $y['id'] );
+		usort( $results, static fn( $x, $y ) => array( $y['score'], $x['id'] ) <=> array( $x['score'], $y['id'] ) ); // score desc, then id asc
 		return array_slice( $results, 0, max( 1, $limit ) );
 	}
 }

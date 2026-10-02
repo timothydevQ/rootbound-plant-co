@@ -1,4 +1,4 @@
-FROM wordpress:6-php8.3-apache
+FROM wordpress:7-php8.3-apache
 
 # Redis for the object cache, msmtp so WooCommerce mail goes to Mailpit,
 # and the Apache modules GoDaddy cPanel enables (expires, headers, rewrite).

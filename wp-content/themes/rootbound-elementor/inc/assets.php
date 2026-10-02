@@ -14,7 +14,7 @@ function rootbound_asset( string $entry ): ?string {
 	static $manifest = null;
 	if ( null === $manifest ) {
 		$file     = ROOTBOUND_THEME_DIR . '/dist/manifest.json';
-		$manifest = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array();
+		$manifest = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file
 	}
 	if ( isset( $manifest[ $entry ] ) ) {
 		return ROOTBOUND_THEME_URI . '/dist/' . $manifest[ $entry ];
@@ -35,7 +35,16 @@ add_action(
 		}
 		$js = rootbound_asset( 'js/main.js' );
 		if ( $js ) {
-			wp_enqueue_script( 'rootbound-theme', $js, array(), null, array( 'in_footer' => true, 'strategy' => 'defer' ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+			wp_enqueue_script(
+				'rootbound-theme',
+				$js,
+				array(),
+				null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- hashed filename
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
 			wp_localize_script(
 				'rootbound-theme',
 				'RootboundTheme',

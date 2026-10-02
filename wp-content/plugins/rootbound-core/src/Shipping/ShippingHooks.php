@@ -20,7 +20,7 @@ final class ShippingHooks {
 		add_action( 'woocommerce_after_checkout_validation', array( $this, 'validate' ), 10, 2 );
 		add_action( 'woocommerce_check_cart_items', array( $this, 'cart_notice' ) );
 		add_action( 'woocommerce_review_order_before_payment', array( $this, 'climate_notice' ), 5 );
-		add_action( 'woocommerce_checkout_create_order', array( $this, 'stamp_order' ), 10, 2 );
+		add_action( 'woocommerce_checkout_create_order', array( $this, 'stamp_order' ) );
 		add_action( 'woocommerce_admin_order_data_after_shipping_address', array( $this, 'admin_panel' ) );
 	}
 
@@ -30,7 +30,10 @@ final class ShippingHooks {
 		foreach ( WC()->cart ? WC()->cart->get_cart() : array() as $line ) {
 			$p = $line['data'];
 			if ( $p instanceof \WC_Product ) {
-				$items[] = array( 'name' => $p->get_name(), 'restricted' => CareAdmin::restricted_states( $p ) );
+				$items[] = array(
+					'name'       => $p->get_name(),
+					'restricted' => CareAdmin::restricted_states( $p ),
+				);
 			}
 		}
 		return $items;
@@ -38,7 +41,7 @@ final class ShippingHooks {
 
 	private function destination_state(): string {
 		$customer = WC()->customer;
-		return $customer ? strtoupper( (string) ( $customer->get_shipping_state() ?: $customer->get_billing_state() ) ) : '';
+		return $customer ? strtoupper( (string) ( $customer->get_shipping_state() ? $customer->get_shipping_state() : $customer->get_billing_state() ) ) : '';
 	}
 
 	/**
@@ -51,7 +54,7 @@ final class ShippingHooks {
 			$errors->add( 'rb_restricted', esc_html( StateRestrictions::message( $blocked, $state ) ) );
 		}
 
-		$climate = ( new ClimateGuard() )->assess( $state ?: 'MI', (int) wp_date( 'n' ) );
+		$climate = ( new ClimateGuard() )->assess( $state ? $state : 'MI', (int) wp_date( 'n' ) );
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce verified the checkout nonce.
 		if ( $climate['hold'] && WC()->cart->needs_shipping() && empty( $_POST['rb_winter_ok'] ) ) {
 			$errors->add( 'rb_winter', esc_html__( 'It\'s deep winter at your address. Tick "Ship now with a heat pack" or choose local pickup — otherwise we\'ll hold your order until a mild week.', 'rootbound-core' ) );
@@ -85,7 +88,7 @@ final class ShippingHooks {
 	}
 
 	/** Copy the chosen rate's logistics data onto the order for the packing team. */
-	public function stamp_order( \WC_Order $order, array $data ): void {
+	public function stamp_order( \WC_Order $order ): void {
 		foreach ( $order->get_shipping_methods() as $item ) {
 			if ( 'rootbound_live_plants' !== $item->get_method_id() ) {
 				continue;
@@ -104,11 +107,12 @@ final class ShippingHooks {
 		if ( ! $ship ) {
 			return;
 		}
-		$boxes = json_decode( (string) $order->get_meta( '_rb_boxes' ), true ) ?: array();
+		$boxes = json_decode( (string) $order->get_meta( '_rb_boxes' ), true );
+		$boxes = is_array( $boxes ) ? $boxes : array();
 		echo '<div class="rb-admin-logistics"><h3>' . esc_html__( 'Greenhouse', 'rootbound-core' ) . '</h3><p>';
 		echo '<strong>' . esc_html__( 'Ship on:', 'rootbound-core' ) . '</strong> ' . esc_html( $ship ) . '<br>';
 		echo '<strong>' . esc_html__( 'Boxes:', 'rootbound-core' ) . '</strong> ' . esc_html( implode( ', ', array_map( static fn( $t, $n ) => "{$n} × {$t}", array_keys( $boxes ), $boxes ) ) ) . '<br>';
-		echo '<strong>' . esc_html__( 'Protection:', 'rootbound-core' ) . '</strong> ' . esc_html( $order->get_meta( '_rb_protection' ) ?: 'none' );
+		echo '<strong>' . esc_html__( 'Protection:', 'rootbound-core' ) . '</strong> ' . esc_html( $order->get_meta( '_rb_protection' ) ? $order->get_meta( '_rb_protection' ) : 'none' );
 		if ( 'yes' === $order->get_meta( '_rb_priority' ) ) {
 			echo '<br><strong>' . esc_html__( 'PRIORITY SERVICE', 'rootbound-core' ) . '</strong>';
 		}

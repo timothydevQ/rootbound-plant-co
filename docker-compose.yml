@@ -3,6 +3,26 @@
 # MariaDB, Redis object cache, Mailpit for transactional email, WP-CLI on demand.
 name: rootbound
 
+# Shared by the web container and WP-CLI. The official image evaluates WORDPRESS_CONFIG_EXTRA and
+# reads the table prefix at runtime from the environment, so both containers must receive them or
+# WP-CLI ends up provisioning a different set of tables with different constants.
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_NAME: ${DB_NAME:-rootbound}
+  WORDPRESS_DB_USER: ${DB_USER:-rootbound}
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-rootbound}
+  WORDPRESS_TABLE_PREFIX: rb_
+  WORDPRESS_CONFIG_EXTRA: |
+    define('WP_ENVIRONMENT_TYPE', getenv('WP_ENVIRONMENT_TYPE') ?: 'local');
+    define('WP_REDIS_HOST', 'redis');
+    define('WP_REDIS_PREFIX', 'rootbound:');
+    define('DISALLOW_FILE_EDIT', true);
+    define('WP_MEMORY_LIMIT', '256M');
+    define('ROOTBOUND_CF_ZONE_ID', getenv('CF_ZONE_ID') ?: '');
+    define('ROOTBOUND_CF_API_TOKEN', getenv('CF_API_TOKEN') ?: '');
+    define('ROOTBOUND_TURNSTILE_SITE_KEY', getenv('TURNSTILE_SITE_KEY') ?: '');
+    define('ROOTBOUND_TURNSTILE_SECRET', getenv('TURNSTILE_SECRET') ?: '');
+
 services:
   db:
     image: mariadb:11.4
@@ -34,22 +54,7 @@ services:
     ports:
       - "${HTTP_PORT:-8090}:80"
     env_file: [.env]
-    environment:
-      WORDPRESS_DB_HOST: db
-      WORDPRESS_DB_NAME: ${DB_NAME:-rootbound}
-      WORDPRESS_DB_USER: ${DB_USER:-rootbound}
-      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-rootbound}
-      WORDPRESS_TABLE_PREFIX: rb_
-      WORDPRESS_CONFIG_EXTRA: |
-        define('WP_ENVIRONMENT_TYPE', getenv('WP_ENVIRONMENT_TYPE') ?: 'local');
-        define('WP_REDIS_HOST', 'redis');
-        define('WP_REDIS_PREFIX', 'rootbound:');
-        define('DISALLOW_FILE_EDIT', true);
-        define('WP_MEMORY_LIMIT', '256M');
-        define('ROOTBOUND_CF_ZONE_ID', getenv('CF_ZONE_ID') ?: '');
-        define('ROOTBOUND_CF_API_TOKEN', getenv('CF_API_TOKEN') ?: '');
-        define('ROOTBOUND_TURNSTILE_SITE_KEY', getenv('TURNSTILE_SITE_KEY') ?: '');
-        define('ROOTBOUND_TURNSTILE_SECRET', getenv('TURNSTILE_SECRET') ?: '');
+    environment: *wp-env
     volumes:
       - wp_core:/var/www/html
       - ./wp-content/plugins:/var/www/html/wp-content/plugins
@@ -62,11 +67,7 @@ services:
     profiles: ["tools"]
     depends_on: [wordpress]
     env_file: [.env]
-    environment:
-      WORDPRESS_DB_HOST: db
-      WORDPRESS_DB_NAME: ${DB_NAME:-rootbound}
-      WORDPRESS_DB_USER: ${DB_USER:-rootbound}
-      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-rootbound}
+    environment: *wp-env
     volumes:
       - wp_core:/var/www/html
       - ./wp-content/plugins:/var/www/html/wp-content/plugins

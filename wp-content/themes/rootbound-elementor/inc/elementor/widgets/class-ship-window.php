@@ -33,10 +33,30 @@ class Ship_Window extends Widget_Base {
 
 	protected function register_controls(): void {
 		$this->start_controls_section( 'content', array( 'label' => __( 'Content', 'rootbound-elementor' ) ) );
-		$this->add_control( 'fallback', array( 'label' => __( 'Fallback text', 'rootbound-elementor' ), 'type' => Controls_Manager::TEXT, 'default' => __( 'Order by noon Mon–Wed to ship same day.', 'rootbound-elementor' ) ) );
+		$this->add_control(
+			'fallback',
+			array(
+				'label'   => __( 'Fallback text', 'rootbound-elementor' ),
+				'type'    => Controls_Manager::TEXT,
+				'default' => __( 'Order by noon Mon–Wed to ship same day.', 'rootbound-elementor' ),
+			)
+		);
 		$this->end_controls_section();
-		$this->start_controls_section( 'style', array( 'label' => __( 'Card', 'rootbound-elementor' ), 'tab' => Controls_Manager::TAB_STYLE ) );
-		$this->add_control( 'bg', array( 'label' => __( 'Background', 'rootbound-elementor' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .rb-shipcard' => 'background: {{VALUE}};' ) ) );
+		$this->start_controls_section(
+			'style',
+			array(
+				'label' => __( 'Card', 'rootbound-elementor' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+		$this->add_control(
+			'bg',
+			array(
+				'label'     => __( 'Background', 'rootbound-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .rb-shipcard' => 'background: {{VALUE}};' ),
+			)
+		);
 		$this->end_controls_section();
 	}
 

@@ -31,7 +31,7 @@ final class Redemption {
 		add_action( 'wc_ajax_rb_apply_giftcard', array( $this, 'ajax_apply' ) );
 		add_action( 'wc_ajax_rb_remove_giftcard', array( $this, 'ajax_remove' ) );
 		add_action( 'woocommerce_cart_calculate_fees', array( $this, 'apply_fees' ), 99 );
-		add_action( 'woocommerce_checkout_create_order_fee_item', array( $this, 'tag_fee' ), 10, 4 );
+		add_action( 'woocommerce_checkout_create_order_fee_item', array( $this, 'tag_fee' ), 10, 3 );
 		add_action( 'woocommerce_checkout_order_processed', array( $this, 'debit' ), 5, 3 );
 		foreach ( array( 'cancelled', 'failed', 'refunded' ) as $status ) {
 			add_action( "woocommerce_order_status_{$status}", array( $this, 'reverse' ) );
@@ -48,7 +48,16 @@ final class Redemption {
 		if ( ! is_checkout() || is_order_received_page() ) {
 			return;
 		}
-		wp_enqueue_script( 'rootbound-checkout', ROOTBOUND_URL . 'assets/js/checkout.js', array( 'jquery', 'wc-checkout' ), ROOTBOUND_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_enqueue_script(
+			'rootbound-checkout',
+			ROOTBOUND_URL . 'assets/js/checkout.js',
+			array( 'jquery', 'wc-checkout' ),
+			ROOTBOUND_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 		wp_localize_script(
 			'rootbound-checkout',
 			'RootboundCheckout',
@@ -93,7 +102,7 @@ final class Redemption {
 		if ( ! $card || (float) $card['balance'] <= 0 ) {
 			wp_send_json_error( array( 'message' => __( 'This gift card is used up, expired, or not recognised.', 'rootbound-core' ) ) );
 		}
-		$applied                     = $this->applied();
+		$applied                      = $this->applied();
 		$applied[ (int) $card['id'] ] = (string) $card['last4'];
 		WC()->session->set( self::SESSION, $applied );
 		wp_send_json_success(
@@ -149,7 +158,7 @@ final class Redemption {
 		}
 	}
 
-	public function tag_fee( \WC_Order_Item_Fee $item, string $fee_key, object $fee, \WC_Order $order ): void {
+	public function tag_fee( \WC_Order_Item_Fee $item, string $fee_key, object $fee ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed -- hook signature
 		if ( str_starts_with( (string) ( $fee->id ?? '' ), 'rb-gc-' ) ) {
 			$item->add_meta_data( '_rb_gc_card', (int) substr( $fee->id, 6 ), true );
 		}

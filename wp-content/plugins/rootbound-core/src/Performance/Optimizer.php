@@ -54,7 +54,8 @@ final class Optimizer {
 		}
 		$product = wc_get_product( get_queried_object_id() );
 		$id      = $product ? (int) $product->get_image_id() : 0;
-		if ( $id && ( $src = wp_get_attachment_image_url( $id, 'woocommerce_single' ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition
+		$src     = $id ? wp_get_attachment_image_url( $id, 'woocommerce_single' ) : false;
+		if ( $src ) {
 			$srcset = (string) wp_get_attachment_image_srcset( $id, 'woocommerce_single' );
 			printf( '<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="(max-width: 768px) 100vw, 50vw" fetchpriority="high">' . "\n", esc_url( $src ), esc_attr( $srcset ) );
 		}
