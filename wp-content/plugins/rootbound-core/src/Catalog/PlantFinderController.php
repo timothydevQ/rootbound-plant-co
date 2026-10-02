@@ -39,10 +39,12 @@ final class PlantFinderController {
 				'args'                => array(
 					'light'      => array(
 						'required' => true,
+						'type'     => 'string', // WordPress only enforces `enum` when a type is declared.
 						'enum'     => CareProfile::LIGHT,
 					),
 					'experience' => array(
 						'required' => true,
+						'type'     => 'string',
 						'enum'     => array( 'beginner', 'some', 'expert' ),
 					),
 					'pets'       => array(
@@ -70,8 +72,13 @@ final class PlantFinderController {
 			'pets'       => (bool) $req['pets'],
 			'away'       => (bool) $req['away'],
 		);
-		$key     = 'rb_finder_' . md5( wp_json_encode( $answers ) . get_option( 'rootbound_catalog_version', 0 ) );
-		$data    = get_transient( $key );
+		try {
+			PlantFinder::validate( $answers );
+		} catch ( \InvalidArgumentException $e ) {
+			return new \WP_REST_Response( array( 'message' => $e->getMessage() ), 400 );
+		}
+		$key  = 'rb_finder_' . md5( wp_json_encode( $answers ) . get_option( 'rootbound_catalog_version', 0 ) );
+		$data = get_transient( $key );
 
 		if ( ! is_array( $data ) ) {
 			$catalog = array();
