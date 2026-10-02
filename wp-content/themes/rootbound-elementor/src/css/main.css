@@ -98,7 +98,7 @@ body.page:not(.woocommerce-cart):not(.woocommerce-checkout):not(.woocommerce-acc
 
 /* ---------- Buttons ---------- */
 
-.rb-button, .rb-button:visited,
+.rb-button, .rb-button:visited, .rb-finder button[type="submit"],
 .woocommerce .button, .woocommerce button.button, .woocommerce a.button, .woocommerce #place_order {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 48px; padding: .75em 1.6em;
@@ -107,7 +107,7 @@ body.page:not(.woocommerce-cart):not(.woocommerce-checkout):not(.woocommerce-acc
   font: 600 .9375rem/1.2 var(--rootbound-sans); letter-spacing: 0; text-decoration: none; cursor: pointer;
   transition: background-color var(--rootbound-ease), border-color var(--rootbound-ease), color var(--rootbound-ease), transform var(--rootbound-ease);
 }
-.rb-button:hover, .rb-button:focus-visible { background: var(--rootbound-clay-dark); border-color: var(--rootbound-clay-dark); color: #fff; }
+.rb-button:hover, .rb-button:focus-visible, .rb-finder button[type="submit"]:hover, .rb-finder button[type="submit"]:focus-visible { background: var(--rootbound-clay-dark); border-color: var(--rootbound-clay-dark); color: #fff; }
 .rb-button:active, .woocommerce .button:active { transform: translateY(1px); }
 .rb-button--outline, .rb-button--outline:visited { background: transparent; border-color: var(--rootbound-ink); color: var(--rootbound-ink); }
 .rb-button--outline:hover, .rb-button--outline:focus-visible { background: var(--rootbound-ink); border-color: var(--rootbound-ink); color: #fff; }
@@ -463,14 +463,20 @@ body.has-sticky-atc { padding-bottom: 88px; }
 
 .woocommerce table.shop_table { border: 0; border-radius: var(--rootbound-radius); background: var(--rootbound-surface); overflow: hidden; border-collapse: separate; }
 .woocommerce table.shop_table th { font-size: var(--rootbound-text-sm); font-weight: 600; }
-.woocommerce table.shop_table td, .woocommerce table.shop_table th { border-color: var(--rootbound-line); padding: 1rem 1.1rem; }
+.woocommerce table.shop_table td, .woocommerce table.shop_table th { border: 0; border-top: 1px solid var(--rootbound-line); padding: 1rem 1.1rem; vertical-align: middle; }
+/* The parent theme stripes and boxes every table cell; shop tables use row rules only. */
+.woocommerce table.shop_table tr > td, .woocommerce table.shop_table tr > th, .woocommerce table.shop_table tbody tr:hover > td, .woocommerce table.shop_table tbody tr:hover > th { background: transparent; }
+.woocommerce table.shop_table thead th, .woocommerce table.shop_table thead:first-child tr:first-child th { border-top: 0; color: var(--rootbound-muted); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.woocommerce table.cart td.product-name a { color: var(--rootbound-ink); font-weight: 600; text-decoration: none; }
 .woocommerce table.cart img { width: 72px; border-radius: var(--rootbound-radius-sm); }
-.woocommerce table.cart td.actions .coupon .input-text { min-height: 44px; padding: 0 1rem; border: 1.5px solid var(--rootbound-line-strong); border-radius: var(--rootbound-pill); }
+.woocommerce table.cart td.actions .coupon { display: flex; gap: .5rem; }
+.woocommerce table.cart td.actions .coupon .input-text, .woocommerce table.cart td.actions .coupon #coupon_code { width: 14rem; min-height: 44px; padding: 0 1rem; border: 1.5px solid var(--rootbound-line-strong); border-radius: var(--rootbound-pill); }
 .woocommerce a.remove { color: var(--rootbound-muted) !important; }
 .woocommerce a.remove:hover { background: var(--rootbound-clay); color: #fff !important; }
 .woocommerce .cart-collaterals .cart_totals { padding: 1.5rem; border-radius: var(--rootbound-radius-lg); background: var(--rootbound-leaf-soft); }
 .woocommerce .cart-collaterals .cart_totals table.shop_table { background: none; }
-.woocommerce .cart-collaterals .cart_totals h2 { font-size: 1.5rem; }
+.woocommerce .cart-collaterals .cart_totals h2 { margin-top: 0; font-size: 1.5rem; }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--rootbound-leaf); }
 .woocommerce .wc-proceed-to-checkout a.checkout-button { min-height: 56px; font-size: var(--rootbound-text-md); }
 
 @media (min-width: 1024px) {
