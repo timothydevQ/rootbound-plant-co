@@ -24,3 +24,13 @@ People buying plants online worry about three things: **"Will it survive my home
 | Gift cards | $25 / $50 / $100 | New-customer acquisition from redemptions, breakage |
 | Back-in-stock | Always on | Signup → purchase rate per restock |
 | Plant Finder | `/plant-finder/` | `plant_finder_complete` → `add_to_cart` within the session |
+
+## Analytics events (dataLayer → GTM → GA4)
+
+- **Standard e-commerce events:** `view_item`, `begin_checkout`, `purchase` (with `is_gift`, deduplicated per order).
+- **Custom events:**
+  - `plant_finder_complete` (light, pets, result count)
+  - `restock_signup`
+  - `giftcard_applied`
+
+## Honesty rules
