@@ -28,10 +28,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: wp-content/themes/rootbound-elementor/package-lock.json }
       - run: npm ci && npm run build
-      - name: Bundle budget (JS ≤ 12 KB, CSS ≤ 25 KB)
+      # CSS budget covers the theme's own header, footer and homepage (Hello's header/footer CSS is not loaded).
+      - name: Bundle budget (JS ≤ 12 KB, CSS ≤ 32 KB minified)
         run: |
           js=$(stat -c%s dist/js/*.js); css=$(stat -c%s dist/css/*.css); echo "js=$js css=$css"
-          [ "$js" -le 12288 ] && [ "$css" -le 25600 ]
+          [ "$js" -le 12288 ] && [ "$css" -le 32768 ]
 
   edge:
     runs-on: ubuntu-latest
