@@ -34,3 +34,17 @@ People buying plants online worry about three things: **"Will it survive my home
   - `giftcard_applied`
 
 ## Honesty rules
+
+- No fake scarcity, countdowns that reset, or "23 people are looking at this".
+- The ship-window countdown is real. It's computed from the actual cutoff, and the bar falls back to a static schedule if the API fails.
+- Pet-safe means listed as non-toxic by the ASPCA. Staff are reminded of this on the product edit screen.
+- The care-tips checkbox is **unticked by default**, because consent is opt-in.
+
+## Accessibility
+
+- Swatches are real `<button aria-pressed>` elements, and the native `<select>` stays in the DOM for assistive tech and WooCommerce's own logic.
+- Quiz results are announced through `aria-live`, and focus moves to the results heading.
+- Touch targets are at least 44px.
+- Form inputs use 16px text, so iOS doesn't zoom.
+- Reduced-motion preferences are respected.
+- The clay accent is used for emphasis only, never to carry meaning on its own.
