@@ -6,12 +6,12 @@ Map these in Site Settings so Elementor sections and WooCommerce pages match.
 
 | Global colour | Value | Token |
 |---|---|---|
-| Primary | `#2f5a3d` (leaf) | `--rootbound-leaf` |
-| Secondary | `#edf1eb` | `--rootbound-leaf-soft` |
-| Text | `#1a1f1b` | `--rootbound-ink` |
-| Accent | `#a4532f` (clay) | `--rootbound-clay` |
+| Primary | `#a8481f` (terracotta) | `--rootbound-clay` |
+| Secondary | `#2f4a2c` (moss) | `--rootbound-leaf` |
+| Text | `#1b1f16` | `--rootbound-ink` |
+| Accent | `#e9eedf` (lichen) | `--rootbound-leaf-soft` |
 
-Fonts: **Fraunces** (headings) and **Inter** (body), both self-hosted. Google Fonts are disabled in the theme.
+Fonts: **Bricolage Grotesque** (headings) and **Instrument Sans** (body), both self-hosted. Google Fonts are disabled in the theme.
 
 ## Widgets (category "Rootbound")
 

@@ -69,7 +69,7 @@
 | LCP (mobile p75) | < 2.5 s | Hero image preload + `fetchpriority`, WebP sub-sizes, 2048px upload cap |
 | CLS | < 0.05 | Fixed 4:5 image ratio, `font-display: swap` with preloads |
 | INP | < 200 ms | No jQuery in theme JS, deferred scripts, no scroll handlers |
-| Theme JS / CSS | ≤ 12 KB / ≤ 32 KB (minified) | CI bundle budget |
+| Theme JS / CSS | ≤ 5 KB / ≤ 10 KB (gzipped) | CI bundle budget |
 | Origin load from the countdown | ~50 req / 5 min | Ship-window API cached per state at the edge |
 
 ## Plugin management

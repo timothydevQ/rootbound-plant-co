@@ -19,9 +19,9 @@ $rootbound_has_woo = class_exists( 'WooCommerce' );
 		</button>
 
 		<a class="rb-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-			<svg class="rb-logo__mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-				<rect width="32" height="32" rx="7" fill="currentColor"/>
-				<g fill="#f7f6f2"><path d="M15 27h2V15h-2z"/><path d="M16 19.5c-5.8 0-9-3.6-9-9 5.6 0 9 3.4 9 9z"/><path d="M16 15.5c0-6.2 3.6-10 10-10 0 6.2-3.8 10-10 10z"/></g>
+			<svg class="rb-logo__mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+				<circle cx="17" cy="17" r="17" fill="currentColor"/>
+				<g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 23V13"/><path d="M17 16c-4 0-6.2-2.4-6.2-6.2 3.9 0 6.2 2.3 6.2 6.2Z"/><path d="M17 14c0-3.6 2.2-5.8 5.8-5.8 0 3.6-2.2 5.8-5.8 5.8Z"/><path d="M11 23h12M14 26.5l3-3.5 3 3.5"/></g>
 			</svg>
 			<span class="rb-logo__text"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
 		</a>

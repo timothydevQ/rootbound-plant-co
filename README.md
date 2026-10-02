@@ -69,4 +69,4 @@ docs/                           architecture · shipping & payments · UX & conv
 
 - **Climate bands, distance zones and the citrus restriction list are illustrative.** The logic is real and tested, but the data is deliberately simple and editable. Before taking real orders, verify agricultural shipping rules with USDA APHIS and the destination states, and replace the state-centroid zones with your carrier's ZIP3 zone chart (`rootbound_zone` filter).
 - Composer uses `*` for WPackagist packages; `composer.lock` pins the exact versions on the first install.
-- Fonts (Fraunces, Inter) are optional. Drop the `.woff2` files into `assets/fonts/` (both are SIL OFL).
+- Fonts (Bricolage Grotesque, Instrument Sans) are self-hosted from `assets/fonts/` (both SIL OFL).
