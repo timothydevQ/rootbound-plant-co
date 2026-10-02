@@ -10,3 +10,17 @@ People buying plants online worry about three things: **"Will it survive my home
 | Browse | "Which of these can I keep alive?" | Care badges on cards (*Pet-safe*, *Easy care*, *Low light OK*). Portrait 4:5 photos show the whole plant without layout shift. |
 | Evaluate | "What does it need? What size is it?" | **Care guide is the first tab**: light, water, humidity, difficulty, pet safety, and pot size in plain language. Pot-size **swatches** instead of a dropdown. A 30-day happy-plant guarantee. |
 | Out of stock | "I wanted that one." | **Back-in-stock** signup (Turnstile + honeypot). Demand is shown on the dashboard so the buyer knows what to reorder. |
+| Cart | "Is shipping going to be a lot?" | Mix & Match nudge ("Add 1 more plant to save 10%"). Free delivery over $99. |
+| Checkout | "Will it arrive alive? When?" | Rate label shows the **ship and arrival dates**. Climate protection is explained ("A heat pack keeps roots above freezing"). Restricted plants are blocked *before* payment with a clear reason. The phone number is explained (carrier use only). |
+| Gift | "It's for someone else." | Gift note on a card, no prices on the packing slip, and digital gift cards with a personal message. |
+| After purchase | "It's drooping!" | Opt-in care-tips email about 10 days after delivery, personalised per plant, with "reply with a photo". This prevents refunds and builds repeat buyers. |
+
+## Revenue levers
+
+| Lever | Default | Measure |
+|---|---|---|
+| Mix & Match tiers | 3 plants → 10% off, 5 → 15% off | Units per order, margin per order |
+| Free-delivery threshold | $99 | Share of orders that land just above the threshold |
+| Gift cards | $25 / $50 / $100 | New-customer acquisition from redemptions, breakage |
+| Back-in-stock | Always on | Signup → purchase rate per restock |
+| Plant Finder | `/plant-finder/` | `plant_finder_complete` → `add_to_cart` within the session |
